@@ -1,0 +1,70 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" font-family="Arial, sans-serif">
+
+  <defs>
+    <!-- Reusable nodes and connections -->
+    <g id="connections" stroke="#64748b" opacity="0.3">
+      <line x1="55" y1="0" x2="200" y2="100"></line>
+    </g>
+
+    <g id="layer" fill="#64748b">
+      <circle cy="55" r="8"></circle>
+      <circle cy="85" r="8"></circle>
+      <circle cy="115" r="8"></circle>
+      <circle cy="145" r="8"></circle>
+      <circle cy="175" r="8"></circle>
+    </g>
+  </defs>
+
+  <!-- Layer backgrounds -->
+  <g fill="#64748b" fill-opacity="0.08" stroke="#64748b">
+    <rect x="15" y="35" width="80" height="160" rx="8"></rect>
+    <rect x="305" y="35" width="80" height="160" rx="8"></rect>
+  </g>
+
+  <rect x="166" y="80" width="68" height="70" rx="8" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488"></rect>
+
+  <!-- Encoder connections -->
+  <g stroke="#64748b" opacity="0.3" fill="none">
+    <path d="M55 55 L200 100 M55 55 L200 130
+             M55 85 L200 100 M55 85 L200 130
+             M55 115 L200 100 M55 115 L200 130
+             M55 145 L200 100 M55 145 L200 130
+             M55 175 L200 100 M55 175 L200 130"></path>
+
+    <!-- Decoder connections -->
+    <path d="M200 100 L345 55 M200 130 L345 55
+             M200 100 L345 85 M200 130 L345 85
+             M200 100 L345 115 M200 130 L345 115
+             M200 100 L345 145 M200 130 L345 145
+             M200 100 L345 175 M200 130 L345 175"></path>
+  </g>
+
+  <!-- Input and reconstruction nodes -->
+  <use href="#layer" x="55"></use>
+  <use href="#layer" x="345"></use>
+
+  <!-- Latent nodes -->
+  <g fill="#0d9488">
+    <circle cx="200" cy="100" r="8"></circle>
+    <circle cx="200" cy="130" r="8"></circle>
+  </g>
+
+  <!-- Labels -->
+  <g font-size="12" text-anchor="middle" fill="#64748b">
+    <text x="55" y="21">Input</text>
+    <text x="345" y="21">Reconstruction</text>
+
+    <text x="200" y="65" fill="#0d9488" font-weight="bold">Latent space</text>
+
+    <text x="128" y="65" font-size="16">Wᵀ</text>
+    <text x="272" y="65" font-size="16">W</text>
+
+    <text x="55" y="215">x ∈ ℝᵈ</text>
+    <text x="200" y="169" fill="#0d9488">z ∈ ℝᵏ</text>
+    <text x="345" y="215">x̃ ∈ ℝᵈ</text>
+
+    <text x="128" y="235">Encoder</text>
+    <text x="272" y="235">Decoder</text>
+  </g>
+</svg>

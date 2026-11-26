@@ -84,12 +84,12 @@ $$
 \end{align*}
 $$
 
-Furthermore, define the data matrix $\mathbf{X} \in \mathbb{R}^{d \times n}$ and the empirical covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} \in \mathbb{R}^{d \times d}$ as
+Furthermore, define the data matrix $\mathbf{X} \in \mathbb{R}^{d \times n}$ and the empirical covariance matrix $\hat{\mathbf{\Sigma}}_{\mathbf{x}} \in \mathbb{R}^{d \times d}$ as
 
 $$
 \begin{align}
 \mathbf{X} &= [\mathbf{x}_1 \mid \dots \mid \mathbf{x}_n], \\
-\mathbf{\Sigma}_{\mathbf{x}} &= \frac{1}{n} \mathbf{X} \mathbf{X}^\top = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \mathbf{x}_i^\top.
+\hat{\mathbf{\Sigma}}_{\mathbf{x}} &= \frac{1}{n} \mathbf{X} \mathbf{X}^\top = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \mathbf{x}_i^\top.
 \end{align}
 $$
 
@@ -99,3 +99,109 @@ We will formulate PCA in two ways:
 2. **Reconstruction Error Minimization:** Find the low-dimensional subspace that minimizes the reconstruction error of the data.
 
 Later, we will show that these two formulations are equivalent and lead to the same PCA solution.
+
+## Orthogonal Projection onto a Subspace
+
+> Let $W$ be a $k$-dimensional subspace of $\mathbb{R}^d$ with an ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$. Then, for any vector $\mathbf{x} \in \mathbb{R}^d$, its orthogonal projection onto $W$ is given by
+>
+> $$
+> \tilde{\mathbf{x}} = \sum_{i=1}^k z_i \mathbf{w}_i
+> $$
+>
+> where
+> $$
+> z_i = \mathbf{w}_i^\top \mathbf{x}, \quad i = 1, \dots, k.
+> $$
+
+*Proof*: By orthogonality principle, $ \mathbf{x} - \tilde{\mathbf{x}} $ is orthogonal to the subspace $W$ and thus all its basis vectors:
+
+$$
+\langle \mathbf{w}_i, \mathbf{x} - \tilde{\mathbf{x}} \rangle = 0, \quad i = 1, \dots, k.
+$$
+
+Substituting $\tilde{\mathbf{x}} = \sum_{j=1}^k z_j \mathbf{w}_j$, we get for each $i = 1, \dots, k$:
+
+$$
+\begin{align*}
+\langle \mathbf{w}_i, \mathbf{x} - \sum_{j=1}^k z_j \mathbf{w}_j \rangle &= 0
+&& \tilde{\mathbf{x}} \in W
+\\
+\langle \mathbf{w}_i, \mathbf{x} \rangle - \sum_{j=1}^k z_j \langle \mathbf{w}_i, \mathbf{w}_j \rangle &= 0
+&& \text{linearity of inner product} \\
+\langle \mathbf{w}_i, \mathbf{x} \rangle - z_i &= 0
+&& \langle \mathbf{w}_i, \mathbf{w}_j \rangle = \delta_{ij}
+\\
+z_i &= \mathbf{w}_i^\top \mathbf{x}
+\tag*{$\blacksquare$}
+\end{align*}
+$$
+
+<img src="./figs/pca_ortho_principle.svg" alt="pca_ortho_principle" style="zoom:5%;" />
+
+> Let $\mathbf{W} = [\mathbf{w}_1 \mid \dots \mid \mathbf{w}_k] \in \mathbb{R}^{d \times k}$ be the matrix whose columns are the ON basis vectors of $W$. Then, the orthogonal projection of $\mathbf{x}$ onto $W$ can be computed as:
+>
+> $$
+> \mathbf{z} = \mathbf{W}^\top \mathbf{x}, \quad \tilde{\mathbf{x}} = \mathbf{W} \mathbf{z}
+> $$
+
+Remarks:
+
+* $\mathbf{W}^\top$ acts as a linear encoder that transforms the data point $\mathbf{x}$ from the original data space $\mathbb{R}^d$ to the lower-dimensional latent space $\mathbb{R}^k$.
+* We interpret $\mathbf{z} \in \mathbb{R}^k$ as the lower-dimensional representation (or latent representation) of $\mathbf{x} \in \mathbb{R}^d$ in the latent space $\mathbb{R}^k$. Here, $\mathbf{z}$ represents the coordinates of $\mathbf{x}$ w.r.t. the ON basis of $W$.
+* $\mathbf{W}$ acts as a linear decoder that maps the latent representation $\mathbf{z}$ back to the original data space $\mathbb{R}^d$.
+* The projection $\tilde{\mathbf{x}} \in \mathbb{R}^d$ is the reconstruction of the original data point $\mathbf{x}$ from its lower-dimensional representation $\mathbf{z}$ in the latent space.
+* $\mathbf{W}$ has orthonormal columns $\implies \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k$. However, $\mathbf{W} \mathbf{W}^\top \neq \mathbf{I}_d$ in general.
+
+<img src="./figs/pca_encoder_decoder.svg" alt="pca_encoder_decoder" style="zoom:10%;" />
+
+By above interpretation, we define the reconstruction error of a data point $\mathbf{x} \in \mathbb{R}^d$ as the squared 2-norm:
+
+$$
+\ell(\mathbf{x}, \tilde{\mathbf{x}}) = \|\mathbf{x} - \tilde{\mathbf{x}}\|_2^2 = \|\mathbf{x} - \mathbf{W} \mathbf{W}^\top \mathbf{x}\|_2^2
+$$
+
+## Variance Maximization Formulation
+
+For a desired dimensionality $k$, we aim to find the optimal ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$ that maximizes the variance of the projected data in the latent space. Let's define the variance more rigorously.
+
+### Statistical Analysis
+
+If $\mathbf{x} \in \mathbb{R}^d$ is a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$, then:
+
+1. The latent representation $\mathbf{z} = \mathbf{W}^\top \mathbf{x}$ has zero mean and covariance matrix:
+
+$$
+\mathbf{\Sigma}_{\mathbf{z}} = \mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}.
+$$
+
+2. The reconstruction $\tilde{\mathbf{x}} = \mathbf{W} \mathbf{z} = \mathbf{W} \mathbf{W}^\top \mathbf{x}$ has zero mean and covariance matrix:
+
+$$
+\mathbf{\Sigma}_{\tilde{\mathbf{x}}} = \mathbf{W} \mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W} \mathbf{W}^\top.
+$$
+
+The total variance of the reconstruction $\tilde{\mathbf{x}}$ is given by the trace of its covariance matrix and coincides with the total variance of the latent representation $\mathbf{z}$.
+
+$$
+\operatorname{tr}(\mathbf{\Sigma}_{\tilde{\mathbf{x}}}) = \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) = \operatorname{tr}(\mathbf{\Sigma}_{\mathbf{z}}).
+$$
+
+### Variance Maximization Problem
+
+The variance maximization problem can be formulated as finding a matrix $\mathbf{W}$ with ON columns that maximizes the total variance of the latent representation $\mathbf{z}$:
+
+$$
+\max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+$$
+
+In practice, the covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ is often unknown. Hence, we use the empirical covariance matrix estimated from the training data:
+
+$$
+\hat{\mathbf{\Sigma}}_{\mathbf{x}} = \frac{1}{n} \mathbf{X}\mathbf{X}^\top = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \mathbf{x}_i^\top.
+$$
+
+The variance maximization problem then becomes:
+
+$$
+\max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+$$

@@ -63,54 +63,32 @@ $$
 
 In Principal Component Analysis (PCA), the problem setting is more complex:
 
-1. The data points do not necessarily lie exactly on a low-dimensional subspace. Nevertheless, there are still directions along which the data "stretches" the most. These directions are called the principal components.
-1. Given a desired dimensionality $k\ll d$, computing the top $k$ principal components is the core task of PCA.
-1. Once the top $k$ principal components are found, we can compute the lower-dimensional representation of the data using the same recipe (orthogonal projection) as before.
+* The data points do not necessarily lie exactly on a low-dimensional subspace. Nevertheless, there are still directions along which the data "stretches" the most. These directions are called the principal components.
+* Given a desired dimensionality $k\ll d$, computing the top $k$ principal components is the core task of PCA.
+* Once the top $k$ principal components are found, we can compute the lower-dimensional representation using the same recipe (orthogonal projection) as before. Unlike the exact subspace case, this representation is only an approximation and subject to reconstruction error.
 
-## Problem Setup
+In the following, we will
 
-We are given $n$ data points $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^d$. Without loss of generality, we assume that the data is centered, i.e.,
-
-$$
-\sum_{i=1}^n \mathbf{x}_i = \mathbf{0}.
-$$
-
-Otherwise, we can center the data by subtracting the empirical mean:
-
-$$
-\begin{align*}
-\boldsymbol{\mu} &= \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \\
-\mathbf{x}_i &\leftarrow \mathbf{x}_i - \boldsymbol{\mu}, \quad i = 1, \dots, n
-\end{align*}
-$$
-
-Furthermore, define the data matrix $\mathbf{X} \in \mathbb{R}^{d \times n}$ and the empirical covariance matrix $\hat{\mathbf{\Sigma}}_{\mathbf{x}} \in \mathbb{R}^{d \times d}$ as
-
-$$
-\begin{align}
-\mathbf{X} &= [\mathbf{x}_1 \mid \dots \mid \mathbf{x}_n], \\
-\hat{\mathbf{\Sigma}}_{\mathbf{x}} &= \frac{1}{n} \mathbf{X} \mathbf{X}^\top = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \mathbf{x}_i^\top.
-\end{align}
-$$
-
-We will formulate PCA in two ways:
-
-1. **Variance Maximization:** Find the directions along which the data has the maximum total squared 2-norm (variance).
-2. **Reconstruction Error Minimization:** Find the low-dimensional subspace that minimizes the reconstruction error of the data.
-
-Later, we will show that these two formulations are equivalent and lead to the same PCA solution.
+1. Revisit the mathematical tools needed for PCA
+2. Discuss the population PCA problem assuming access to the true covariance matrix.
+3. Discuss the empirical PCA problem based on empirical covariance matrices computed from the training data.
 
 ## Orthogonal Projection onto a Subspace
 
 > Let $W$ be a $k$-dimensional subspace of $\mathbb{R}^d$ with an ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$. Then, for any vector $\mathbf{x} \in \mathbb{R}^d$, its ***orthogonal projection*** onto $W$ is given by
 >
 > $$
+> \begin{align}
 > \tilde{\mathbf{x}} = \sum_{i=1}^k z_i \mathbf{w}_i
+> \end{align}
 > $$
 >
 > where
+>
 > $$
-> z_i = \mathbf{w}_i^\top \mathbf{x}, \quad i = 1, \dots, k.
+> \begin{align}
+> z_i &= \mathbf{w}_i^\top \mathbf{x}, \quad i = 1, \dots, k.
+> \end{align}
 > $$
 
 *Proof*: By orthogonality principle, $ \mathbf{x} - \tilde{\mathbf{x}} $ is orthogonal to the subspace $W$ and thus all its basis vectors:
@@ -138,11 +116,38 @@ $$
 
 <img src="./figs/pca_ortho_principle.svg" alt="pca_ortho_principle" style="zoom:5%;" />
 
-> Let $\mathbf{W} = [\mathbf{w}_1 \mid \dots \mid \mathbf{w}_k] \in \mathbb{R}^{d \times k}$ be the matrix whose columns are the ON basis vectors of $W$. Then, the orthogonal projection of $\mathbf{x}$ onto $W$ can be computed as:
+Let $\mathbf{W} = [\mathbf{w}_1 \mid \dots \mid \mathbf{w}_k] \in \mathbb{R}^{d \times k}$ be the matrix whose columns are the ON basis vectors of $W$. Define $\mathbf{z} = [z_1, \dots, z_k]^\top \in \mathbb{R}^k$. Then, the orthogonal projection of $\mathbf{x}$ onto $W$ can be expressed in matrix form as:
 >
 > $$
-> \mathbf{z} = \mathbf{W}^\top \mathbf{x}, \quad \tilde{\mathbf{x}} = \mathbf{W} \mathbf{z}
+> \begin{align}
+> \mathbf{z} &= \mathbf{W}^\top \mathbf{x}, \\
+> \tilde{\mathbf{x}} &= \mathbf{W} \mathbf{z} = \mathbf{W} \mathbf{W}^\top \mathbf{x}
+> \end{align}
 > $$
+
+Remarks:
+
+* $\mathbf{W} \mathbf{W}^\top$ is called the ***orthogonal projection matrix*** onto the column space of $\mathbf{W}$.
+* It is easy to verify that the norms satisfy the Pythagorean theorem:
+  $$
+  \begin{align}
+    \| \mathbf{x} \|^2
+    &= \| \tilde{\mathbf{x}} \|^2 + \| \mathbf{x} - \tilde{\mathbf{x}} \|^2
+    \\
+    \| \tilde{\mathbf{x}} \|
+    &= \| \mathbf{z} \| = \| \mathbf{W}^\top \mathbf{x} \| = \sqrt{\sum_{i=1}^k (\mathbf{w}_i^\top \mathbf{x})^2}
+  \end{align}
+  $$
+
+### Encoder-Decoder View of Orthogonal Projection
+
+<img src="./figs/pca_encoder_decoder.svg" alt="pca_encoder_decoder" style="zoom:10%;" />
+
+Recall the chain:
+
+$$
+\mathbf{x} \xrightarrow{\mathbf{W}^\top} \mathbf{z} \xrightarrow{\mathbf{W}} \tilde{\mathbf{x}}
+$$
 
 Remarks:
 
@@ -152,12 +157,10 @@ Remarks:
 * The projection $\tilde{\mathbf{x}} \in \mathbb{R}^d$ is the ***reconstruction*** of the original data point $\mathbf{x}$ from its lower-dimensional representation $\mathbf{z}$ in the latent space.
 * $\mathbf{W}$ has orthonormal columns $\implies \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k$. However, $\mathbf{W} \mathbf{W}^\top \neq \mathbf{I}_d$ in general.
 
-<img src="./figs/pca_encoder_decoder.svg" alt="pca_encoder_decoder" style="zoom:10%;" />
-
 By above interpretation, we define the reconstruction error of a data point $\mathbf{x} \in \mathbb{R}^d$ as the squared 2-norm:
 
 $$
-\ell(\mathbf{x}, \tilde{\mathbf{x}}) = \|\mathbf{x} - \tilde{\mathbf{x}}\|_2^2 = \|\mathbf{x} - \mathbf{W} \mathbf{W}^\top \mathbf{x}\|_2^2
+\ell(\mathbf{x}, \tilde{\mathbf{x}}) = \|\mathbf{x} - \tilde{\mathbf{x}}\|^2 = \|\mathbf{x} - \mathbf{W} \mathbf{W}^\top \mathbf{x}\|^2
 $$
 
 Why introduce latent representations instead of working directly in the originalhigh-dimensional data space?
@@ -166,11 +169,21 @@ Why introduce latent representations instead of working directly in the original
 * High-dimensional data does not always contain useful information. It may contain substantial noise. A lower-dimensional representation can suppress noise and improve the robustness of subsequent analyses.
 * Working with high-dimensional data is computationally expensive and more prone to overfitting. Dimensionality reduction helps mitigate both issues.
 
-## Variance Maximization Formulation of PCA
+## Population PCA
 
-For a desired dimensionality $k$, we aim to find the optimal ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$ that maximizes the variance of the projected data in the latent space. Let's define the variance more rigorously.
+In population PCA, we assume the first and second-order moments of the data distribution are known. Specifically, we are given:
 
-If $\mathbf{x} \in \mathbb{R}^d$ is a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$, then:
+* $\mathbf{x} \in \mathbb{R}^d$: a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$.
+* $k$ with $1 \le k \le d$: the desired dimensionality of the latent space.
+
+The goal of population PCA is to find a $k$-dimensional subspace onto which the projected random vector retains the maximum variance. Equivalently, we seek an ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$ which spans the optimal subspace.
+
+Why variance maximization? We want to ensure that data points that are far apart in the original space remain well separated in the latent space. Maximizing variance helps preserve the underlying structure and patterns of the data, making the latent representation more meaningful for downstream tasks such as clustering, visualization, and classification.
+
+### Maximum Retained Variance Formulation
+
+
+Let $\mathbf{x} \in \mathbb{R}^d$ be a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$. For any matrix $\mathbf{W} \in \mathbb{R}^{d \times k}$ with ON columns, we have:
 
 1. The latent representation $\mathbf{z} = \mathbf{W}^\top \mathbf{x}$ has zero mean and covariance matrix:
 
@@ -192,28 +205,56 @@ $$
 
 Hence, PCA can be formulated as finding a matrix $\mathbf{W}$ with ON columns that maximizes the total variance of the latent representation $\mathbf{z}$:
 
-$$
-\max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
-$$
+> $$
+> \max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+> $$
 
 Remarks:
 
 * Since $\operatorname{tr}(\boldsymbol{\Sigma}_{\mathbf{z}}) = \operatorname{tr}(\boldsymbol{\Sigma}_{\tilde{\mathbf{x}}})$, maximizing the variance of the latent representation $\mathbf{z}$ is equivalent to maximizing the variance of the reconstruction $\tilde{\mathbf{x}}$.
-* Why variance maximization? We want to ensure that data points that are far apart in the original space remain well separated in the latent space. Maximizing variance helps preserve the underlying structure and patterns of the data, making the latent representation more meaningful for downstream tasks such as clustering, visualization, and classification.
+* The problem can be equivalently formulated as maximizing the projected energy and minimizing the reconstruction error.
 
-In practice, the covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ is often unknown. Hence, we use the empirical covariance matrix computed from the training data:
+### Maximum Projected Energy Formulation
 
-$$
-\hat{\mathbf{\Sigma}}_{\mathbf{x}} = \frac{1}{n} \mathbf{X}\mathbf{X}^\top = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \mathbf{x}_i^\top.
-$$
-
-The variance maximization problem then becomes:
+From the [probability theory](#trace-of-covariance-matrix), the total variance of $\mathbf{z}$ is equal to its expected squared 2-norm:
 
 $$
-\max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+\operatorname{tr}(\mathbf{\Sigma}_{\mathbf{z}})
+= \mathbb{E}[\|\mathbf{z}\|^2] = \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2]
 $$
 
-To solve this optimization problem, we need to revisit the eigenvalue decomposition of the covariance matrix.
+Likewise, the total variance of the reconstruction $\tilde{\mathbf{x}}$ is equal to its expected squared 2-norm:
+
+$$
+\operatorname{tr}(\mathbf{\Sigma}_{\tilde{\mathbf{x}}}) = \mathbb{E}[\|\tilde{\mathbf{x}}\|^2] = \mathbb{E}[\| \mathbf{W}^\top \mathbf{x}\|^2].
+$$
+
+Hence, the PCA can be formulated as finding a matrix $\mathbf{W}$ with ON columns that maximizes the expected squared norm of the projected data (or equivalently, the expected squared norm of the latent representation), i.e.,
+
+> $$
+>\max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2] \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+> $$
+
+### Minimum Reconstruction Error Formulation
+
+The reconstruction error of PCA satisfies the Pythagorean theorem in expectation:
+
+$$
+\mathbb{E}[\|\mathbf{x} \|^2] = \mathbb{E}[\| \tilde{\mathbf{x}}\|^2] + \mathbb{E}[\|\mathbf{x} - \tilde{\mathbf{x}}\|^2].
+$$
+
+By the fact that $\tilde{\mathbf{x}} = \mathbf{W}\mathbf{W}^\top \mathbf{x}$ and that $\mathbf{W}$ has ON columns, we have
+
+$$
+\mathbb{E}[\|\mathbf{x} \|^2]
+ = \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2] + \mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2].
+$$
+
+The LHS does not depend on the choice of $\mathbf{W}$. Hence, maximzing the projected energy $\mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2]$ is equivalent to minimizing the expected reconstruction error $\mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2]$.
+
+> $$
+> \min_{\mathbf{W} \in \mathbb{R}^{d \times k}} \mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2] \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+> $$
 
 ### Eigenvalue Decomposition of the Covariance Matrix
 
@@ -343,15 +384,86 @@ For each direction $\mathbf{u}_i$,
     \boldsymbol{\Sigma}_{\tilde{\mathbf{x}}_i} = \lambda_i \mathbf{u}_i \mathbf{u}_i^\top.
     $$
 
-### Solution for Variance Maximization
+### Optimal Solution of Population PCA
 
-> The optimal solution for the PCA problem
->
-> $$
-> \max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
-> $$
->
-> is given by the matrix $\mathbf{W}$ whose columns are the top $k$ eigenvectors of $\boldsymbol{\Sigma}_{\mathbf{x}}$ corresponding to the $k$ largest eigenvalues.
+> The optimal solution to the population PCA problem is the matrix $\mathbf{W}$ whose columns are the eigenvectors of $\boldsymbol{\Sigma}_{\mathbf{x}}$ corresponding to its $k$ largest eigenvalues.
+
+Let $\lambda_1 \ge \dots \ge \lambda_k$ be the $k$ largest eigenvalues of $\boldsymbol{\Sigma}_{\mathbf{x}}$, and $\mathbf{u}_1, \dots, \mathbf{u}_k$ be the corresponding eigenvectors. Then, the optimal solution to the population PCA problem is given by
+
+$$
+\mathbf{W}_* = [\mathbf{u}_1, \dots, \mathbf{u}_k].
+$$
+
+The maximum retained variance by the optimal solution is given by the sum of the $k$ largest eigenvalues of $\boldsymbol{\Sigma}_{\mathbf{x}}$:
+
+$$
+\max_{\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k} \operatorname{tr}(\mathbf{W}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{W}) = \sum_{i=1}^k \lambda_i,
+$$
+
+and so is the maximum projected energy:
+
+$$
+\max_{\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k}
+\mathbb{E}\left[\|\mathbf{W}^\top \mathbf{x}\|_2^2\right] = \sum_{i=1}^k \lambda_i.
+$$
+
+The minimum reconstruction error is the sum of the remaining eigenvalues of $\boldsymbol{\Sigma}_{\mathbf{x}}$:
+
+$$
+\min_{\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k}
+\mathbb{E}\left[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|_2^2\right] = \sum_{i=k+1}^d \lambda_i.
+$$
+
+
+## Empirical PCA
+
+In practice, the covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ is often unknown. Hence, we use the empirical covariance matrix computed from the training data.
+
+We are given $n$ data points $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^d$. Without loss of generality, we assume that the data is centered, i.e.,
+
+$$
+\sum_{i=1}^n \mathbf{x}_i = \mathbf{0}.
+$$
+
+Otherwise, we can center the data by subtracting the empirical mean:
+
+$$
+\begin{align*}
+\boldsymbol{\mu} &= \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \\
+\mathbf{x}_i &\leftarrow \mathbf{x}_i - \boldsymbol{\mu}, \quad i = 1, \dots, n
+\end{align*}
+$$
+
+Furthermore, define the data matrix $\mathbf{X} \in \mathbb{R}^{d \times n}$ and the empirical covariance matrix $\hat{\mathbf{\Sigma}}_{\mathbf{x}} \in \mathbb{R}^{d \times d}$ as
+
+$$
+\begin{align}
+\mathbf{X} &= [\mathbf{x}_1 \mid \dots \mid \mathbf{x}_n], \\
+\hat{\mathbf{\Sigma}}_{\mathbf{x}} &= \frac{1}{n} \mathbf{X} \mathbf{X}^\top = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i \mathbf{x}_i^\top.
+\end{align}
+$$
+
+Hence,
+
+* The total retained variance of the projected training data is:
+    $$
+    \operatorname{tr}(\mathbf{W}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{W})
+    \approx \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) = \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
+    $$
+
+* The total energy of the projected training data is:
+    $$
+    \mathbb{E}\left[\|\mathbf{W}^\top \mathbf{x}\|_2^2\right]
+    \approx \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) = \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
+    $$
+
+* The total reconstruction error of the projected training data is:
+    $$
+    \mathbb{E}\left[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|_2^2\right]
+    \approx \frac{1}{n} \sum_{i=1}^n \|\mathbf{x}_i - \mathbf{W}\mathbf{W}^\top \mathbf{x}_i\|_2^2
+    = \frac{1}{n} \|\mathbf{X} - \mathbf{W}\mathbf{W}^\top \mathbf{X}\|_F^2
+    $$
+
 
 ## Appendix
 

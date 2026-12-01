@@ -429,9 +429,12 @@ $$
 
 ## Empirical PCA
 
-In practice, the covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ is often unknown. Hence, we use the empirical covariance matrix computed from the training data.
+In practice, the covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ is often unknown. Hence, we use the empirical covariance matrix computed from the training data. Namely, we are given:
 
-We are given $n$ data points $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^d$. Without loss of generality, we assume that the data is centered, i.e.,
+* high-dimensional training data: $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^d$.
+* desired dimensionality of the subspace: $k$.
+
+Without loss of generality, we assume that the data is centered, i.e.,
 
 $$
 \sum_{i=1}^n \mathbf{x}_i = \mathbf{0}.
@@ -457,30 +460,60 @@ $$
 
 Hence, for any $\mathbf{W} \in \mathbb{R}^{d \times k}$ with ON columns (i.e., $\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k$), we have the following:
 
-* The average retained variance of training data projected onto the column space of $\mathbf{W}$ is:
+* The retained variance of training data projected onto the column space of $\mathbf{W}$ is approximately:
     $$
+    \begin{align*}
     \operatorname{tr}(\mathbf{W}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{W})
-    \approx \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) = \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
+    &\approx \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W})
+    && \text{MC approx.} \\
+    &= \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
+    && \text{def. of } \hat{\mathbf{\Sigma}}_{\mathbf{x}} \\
+    &= \frac{1}{n} \sum_{i=1}^n \operatorname{tr}(\mathbf{W}^\top \mathbf{x}_i \mathbf{x}_i^\top \mathbf{W})
+    && \text{linearity of } \operatorname{tr}(\cdot)
+    \end{align*}
     $$
 
 * The average energy of the projected training data is:
     $$
+    \begin{align*}
     \mathbb{E}\left[\|\mathbf{W}^\top \mathbf{x}\|_2^2\right]
-    \approx \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) = \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
+    &\approx \frac{1}{n} \sum_{i=1}^n \|\mathbf{W}^\top \mathbf{x}_i\|_2^2
+    && \text{MC approx.} \\
+    &= \frac{1}{n} \sum_{i=1}^n \operatorname{tr}(\mathbf{W}^\top \mathbf{x}_i \mathbf{x}_i^\top \mathbf{W})
+    && \| \mathbf{v} \|_2^2 = \operatorname{tr}(\mathbf{v} \mathbf{v}^\top) \\
+    &= \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
+    && \text{linearity of } \operatorname{tr}(\cdot)
+    \end{align*}
     $$
 
 * The average reconstruction error of the projection is:
     $$
+    \begin{align*}
     \mathbb{E}\left[\left\| \mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x} \right\|_2^2\right]
     \approx \frac{1}{n} \sum_{i=1}^n \left\|\mathbf{x}_i - \mathbf{W}\mathbf{W}^\top \mathbf{x}_i\right\|_2^2
+    && \text{MC approx.} \\
     = \frac{1}{n} \left\|\mathbf{X} - \mathbf{W}\mathbf{W}^\top \mathbf{X}\right\|_F^2
+    && \text{def. of } \|\cdot\|_F^2
+    \end{align*}
     $$
+
+    where $\|\cdot\|_F$ is the Frobenius norm (See [Appendix](#frobinius-norm) for details).
 
 During optimization, we discard the scaling factor $\frac{1}{n}$ and directly optimize the total retained variance or total reconstruction error.
 
 ### Equivalent Formulations of Empirical PCA
 
-Maximum retained variance (or projection energy) formulation:
+Maximum retained variance formulation:
+
+* pointwise form:
+
+$$
+\max_{\mathbf{W} \in \mathbb{R}^{d \times k}}
+\sum_{i=1}^n \operatorname{tr}(\mathbf{W}^\top \mathbf{x}_i \mathbf{x}_i^\top \mathbf{W})
+\quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
+$$
+
+* matrix form:
 
 $$
 \max_{\mathbf{W} \in \mathbb{R}^{d \times k}}
@@ -488,7 +521,27 @@ $$
 \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
 $$
 
+Maximum projected energy formulation:
+
+* pointwise form:
+
+$$
+\max_{\mathbf{W} \in \mathbb{R}^{d \times k}}
+\sum_{i=1}^n \|\mathbf{W}^\top \mathbf{x}_i\|_2^2
+\quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
+$$
+
+* matrix form: express the sum of squared 2-norms as the Frobenius norm ($\blacktriangleright$ see [Appendix](#frobinius-norm) for details.)
+
+$$
+\max_{\mathbf{W} \in \mathbb{R}^{d \times k}}
+\|\mathbf{W}^\top \mathbf{X}\|_F^2
+\quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
+$$
+
 Minimum reconstruction error formulation:
+
+* pointwise form:
 
 $$
 \min_{\mathbf{W} \in \mathbb{R}^{d \times k}}
@@ -496,7 +549,7 @@ $$
 \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
 $$
 
-or equivalently,
+* matrix form:
 
 $$
 \min_{\mathbf{W} \in \mathbb{R}^{d \times k}}
@@ -601,3 +654,45 @@ $$
 \tag*{$\quad\blacksquare$}
 \end{align*}
 $$
+
+### Frobenius Norm
+
+The Frobenius norm of a matrix $\mathbf{A} \in \mathbb{R}^{m \times n}$ is defined as:
+
+$$
+\|\mathbf{A}\|_F = \sqrt{\sum_{i=1}^m \sum_{j=1}^n |A_{ij}|^2}.
+$$
+
+Namely, $\|\mathbf{A}\|_F$ is the 2-norm of the vector obtained by flattening $\mathbf{A}$ into a vector of length $mn$.
+
+Let $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_n$ be the columns of $\mathbf{A}$. Then,
+
+$$
+\|\mathbf{A}\|_F^2 = \sum_{j=1}^n \|\mathbf{a}_j\|_2^2.
+$$
+
+Relation between the Frobenius norm and the trace:
+
+$$
+\|\mathbf{A}\|_F^2
+= \operatorname{tr}(\mathbf{A} \mathbf{A}^\top)
+= \operatorname{tr}(\mathbf{A}^\top \mathbf{A}).
+$$
+
+*Proof*: Recall that $ \|\mathbf{A}\|_F^2 = \sum_{j=1}^n \|\mathbf{a}_j\|_2^2 $, where $\mathbf{a}_j$ are the columns of $\mathbf{A}$. Then, we have:
+
+$$
+\begin{align*}
+\|\mathbf{A}\|_F^2
+&= \sum_{j=1}^n \operatorname{tr}(\mathbf{a}_j \mathbf{a}_j^\top)
+&& \| \mathbf{v} \|_2^2 = \operatorname{tr}(\mathbf{v} \mathbf{v}^\top)
+\\
+&= \operatorname{tr}\left( \sum_{j=1}^n \mathbf{a}_j \mathbf{a}_j^\top \right)
+&& \text{linearity}
+\\
+&= \operatorname{tr}(\mathbf{A} \mathbf{A}^\top)
+&& \text{multiplying out } \mathbf{A} \mathbf{A}^\top
+\end{align*}
+$$
+
+The second equality follows from $\operatorname{tr}(\mathbf{A} \mathbf{B}) = \operatorname{tr}(\mathbf{B} \mathbf{A})$. $\quad\blacksquare$

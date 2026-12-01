@@ -73,7 +73,9 @@ In the following, we will
 2. Discuss the population PCA problem assuming access to the true covariance matrix.
 3. Discuss the empirical PCA problem based on empirical covariance matrices computed from the training data.
 
-## Orthogonal Projection onto a Subspace
+## Preliminaries
+
+### Orthogonal Projection onto a Subspace
 
 > Let $W$ be a $k$-dimensional subspace of $\mathbb{R}^d$ with an ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$. Then, for any vector $\mathbf{x} \in \mathbb{R}^d$, its ***orthogonal projection*** onto $W$ is given by
 >
@@ -168,93 +170,6 @@ Why introduce latent representations instead of working directly in the original
 * In practice, high-dimensional data often contains redundant or irrelevant information. By projecting the data onto a lower-dimensional latent space, we can capture the most informative features.
 * High-dimensional data does not always contain useful information. It may contain substantial noise. A lower-dimensional representation can suppress noise and improve the robustness of subsequent analyses.
 * Working with high-dimensional data is computationally expensive and more prone to overfitting. Dimensionality reduction helps mitigate both issues.
-
-## Population PCA
-
-In population PCA, we assume the first and second-order moments of the data distribution are known. Specifically, we are given:
-
-* $\mathbf{x} \in \mathbb{R}^d$: a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$.
-* $k$ with $1 \le k \le d$: the desired dimensionality of the latent space.
-
-The goal of population PCA is to find a $k$-dimensional subspace onto which the projected random vector retains the maximum variance. Equivalently, we seek an ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$ which spans the optimal subspace.
-
-Why variance maximization? We want to ensure that data points that are far apart in the original space remain well separated in the latent space. Maximizing variance helps preserve the underlying structure and patterns of the data, making the latent representation more meaningful for downstream tasks such as clustering, visualization, and classification.
-
-### Maximum Retained Variance Formulation
-
-
-Let $\mathbf{x} \in \mathbb{R}^d$ be a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$. For any matrix $\mathbf{W} \in \mathbb{R}^{d \times k}$ with ON columns, we have:
-
-1. The latent representation $\mathbf{z} = \mathbf{W}^\top \mathbf{x}$ has zero mean and covariance matrix:
-
-$$
-\mathbf{\Sigma}_{\mathbf{z}} = \mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}.
-$$
-
-2. The reconstruction $\tilde{\mathbf{x}} = \mathbf{W} \mathbf{z} = \mathbf{W} \mathbf{W}^\top \mathbf{x}$ has zero mean and covariance matrix:
-
-$$
-\mathbf{\Sigma}_{\tilde{\mathbf{x}}} = \mathbf{W} \mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W} \mathbf{W}^\top.
-$$
-
-The total variance of the reconstruction $\tilde{\mathbf{x}}$ is given by the trace of its covariance matrix and coincides with the total variance of the latent representation $\mathbf{z}$.
-
-$$
-\operatorname{tr}(\mathbf{\Sigma}_{\tilde{\mathbf{x}}}) = \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) = \operatorname{tr}(\mathbf{\Sigma}_{\mathbf{z}}).
-$$
-
-Hence, PCA can be formulated as finding a matrix $\mathbf{W}$ with ON columns that maximizes the total variance of the latent representation $\mathbf{z}$:
-
-> $$
-> \max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
-> $$
-
-Remarks:
-
-* Since $\operatorname{tr}(\boldsymbol{\Sigma}_{\mathbf{z}}) = \operatorname{tr}(\boldsymbol{\Sigma}_{\tilde{\mathbf{x}}})$, maximizing the variance of the latent representation $\mathbf{z}$ is equivalent to maximizing the variance of the reconstruction $\tilde{\mathbf{x}}$.
-* The problem can be equivalently formulated as maximizing the projected energy and minimizing the reconstruction error.
-
-### Maximum Projected Energy Formulation
-
-From the [probability theory](#trace-of-covariance-matrix), the total variance of $\mathbf{z}$ is equal to its expected squared 2-norm:
-
-$$
-\operatorname{tr}(\mathbf{\Sigma}_{\mathbf{z}})
-= \mathbb{E}[\|\mathbf{z}\|^2] = \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2]
-$$
-
-Likewise, the total variance of the reconstruction $\tilde{\mathbf{x}}$ is equal to its expected squared 2-norm:
-
-$$
-\operatorname{tr}(\mathbf{\Sigma}_{\tilde{\mathbf{x}}}) = \mathbb{E}[\|\tilde{\mathbf{x}}\|^2] = \mathbb{E}[\| \mathbf{W}^\top \mathbf{x}\|^2].
-$$
-
-Hence, the PCA can be formulated as finding a matrix $\mathbf{W}$ with ON columns that maximizes the expected squared norm of the projected data (or equivalently, the expected squared norm of the latent representation), i.e.,
-
-> $$
->\max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2] \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
-> $$
-
-### Minimum Reconstruction Error Formulation
-
-The reconstruction error of PCA satisfies the Pythagorean theorem in expectation:
-
-$$
-\mathbb{E}[\|\mathbf{x} \|^2] = \mathbb{E}[\| \tilde{\mathbf{x}}\|^2] + \mathbb{E}[\|\mathbf{x} - \tilde{\mathbf{x}}\|^2].
-$$
-
-By the fact that $\tilde{\mathbf{x}} = \mathbf{W}\mathbf{W}^\top \mathbf{x}$ and that $\mathbf{W}$ has ON columns, we have
-
-$$
-\mathbb{E}[\|\mathbf{x} \|^2]
- = \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2] + \mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2].
-$$
-
-The LHS does not depend on the choice of $\mathbf{W}$. Hence, maximzing the projected energy $\mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2]$ is equivalent to minimizing the expected reconstruction error $\mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2]$.
-
-> $$
-> \min_{\mathbf{W} \in \mathbb{R}^{d \times k}} \mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2] \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
-> $$
 
 ### Eigenvalue Decomposition of the Covariance Matrix
 
@@ -384,15 +299,113 @@ For each direction $\mathbf{u}_i$,
     \boldsymbol{\Sigma}_{\tilde{\mathbf{x}}_i} = \lambda_i \mathbf{u}_i \mathbf{u}_i^\top.
     $$
 
+## Population PCA
+
+In population PCA, we assume the first and second-order moments of the data distribution are known. Specifically, we are given:
+
+* $\mathbf{x} \in \mathbb{R}^d$: a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$.
+* $k$ with $1 \le k \le d$: the desired dimensionality of the latent space.
+
+The goal of population PCA is to find a $k$-dimensional subspace onto which the projected random vector retains the maximum variance. Equivalently, we seek an ON basis $\mathbf{w}_1, \dots, \mathbf{w}_k$ which spans the optimal subspace.
+
+Why variance maximization? We want to ensure that data points that are far apart in the original space remain well separated in the latent space. Maximizing variance helps preserve the underlying structure and patterns of the data, making the latent representation more meaningful for downstream tasks such as visualization and clustering.
+
+### Maximum Retained Variance Formulation
+
+Let $\mathbf{x} \in \mathbb{R}^d$ be a zero-mean random vector with covariance matrix $\mathbf{\Sigma}_{\mathbf{x}} = \mathbb{E}[\mathbf{x} \mathbf{x}^\top]$. For any matrix $\mathbf{W} \in \mathbb{R}^{d \times k}$ with ON columns, we have:
+
+1. The latent representation $\mathbf{z} = \mathbf{W}^\top \mathbf{x}$ has zero mean and covariance matrix:
+
+$$
+\mathbf{\Sigma}_{\mathbf{z}} = \mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}.
+$$
+
+2. The reconstruction $\tilde{\mathbf{x}} = \mathbf{W} \mathbf{z} = \mathbf{W} \mathbf{W}^\top \mathbf{x}$ has zero mean and covariance matrix:
+
+$$
+\mathbf{\Sigma}_{\tilde{\mathbf{x}}} = \mathbf{W} \mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W} \mathbf{W}^\top.
+$$
+
+The total variance of the reconstruction $\tilde{\mathbf{x}}$ is given by the trace of its covariance matrix and coincides with the total variance of the latent representation $\mathbf{z}$.
+
+$$
+\operatorname{tr}(\mathbf{\Sigma}_{\tilde{\mathbf{x}}})
+= \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W})
+= \operatorname{tr}(\mathbf{\Sigma}_{\mathbf{z}}).
+$$
+
+Hence, PCA can be formulated as finding a matrix $\mathbf{W}$ with ON columns that maximizes the total variance of the latent representation $\mathbf{z}$:
+
+> $$
+> \max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W}) \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+> $$
+
+Remarks:
+
+* Since $\operatorname{tr}(\boldsymbol{\Sigma}_{\mathbf{z}}) = \operatorname{tr}(\boldsymbol{\Sigma}_{\tilde{\mathbf{x}}})$, maximizing the variance of the latent representation $\mathbf{z}$ is equivalent to maximizing the variance of the reconstruction $\tilde{\mathbf{x}}$.
+* The problem can be equivalently formulated as maximizing the projected energy and minimizing the reconstruction error.
+
+### Maximum Projected Energy Formulation
+
+From the [probability theory](#trace-of-covariance-matrix), the total variance of $\mathbf{z} = \mathbf{W}^\top \mathbf{x}$ is equal to its expected squared 2-norm:
+
+$$
+\operatorname{tr}(\mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W})
+= \operatorname{tr}(\mathbf{\Sigma}_{\mathbf{z}})
+= \mathbb{E}[\|\mathbf{z}\|^2] = \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2]
+$$
+
+Likewise, for the reconstruction $\tilde{\mathbf{x}} = \mathbf{W}\mathbf{W}^\top \mathbf{x}$, we have:
+$$
+\operatorname{tr}(\mathbf{\Sigma}_{\tilde{\mathbf{x}}})
+= \mathbb{E}[\|\tilde{\mathbf{x}}\|^2]
+= \mathbb{E}[\|\mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2]
+= \mathbb{E}[\| \mathbf{W}^\top \mathbf{x}\|^2].
+$$
+
+Hence, the PCA can be formulated as finding a matrix $\mathbf{W}$ with ON columns that maximizes the expected squared norm of the projected data (or equivalently, the expected squared norm of the latent representation), i.e.,
+
+> $$
+>\max_{\mathbf{W} \in \mathbb{R}^{d \times k}} \mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2] \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+> $$
+
+### Minimum Reconstruction Error Formulation
+
+The reconstruction error of PCA satisfies the Pythagorean theorem in expectation:
+
+$$
+\mathbb{E}[\|\mathbf{x} \|^2] = \mathbb{E}[\| \tilde{\mathbf{x}}\|^2] + \mathbb{E}[\|\mathbf{x} - \tilde{\mathbf{x}}\|^2].
+$$
+
+By the fact that $\tilde{\mathbf{x}} = \mathbf{W}\mathbf{W}^\top \mathbf{x}$ and that $\mathbf{W}$ has ON columns, we have
+
+$$
+\underbrace{\mathbb{E}[\|\mathbf{x} \|^2]}_{\text{indep. of } \mathbf{W}}
+= \underbrace{\mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2]}_{\uparrow \text{, the better}} + \underbrace{\mathbb{E}[\|\mathbf{x}- \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2]}_{\downarrow \text{, the better}}.
+$$
+
+The LHS does not depend on the choice of $\mathbf{W}$. Hence, maximzing the projected energy $\mathbb{E}[\|\mathbf{W}^\top \mathbf{x}\|^2]$ is equivalent to minimizing the expected reconstruction error $\mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2]$.
+
+> $$
+> \min_{\mathbf{W} \in \mathbb{R}^{d \times k}} \mathbb{E}[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2] \quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k.
+> $$
+
 ### Optimal Solution of Population PCA
 
-> The optimal solution to the population PCA problem is the matrix $\mathbf{W}$ whose columns are the eigenvectors of $\boldsymbol{\Sigma}_{\mathbf{x}}$ corresponding to its $k$ largest eigenvalues.
+> An optimal solution to the population PCA problem is the matrix $\mathbf{W}$ whose columns are the ON eigenvectors of $\boldsymbol{\Sigma}_{\mathbf{x}}$ corresponding to its $k$ largest eigenvalues.
 
-Let $\lambda_1 \ge \dots \ge \lambda_k$ be the $k$ largest eigenvalues of $\boldsymbol{\Sigma}_{\mathbf{x}}$, and $\mathbf{u}_1, \dots, \mathbf{u}_k$ be the corresponding eigenvectors. Then, the optimal solution to the population PCA problem is given by
+Let $\lambda_1 \ge \dots \ge \lambda_k$ be the $k$ largest eigenvalues of $\boldsymbol{\Sigma}_{\mathbf{x}}$, and $\mathbf{u}_1, \dots, \mathbf{u}_k$ be the corresponding ON eigenvectors. Then, an optimal solution to the population PCA problem is given by
 
 $$
 \mathbf{W}_* = [\mathbf{u}_1, \dots, \mathbf{u}_k].
 $$
+
+The optimal subspace is the span of $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$.
+
+Remarks:
+
+* If $\lambda_k > \lambda_{k+1}$, then the optimal subspace is unique. Otherwise, we can replace some of the eigenvectors corresponding to $\lambda_k$ with those corresponding to $\lambda_{k+1}$ and form another optimal subspace.
+* Even if the optimal subspace is unique, the choice of the ON basis for the subspace is not unique, and so the optimal solution $\mathbf{W}_*$ is not unique.
 
 The maximum retained variance by the optimal solution is given by the sum of the $k$ largest eigenvalues of $\boldsymbol{\Sigma}_{\mathbf{x}}$:
 
@@ -413,7 +426,6 @@ $$
 \min_{\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k}
 \mathbb{E}\left[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|_2^2\right] = \sum_{i=k+1}^d \lambda_i.
 $$
-
 
 ## Empirical PCA
 
@@ -443,26 +455,116 @@ $$
 \end{align}
 $$
 
-Hence,
+Hence, for any $\mathbf{W} \in \mathbb{R}^{d \times k}$ with ON columns (i.e., $\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k$), we have the following:
 
-* The total retained variance of the projected training data is:
+* The average retained variance of training data projected onto the column space of $\mathbf{W}$ is:
     $$
     \operatorname{tr}(\mathbf{W}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{W})
     \approx \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) = \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
     $$
 
-* The total energy of the projected training data is:
+* The average energy of the projected training data is:
     $$
     \mathbb{E}\left[\|\mathbf{W}^\top \mathbf{x}\|_2^2\right]
     \approx \operatorname{tr}(\mathbf{W}^\top \hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{W}) = \frac{1}{n} \operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
     $$
 
-* The total reconstruction error of the projected training data is:
+* The average reconstruction error of the projection is:
     $$
-    \mathbb{E}\left[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|_2^2\right]
-    \approx \frac{1}{n} \sum_{i=1}^n \|\mathbf{x}_i - \mathbf{W}\mathbf{W}^\top \mathbf{x}_i\|_2^2
-    = \frac{1}{n} \|\mathbf{X} - \mathbf{W}\mathbf{W}^\top \mathbf{X}\|_F^2
+    \mathbb{E}\left[\left\| \mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x} \right\|_2^2\right]
+    \approx \frac{1}{n} \sum_{i=1}^n \left\|\mathbf{x}_i - \mathbf{W}\mathbf{W}^\top \mathbf{x}_i\right\|_2^2
+    = \frac{1}{n} \left\|\mathbf{X} - \mathbf{W}\mathbf{W}^\top \mathbf{X}\right\|_F^2
     $$
+
+During optimization, we discard the scaling factor $\frac{1}{n}$ and directly optimize the total retained variance or total reconstruction error.
+
+### Equivalent Formulations of Empirical PCA
+
+Maximum retained variance (or projection energy) formulation:
+
+$$
+\max_{\mathbf{W} \in \mathbb{R}^{d \times k}}
+\operatorname{tr}(\mathbf{W}^\top \mathbf{X} \mathbf{X}^\top \mathbf{W})
+\quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
+$$
+
+Minimum reconstruction error formulation:
+
+$$
+\min_{\mathbf{W} \in \mathbb{R}^{d \times k}}
+\sum_{i=1}^n \left\|\mathbf{x}_i - \mathbf{W}\mathbf{W}^\top \mathbf{x}_i\right\|_2^2
+\quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
+$$
+
+or equivalently,
+
+$$
+\min_{\mathbf{W} \in \mathbb{R}^{d \times k}}
+\left\|\mathbf{X} - \mathbf{W}\mathbf{W}^\top \mathbf{X}\right\|_F^2
+\quad \text{s.t.} \quad \mathbf{W}^\top \mathbf{W} = \mathbf{I}_k
+$$
+
+### Optimal Solution of Empirical PCA
+
+The optimal solution of empirical PCA is obtained by selecting the top $k$ eigenvectors of the sample covariance matrix $\hat{\mathbf{\Sigma}}_{\mathbf{x}} = \frac{1}{n} \mathbf{X} \mathbf{X}^\top$ corresponding to the largest $k$ eigenvalues. Formally, let
+
+$$
+\hat{\mathbf{\Sigma}}_{\mathbf{x}} \mathbf{u}_i = \lambda_i \mathbf{u}_i, \quad i = 1, \dots, k,
+$$
+
+where $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_k$ are the largest $k$ eigenvalues of $\hat{\mathbf{\Sigma}}_{\mathbf{x}}$, and $\mathbf{u}_1, \dots, \mathbf{u}_k$ are the corresponding eigenvectors. The optimal solution is then
+
+$$
+\mathbf{W}_* = [\mathbf{u}_1, \dots, \mathbf{u}_k].
+$$
+
+### Connection to SVD
+
+The empirical PCA solution can also be obtained via the singular value decomposition (SVD) of the data matrix $\mathbf{X}$. Let
+
+$$
+\mathbf{X} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^\top
+$$
+
+be the SVD of $\mathbf{X}$, where
+
+* $\mathbf{U} \in \mathbb{R}^{d \times d}$ is orthogonal and contains the left singular vectors of $\mathbf{X}$.
+* $\mathbf{\Sigma} \in \mathbb{R}^{d \times n}$ is diagonal and contains the singular values of $\mathbf{X}$.
+* $\mathbf{V} \in \mathbb{R}^{n \times n}$ is orthogonal and contains the right singular vectors of $\mathbf{X}$.
+
+Without loss of generality, assume that singular values are sorted in descending order in $\mathbf{\Sigma}$: $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_d \ge 0$.
+
+Note that the eigenvectors of $\mathbf{X} \mathbf{X}^\top$ are the left singular vectors of $\mathbf{X}$:
+
+$$
+\mathbf{X} \mathbf{X}^\top
+= \underbrace{\mathbf{U} (\mathbf{\Sigma} \mathbf{\Sigma}^\top) \mathbf{U}^\top}_{\text{EVD of } \mathbf{X} \mathbf{X}^\top}
+$$
+
+and the corresponding eigenvalues are the squared singular values of $\mathbf{X}$:
+
+$$
+\mathbf{\Sigma} \mathbf{\Sigma}^\top =
+\begin{bmatrix}
+\sigma_1^2 & & \\
+& \ddots & \\
+& & \sigma_d^2
+\end{bmatrix}
+$$
+
+Hence, the top $k$ eigenvectors of $\mathbf{X} \mathbf{X}^\top$ corresponding to the largest $k$ eigenvalues are the first $k$ left singular vectors of $\mathbf{X}$, i.e., the first $k$ columns of $\mathbf{U}$.
+
+The maximum retained variance achieved by the optimal solution is the sum of the largest $k$ squared singular values of $\mathbf{X}$:
+
+$$
+\sum_{i=1}^k \sigma_i^2.
+$$
+
+The minimum reconstruction error achieved by the optimal solution is the sum of the smallest $d-k$ squared singular values of $\mathbf{X}$:
+
+$$
+\sum_{i=k+1}^d \sigma_i^2.
+$$
 
 
 ## Appendix

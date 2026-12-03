@@ -57,6 +57,8 @@ Practical interpretation of GMM parameters:
 
 In this section, we assume that all GMM parameters are known.
 
+<img src="./figs/gmm.svg" alt="gmm" width="400" />
+
 ### Generative Modeling Perspective
 
 Introduce a latent random variable $Z \in\{1,\dots, K \}$ with categorical distribution, parameterized by $\pi_k$
@@ -175,7 +177,7 @@ Suppose we trained a GMM. What can we do with it?
 
 ### Clustering
 
-Given a new data point $x^\text{new}$, we can predict which cluster it belongs to by maximizing the posterior probability $p_{Z\vert X}(k\vert x^\text{new}) $.
+Given a new data point $x^\text{new}$, we can predict which cluster it belongs to by maximizing the posterior probability $p_{Z\vert X}(k\vert x^\text{new})$.
 
 $$
 \DeclareMathOperator*{\argmax}{arg\,max\:}

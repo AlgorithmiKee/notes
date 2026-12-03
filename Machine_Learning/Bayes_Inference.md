@@ -125,6 +125,8 @@ Not to be confused: posterior vs. posterior predictive
 * posterior $p(\boldsymbol{\theta} \mid D)$: distribution of parameter vector $\boldsymbol{\theta}$ after observing $D$. It quantifies the importance of each $\boldsymbol{\theta}$ after we saw $D$.
 * posterior predictive $p(\mathbf x_* \mid D)$: predictive distribution of unseen observation $\mathbf x_*$. It is the average of the likelihood $p(\mathbf x_* \mid \boldsymbol{\theta})$ according to the posterior.
 
+<img src="figs/roadmap_stat_ml.pdf" alt="point_estm_vs_inference" width="500">
+
 ### Bayesian Inference vs MAP
 
 Both methods

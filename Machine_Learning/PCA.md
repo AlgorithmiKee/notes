@@ -116,7 +116,7 @@ z_i &= \mathbf{w}_i^\top \mathbf{x}
 \end{align*}
 $$
 
-<img src="./figs/pca_ortho_principle.svg" alt="pca_ortho_principle" style="zoom:5%;" />
+<img src="./figs/pca_ortho_principle.svg" alt="pca_ortho_principle" width="300" />
 
 Let $\mathbf{W} = [\mathbf{w}_1 \mid \dots \mid \mathbf{w}_k] \in \mathbb{R}^{d \times k}$ be the matrix whose columns are the ON basis vectors of $W$. Define $\mathbf{z} = [z_1, \dots, z_k]^\top \in \mathbb{R}^k$. Then, the orthogonal projection of $\mathbf{x}$ onto $W$ can be expressed in matrix form as:
 >
@@ -143,7 +143,7 @@ Remarks:
 
 ### Encoder-Decoder View of Orthogonal Projection
 
-<img src="./figs/pca_encoder_decoder.svg" alt="pca_encoder_decoder" style="zoom:10%;" />
+<img src="./figs/pca_encoder_decoder.svg" alt="pca_encoder_decoder" width="300" />
 
 Recall the chain:
 
@@ -280,7 +280,7 @@ $$
 >
 > where $\lambda_i \mathbf{u}_i \mathbf{u}_i^\top$ represents the covariance matrix along the direction of the eigenvector $\mathbf{u}_i$.
 
-<img src="figs/cov_mtx_EVD.svg" alt="Covariance Matrix EVD">
+<img src="figs/cov_mtx_EVD.svg" alt="Covariance Matrix EVD" width="600">
 
 Indeed, the random vector $\mathbf{x}$ can be expressed w.r.t the ON basis $ \{\mathbf{u}_i\}_{i=1}^d $ with random coefficients $\{z_i\}_{i=1}^d$ as:
 

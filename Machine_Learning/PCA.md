@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Principal Component Analysis
 
+[toc]
+
 ## Motivation
 
 ### Point Cloud on a Line
@@ -521,7 +523,7 @@ Hence, for any $\mathbf{W} \in \mathbb{R}^{d \times k}$ with ON columns (i.e., $
     && \text{def. of } \|\cdot\|_F^2
     \end{align*}
     $$
- 
+
     Minimizing any of the above RHS quantities over $\mathbf{W}$ subject to $\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k$ gives a valid empirical PCA solution.
 
 ### Optimal Solution of Empirical PCA

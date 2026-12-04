@@ -132,14 +132,18 @@ Let $\mathbf{W} = [\mathbf{w}_1 \mid \dots \mid \mathbf{w}_k] \in \mathbb{R}^{d 
 Remarks:
 
 * $\mathbf{W} \mathbf{W}^\top$ is called the ***orthogonal projection matrix*** onto the column space of $\mathbf{W}$.
-* It is easy to verify that the norms satisfy the Pythagorean theorem:
+* Norm of the projection:
+  $$
+  \begin{align}
+    \| \tilde{\mathbf{x}} \|
+    &= \| \mathbf{W} \mathbf{W}^\top \mathbf{x} \| = \| \mathbf{z} \| = \| \mathbf{W}^\top \mathbf{x} \| = \sqrt{\sum_{i=1}^k (\mathbf{w}_i^\top \mathbf{x})^2}
+  \end{align}
+  $$
+* Pythagorean theorem:
   $$
   \begin{align}
     \| \mathbf{x} \|^2
     &= \| \tilde{\mathbf{x}} \|^2 + \| \mathbf{x} - \tilde{\mathbf{x}} \|^2
-    \\
-    \| \tilde{\mathbf{x}} \|
-    &= \| \mathbf{z} \| = \| \mathbf{W}^\top \mathbf{x} \| = \sqrt{\sum_{i=1}^k (\mathbf{w}_i^\top \mathbf{x})^2}
   \end{align}
   $$
 
@@ -201,6 +205,12 @@ $$
 > \boldsymbol{\Sigma}_{\mathbf{x}} = \mathbf{U} \mathbf{\Lambda} \mathbf{U}^\top,
 > $$
 >
+> or equivalently as a weighted sum of rank-one matrices formed by its eigenvectors:
+>
+> $$
+> \boldsymbol{\Sigma}_{\mathbf{x}} = \sum_{i=1}^d \lambda_i \mathbf{u}_i \mathbf{u}_i^\top
+> $$
+>
 > where
 >
 > * $\mathbf{\Lambda} = \operatorname{diag}(\lambda_1, \dots, \lambda_d)$ with $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d \ge 0$.
@@ -208,53 +218,46 @@ $$
 
 So far, we derived the EVD of the covariance matrix using standard linear algebra techniques. Now, we discuss the statistical interpretation of the eigenvalues and eigenvectors of the covariance matrix.
 
-> Suppose $\mathbf{u} \in \mathbb{R}^d$ is a unit eigenvector of $\boldsymbol{\Sigma}_{\mathbf{x}}$ with eigenvalue $\lambda$, i.e.,
+Suppose $\mathbf{u} \in \mathbb{R}^d$ is a unit eigenvector of $\boldsymbol{\Sigma}_{\mathbf{x}}$ with eigenvalue $\lambda$, i.e.,
+
+$$
+\boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{u} = \lambda \mathbf{u}.
+$$
+
+Let $z$ be the coordinate of $\mathbf{x}$ along the direction of $\mathbf{u}$, and $\tilde{\mathbf{x}}$ be the projection of $\mathbf{x}$ along $\mathbf{u}$, i.e,
+
+$$
+z = \mathbf{u}^\top \mathbf{x}, \quad \tilde{\mathbf{x}} = z \mathbf{u}.
+$$
+
+From probability theory, we have
+
+$$
+\begin{align*}
+\sigma^2_z &= \mathbf{u}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{u} = \mathbf{u}^\top (\lambda \mathbf{u}) = \lambda.
+\\
+\boldsymbol{\Sigma}_{\tilde{\mathbf{x}}} &= \mathbf{u} \sigma^2_z \mathbf{u}^\top = \lambda \mathbf{u} \mathbf{u}^\top
+\end{align*}
+$$
+
+> Therefore, each eigenvalue $\lambda$ of $\boldsymbol{\Sigma}_{\mathbf{x}}$ represents:
 >
->$$
->\boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{u} = \lambda \mathbf{u}.
->$$
->
-> Let $z$ be the score (coordinate) of $\mathbf{x}$ along the direction of $\mathbf{u}$, and $\tilde{\mathbf{x}}$ be the reconstruction (projection) of $\mathbf{x}$ along $\mathbf{u}$, i.e.,
->
->$$
->z = \mathbf{u}^\top \mathbf{x}, \quad \tilde{\mathbf{x}} = z \mathbf{u}.
->$$
->
-> Then, $\lambda$ represents:
->
-> 1. The variance of the score $z$ along $\mathbf{u}$:
+> 1. The variance of the coordinate $z = \mathbf{u}^\top \mathbf{x}$:
 >    $$
 >    \sigma^2_z = \lambda.
 >    $$
 >
-> 1. The total variance of the reconstruction $\tilde{\mathbf{x}}$ along $\mathbf{u}$:
+> 1. The total variance of the projection of $\mathbf{x}$ onto $\mathbf{u}$:
 >    $$
 >    \operatorname{tr}(\boldsymbol{\Sigma}_{\tilde{\mathbf{x}}}) = \lambda.
 >    $$
 >
-> 1. The expected squared 2-norm of the reconstruction $\tilde{\mathbf{x}}$:
+> 1. The expected squared 2-norm of the projection $\tilde{\mathbf{x}}$:
 >    $$
 >    \mathbb{E}[\|\tilde{\mathbf{x}}\|_2^2] = \lambda.
 >    $$
 
-*Proof*: Recall in probability theory: Let $\mu_X$ and $\Sigma_X$ be the mean and covariance matrix of a random vector $X$. Then:
-$$
-Y = AX \implies \mu_Y = A \mu_X, \quad \Sigma_Y = A \Sigma_X A^\top
-$$
-
-Hence, the variance of the score and the covariance matrix of the reconstruction can be computed as:
-
-$$
-\begin{align*}
-z = \mathbf{u}^\top \mathbf{x}
-&\implies \sigma^2_z = \mathbf{u}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{u} = \mathbf{u}^\top (\lambda \mathbf{u}) = \lambda.
-\\
-\tilde{\mathbf{x}} = z \mathbf{u}
-&\implies \boldsymbol{\Sigma}_{\tilde{\mathbf{x}}} = \mathbf{u} \sigma^2_z \mathbf{u}^\top = \lambda \mathbf{u} \mathbf{u}^\top
-\end{align*}
-$$
-
-For the 2nd claim, we have
+*Proof*: The 1st claim is already shown. For the 2nd claim, we have
 
 $$
 \operatorname{tr}(\boldsymbol{\Sigma}_{\tilde{\mathbf{x}}})
@@ -274,17 +277,7 @@ $$
 \tag*{$\quad\blacksquare$}
 $$
 
-> The EVD $\boldsymbol{\Sigma}_{\mathbf{x}} = \mathbf{U} \boldsymbol{\Lambda} \mathbf{U}^\top$ can be expressed equivalently as a weighted sum of rank-one matrices formed by its eigenvectors:
->
-> $$
-> \boldsymbol{\Sigma}_{\mathbf{x}} = \sum_{i=1}^d \lambda_i \mathbf{u}_i \mathbf{u}_i^\top
-> $$
->
-> where $\lambda_i \mathbf{u}_i \mathbf{u}_i^\top$ represents the covariance matrix along the direction of the eigenvector $\mathbf{u}_i$.
-
-<img src="figs/cov_mtx_EVD.svg" alt="Covariance Matrix EVD" width="600">
-
-Indeed, the random vector $\mathbf{x}$ can be expressed w.r.t the ON basis $ \{\mathbf{u}_i\}_{i=1}^d $ with random coefficients $\{z_i\}_{i=1}^d$ as:
+Any zero-mean random vector $\mathbf{x} \in \mathbb{R}^d$ can be expressed w.r.t the ON eigenbasis $ \{\mathbf{u}_i\}_{i=1}^d $ obtained from the EVD of its covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ as:
 
 $$
 \mathbf{x} = \sum_{i=1}^d z_i \mathbf{u}_i, \quad z_i = \mathbf{u}_i^\top \mathbf{x}.
@@ -292,14 +285,53 @@ $$
 
 For each direction $\mathbf{u}_i$,
 
-* the variance of the coefficient (score) $z_i$ is given by
+* the variance of the coordinate $z_i$ is the eigenvalue of $\mathbf{\Sigma}_{\mathbf{x}}$ associated with $\mathbf{u}_i$:
     $$
     \sigma^2_{z_i} = \lambda_i.
     $$
-* the covariance matrix of the projection onto $\mathbf{u}_i$ is given by
+* the covariance matrix of the projection $\tilde{\mathbf{x}}_i = z_i \mathbf{u}_i$ is
     $$
     \boldsymbol{\Sigma}_{\tilde{\mathbf{x}}_i} = \lambda_i \mathbf{u}_i \mathbf{u}_i^\top.
     $$
+
+For any distinct eigenvectors $\mathbf{u}_i$ and $\mathbf{u}_j$ with $i \ne j$,
+
+* the coordinates $z_i$ and $z_j$ are uncorrelated:
+    $$
+    \operatorname{Cov}(z_i, z_j) = 0.
+    $$
+* the projections $\tilde{\mathbf{x}}_i = z_i \mathbf{u}_i$ and $\tilde{\mathbf{x}}_j = z_j \mathbf{u}_j$ are uncorrelated:
+    $$
+    \operatorname{Cov}(\tilde{\mathbf{x}}_i, \tilde{\mathbf{x}}_j) = \mathbf{0} \in \mathbb{R}^{d \times d}.
+    $$
+
+*Proof*: Without loss of generality, consider $i = 1$ and $j = 2$. We apply  bilinearity of covariance ($\blacktriangleright$ see [appendix](#covariance-matrix)):
+
+$$
+\begin{align*}
+\operatorname{Cov}(z_1, z_2)
+&= \operatorname{Cov}(\mathbf{u}_1^\top \mathbf{x}, \mathbf{u}_2^\top \mathbf{x})
+&& \text{def. of } z_i \\
+&= \mathbf{u}_1^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{u}_2
+&& \text{bilinearity of covariance}\\
+&= \mathbf{u}_1^\top (\lambda_2 \mathbf{u}_2)
+&& \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{u}_i = \lambda_i \mathbf{u}_i \\
+&= 0.
+&& \mathbf{u}_1^\top \mathbf{u}_2 = 0
+\end{align*}
+$$
+
+Hence, the coordinates $z_i$ and $z_j$ are uncorrelated. Using the same argument, we can show that the projections $\tilde{\mathbf{x}}_i$ and $\tilde{\mathbf{x}}_j$ are uncorrelated as well. $\quad\blacksquare$
+
+The statistical interpretation of the identity
+
+$$
+\mathbf{\Sigma}_{\mathbf{x}} = \sum_{i=1}^d \lambda_i \mathbf{u}_i \mathbf{u}_i^\top.
+$$
+
+is that $\mathbf{\Sigma}_{\mathbf{x}}$ is a sum of the covariance matrices obtained by projecting $\mathbf{x}$ onto each eigenvector.
+
+<img src="figs/cov_mtx_EVD.svg" alt="Covariance Matrix EVD" width="600">
 
 ## Population PCA
 
@@ -328,7 +360,7 @@ $$
 \mathbf{\Sigma}_{\tilde{\mathbf{x}}} = \mathbf{W} \mathbf{W}^\top \mathbf{\Sigma}_{\mathbf{x}} \mathbf{W} \mathbf{W}^\top.
 $$
 
-The total variance of the reconstruction $\tilde{\mathbf{x}}$ is given by the trace of its covariance matrix and coincides with the total variance of the latent representation $\mathbf{z}$.
+The total variance of the reconstruction $\tilde{\mathbf{x}}$ is given by the trace of its covariance matrix and coincides with the total variance of the latent representation $\mathbf{z}$:
 
 $$
 \operatorname{tr}(\mathbf{\Sigma}_{\tilde{\mathbf{x}}})
@@ -428,6 +460,41 @@ $$
 \min_{\mathbf{W}^\top \mathbf{W} = \mathbf{I}_k}
 \mathbb{E}\left[\|\mathbf{x} - \mathbf{W}\mathbf{W}^\top \mathbf{x}\|^2\right] = \sum_{i=k+1}^d \lambda_i.
 $$
+
+*Proof of optimality*: We will show that for all feasible $\mathbf{W}$,
+
+$$
+\operatorname{tr}(\mathbf{W}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{W}) \le \sum_{i=1}^k \lambda_i,
+$$
+
+with equality iff $\mathbf{W}$ consists of the top $k$ eigenvectors of $\boldsymbol{\Sigma}_{\mathbf{x}}$. Using the EVD of $\boldsymbol{\Sigma}_{\mathbf{x}}$, we can express the objective as
+
+$$
+\begin{align*}
+\operatorname{tr}(\mathbf{W}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{W})
+&= \operatorname{tr}\left(\mathbf{W}^\top \left(\sum_{i=1}^d \lambda_i \mathbf{u}_i \mathbf{u}_i^\top\right) \mathbf{W}\right) \\
+&= \sum_{i=1}^d \lambda_i \operatorname{tr}\left(\mathbf{W}^\top \mathbf{u}_i \mathbf{u}_i^\top \mathbf{W}\right) \\
+&= \sum_{i=1}^d \lambda_i \|\mathbf{W}^\top \mathbf{u}_i\|^2 \\
+\end{align*}
+$$
+
+For each $\mathbf{W}^\top \mathbf{u}_i$, we apply the Pythagorean theorem by decomposing $\mathbf{u}_i$ into $\operatorname{col}(\mathbf{W})$ and its orthogonal complement:
+
+$$
+\begin{align*}
+0\le \|\mathbf{W}^\top \mathbf{u}_i\|^2
+&= \|\mathbf{W} \mathbf{W}^\top \mathbf{u}_i\|^2 \\
+&= \| \mathbf{u}_i \|^2 - \| (\mathbf{I} - \mathbf{W} \mathbf{W}^\top) \mathbf{u}_i \|^2 \\
+&\le \| \mathbf{u}_i \|^2 = 1 \\
+\end{align*}
+$$
+
+Hence, we have 
+$$
+\|\mathbf{W}^\top \mathbf{u}_i\|^2 \in [0, 1], \quad \forall i = 1, \dots, d.
+$$
+
+TODO: complete the proof.
 
 ## Empirical PCA
 
@@ -636,18 +703,31 @@ $$
 \end{cases}
 $$
 
-
 ## Appendix
 
-### Trace of Covariance Matrix
+### Covariance Matrix
 
-For a random vector $\mathbf{x}$ with mean $\boldsymbol{\mu}_{\mathbf{x}}$ and covariance matrix $\boldsymbol{\Sigma}_{\mathbf{x}}$, we have
-$$
-\mathbb{E}\left[ \|\mathbf{x}\|_2^2 \right]
-= \operatorname{tr}(\boldsymbol{\Sigma}_{\mathbf{x}}) + \|\boldsymbol{\mu}_{\mathbf{x}}\|_2^2.
-$$
+For a random vector $\mathbf{x} \in \mathbb{R}^d$ with mean $\boldsymbol{\mu}_{\mathbf{x}}$ and covariance matrix $\boldsymbol{\Sigma}_{\mathbf{x}}$, we have
 
-*Proof*: We use the fact that the trace of the outer product of a vector with itself equals the squared 2-norm of the vector:
+1. "Trace trick" identity:
+    $$
+    \begin{align}
+    \mathbb{E}\left[ \|\mathbf{x}\|_2^2 \right]
+    = \operatorname{tr}(\boldsymbol{\Sigma}_{\mathbf{x}}) + \|\boldsymbol{\mu}_{\mathbf{x}}\|_2^2.
+    \end{align}
+    $$
+
+1. Bilinearity of covariance matrix:
+    $$
+    \begin{align}
+    \operatorname{Cov}(\mathbf{A} \mathbf{x}, \mathbf{B} \mathbf{x}) &= \mathbf{A} \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{B}^\top, &&\forall \mathbf{A} \in \mathbb{R}^{m \times d}, \mathbf{B} \in \mathbb{R}^{n \times d}
+    \\
+    \operatorname{Cov}(\mathbf{u}^\top \mathbf{x}, \ \mathbf{v}^\top \mathbf{x})
+    &= \mathbf{u}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{v}, &&\forall \mathbf{u}, \mathbf{v} \in \mathbb{R}^d.
+    \end{align}
+    $$
+
+*Proof 1*: We use the fact that the trace of the outer product of a vector with itself equals the squared 2-norm of the vector:
 
 $$
 \operatorname{tr}(\mathbf{x} \mathbf{x}^\top)
@@ -668,6 +748,28 @@ $$
 \\
 &= \operatorname{tr}(\boldsymbol{\Sigma}_{\mathbf{x}}) + \operatorname{tr}(\boldsymbol{\mu}_{\mathbf{x}} \boldsymbol{\mu}_{\mathbf{x}}^\top) \\
 &= \operatorname{tr}(\boldsymbol{\Sigma}_{\mathbf{x}}) + \|\boldsymbol{\mu}_{\mathbf{x}}\|_2^2.
+\tag*{$\quad\blacksquare$}
+\end{align*}
+$$
+
+*Proof 2*: Note that the second identity is a special case of the first identity with $\mathbf{A} = \mathbf{u}^\top$ and $\mathbf{B} = \mathbf{v}^\top$. It is sufficient to prove the first identity.
+
+The first order moments are
+
+$$
+\mathbb{E}[\mathbf{A} \mathbf{x}] = \mathbf{A} \boldsymbol{\mu}_{\mathbf{x}}, \quad
+\mathbb{E}[\mathbf{B} \mathbf{x}] = \mathbf{B} \boldsymbol{\mu}_{\mathbf{x}}.
+$$
+
+Then we have
+$$
+\begin{align*}
+\operatorname{Cov}(\mathbf{A} \mathbf{x}, \mathbf{B} \mathbf{x})
+&= \mathbb{E}\left[(\mathbf{A} \mathbf{x} - \mathbf{A} \boldsymbol{\mu}_{\mathbf{x}}) \cdot (\mathbf{B} \mathbf{x} - \mathbf{B} \boldsymbol{\mu}_{\mathbf{x}})^\top\right]
+\\
+&= \mathbb{E}\left[\mathbf{A} (\mathbf{x} - \boldsymbol{\mu}_{\mathbf{x}}) \cdot (\mathbf{x} - \boldsymbol{\mu}_{\mathbf{x}})^\top \mathbf{B}^\top\right]
+\\
+&= \mathbf{A} \underbrace{\mathbb{E}\left[(\mathbf{x} - \boldsymbol{\mu}_{\mathbf{x}}) \cdot (\mathbf{x} - \boldsymbol{\mu}_{\mathbf{x}})^\top\right]}_{\boldsymbol{\Sigma}_{\mathbf{x}}} \mathbf{B}^\top
 \tag*{$\quad\blacksquare$}
 \end{align*}
 $$

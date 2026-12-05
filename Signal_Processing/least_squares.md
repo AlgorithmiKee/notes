@@ -1,11 +1,11 @@
 ---
-title: "Orthogonality Principle"
+title: "Least Squares"
 author: "Ke Zhang"
 date: "2025"
 fontsize: 12pt
 ---
 
-# Orthogonality Principle
+# Least Squares and Orthogonality Principle
 
 [toc]
 
@@ -13,7 +13,9 @@ $$
 \newcommand{\herm}{\mathsf{H}}
 $$
 
-Let $\mathbb F$ denote either $\mathbb R$ or $\mathbb C$. Then, $(H,\mathbb F)$ is a Hilber space iff all of the following are true
+## Hilbert Spaces
+
+Let $\mathbb F$ denote either $\mathbb R$ or $\mathbb C$. Then, $(H,\mathbb F)$ is a Hilbert space iff all of the following are true
 
 1. $(H,\mathbb F)$ is a vector space.
 1. $H$ is equipped with inner product $\langle\cdot,\cdot\rangle: H\times H \to \mathbb F$.
@@ -67,8 +69,9 @@ Commonly used Hilbert spaces and their inner products
   \langle X,Y\rangle = \mathbb E[\overline{X}Y] = \int_{\Omega} \overline{X(\omega)}Y(\omega) \,\mathrm d\mathbb P
   $$
 
-**Subspace Approximation Problem**  
-Let $\mathbf x_1, \dots, \mathbf x_n, \mathbf y\in H$. We woule like to find a vector $\hat{\mathbf y}\in\operatorname{span}(\mathbf x_1, \dots, \mathbf x_n)$ s.t. $\hat{\mathbf y}$ is as close to $\mathbf y$ as possible. Formally, we would like to solve
+## Abstract Least Squares Problem
+
+Let $\mathbf x_1, \dots, \mathbf x_n, \mathbf y\in H$. We would like to find a vector $\hat{\mathbf y}\in\operatorname{span}(\mathbf x_1, \dots, \mathbf x_n)$ s.t. $\hat{\mathbf y}$ is as close to $\mathbf y$ as possible. Formally, we would like to solve
 
 > $$
 > \begin{align}
@@ -91,7 +94,8 @@ Remark:
 * The equivalent formulation is straight forward as $\hat{\mathbf y}=\sum_{k=1}^n  w_k\mathbf x_k$.
 * The spanning vectors $\mathbf x_1, \dots, \mathbf x_n$ are not necessarily linearly independent.
 
-**Orthogonality Principle**  
+### Orthogonality Principle
+
 Let $U=\operatorname{span}(\mathbf x_1, \dots, \mathbf x_n)$. The optimal solution of the subspace approximation problem is the orthogonal projection of $\mathbf y$ to $U$. The approximation error $\hat{\mathbf y} - \mathbf y$ lies in the orthogonal complement of $U$. In particular,
 
 > $$
@@ -100,7 +104,7 @@ Let $U=\operatorname{span}(\mathbf x_1, \dots, \mathbf x_n)$. The optimal soluti
 > \end{align}
 > $$
 
-Now, we calculate the optimal coefficients as follows. Reformulate the orthogonality principle into
+Now, we calculate the optimal coefficients as follows. Reformulate the orthogonality equations into
 $$
 \begin{align*}
 \langle \hat{\mathbf y},\mathbf x_k \rangle
@@ -159,7 +163,9 @@ Remarks:
 
 * The matrix $\mathbf G$ is called ***Gram matrix*** (or ***kernel matrix***) of $\mathbf x_1, \dots, \mathbf x_n$. The element $G_{ij}=\langle\mathbf x_i,\mathbf x_j\rangle$ describes the similarity between $\mathbf x_i$ and $\mathbf x_j$. Likewise, the term $r_{i}=\langle\mathbf x_i,\mathbf y\rangle$ on the RHS describes similarity between $\mathbf x_i$ and $\mathbf y$.
 * The  Gram matrix $\mathbf G$ is Hermitian, i.e. $\mathbf G^\herm = \mathbf G$. If $\mathbb F = \mathbb R$, then $\mathbf G$ becomes symmetric.
-* The Gram matrix $\mathbf G$ is invertible iff $\mathbf x_1, \dots, \mathbf x_n$ is linearly independent vectors in $H$. (see [Appendix](#invertibility-of-gram-matrix) for proof.) Hence, in general, the optimal $\mathbf w$ is not unique. However, the optimal approximation $\hat{\mathbf y}$ is always unique due to uniqueness of orthogonal projection.
+* The Gram matrix may not be invertible in general, the optimal $\mathbf w$ might not be unique. However, the optimal approximation $\hat{\mathbf y}$ is always unique due to uniqueness of orthogonal decomposition.
+
+> The Gram matrix $\mathbf G$ is invertible iff $\mathbf x_1, \dots, \mathbf x_n$ are linearly independent. In this case, the optimal coefficients $\mathbf w$ are unique.
 
 Special case: $\mathbf x_1, \dots, \mathbf x_n$ are nonzero and orthogonal to each other. The Gram matrix becomes a diagonal matrix and thus invertible
 
@@ -186,15 +192,15 @@ $$
 \hat{\mathbf y} = \sum_{k=1}^n \frac{\langle\mathbf x_k,\mathbf y\rangle}{\Vert\mathbf x_k\Vert^2} \mathbf x_k
 $$
 
-If $\mathbf x_1, \dots, \mathbf x_n$ are in addition orthonormal (i.e. $\langle\mathbf x_i,\mathbf x_j\rangle = \mathbb I[i=j]$), the results simplifies further to
+If $\mathbf x_1, \dots, \mathbf x_n$ are orthonormal (i.e. $\langle\mathbf x_i,\mathbf x_j\rangle = \delta_{ij}$), the results simplify further to
 
 $$
-w_k = \langle\mathbf x_k,\mathbf y\rangle,
-\quad
+\mathbf G = \mathbf I_n, \quad
+w_k = \langle\mathbf x_k,\mathbf y\rangle, \quad
 \hat{\mathbf y} = \sum_{k=1}^n \langle\mathbf x_k,\mathbf y\rangle \mathbf x_k
 $$
 
-## Ordinary Least Square
+## Ordinary Least Squares
 
 Consider $H=\mathbb R^m$ and $\mathbb F=\mathbb R$. We would like to approximate a vector $\mathbf y$ in the span of $\mathbf x_1, \dots, \mathbf x_n$.
 
@@ -255,13 +261,26 @@ $$
 Remarks:
 
 * One can verify that $\mathbf X^\top\mathbf X = \mathbf G$ with. $G_{ij} = \mathbf x_i^\top \mathbf x_j$ and that $\mathbf X^\top\mathbf y=\mathbf r$ with $r_{i} = \mathbf x_i^\top \mathbf y$.
-* If $\mathbf X^\top\mathbf X$ is invertible, we have unique solution $\mathbf{w} = (\mathbf X^\top\mathbf X)^{-1}\mathbf {X^\top y}$.
+* If $\mathbf{X}$ has linearly independent columns, then $\mathbf{X}^\top\mathbf X$ is invertible, and we have a unique solution
+    $$
+    \begin{align}
+    \mathbf{w} = (\mathbf X^\top\mathbf X)^{-1}\mathbf {X^\top y}.
+    \end{align}
+    $$
+* If $\mathbf{X}$ has orthonormal columns, i.e., $\mathbf X^\top \mathbf X = \mathbf I_n$, then the solution simplifies to
+    $$
+    \begin{align}
+    \mathbf{w} = \mathbf{X}^\top \mathbf{y}.
+    \end{align}
+    $$
 
-Relation to linear regression: Recall that $\mathbf X\in\mathbb R^{m\times n}$. Consider each row of $\mathbf X$ as a data point in $\mathbb R^n$. Then, $\mathbf X$ represents $m$ data points in $\mathbb R^n$ while $\mathbf y\in\mathbb R^{m}$ represents their corresponding labels.
+Relation to **linear regression**: Recall that $\mathbf X\in\mathbb R^{m\times n}$. Consider each row of $\mathbf X$ as a data point in $\mathbb R^n$. Then, $\mathbf X$ represents $m$ data points in $\mathbb R^n$ while $\mathbf y\in\mathbb R^{m}$ represents their corresponding labels.
 
 * \#training samples: $m$.
 * \#features per sample: $n$.
-* $i$-th tranning sample: $i$-th row of $\mathbf X$ and $y_i$.
+* $i$-th training sample: $i$-th row of $\mathbf X$ and $y_i$.
+
+Relation to **principal component analysis (PCA)**: In PCA, there are multiple $\mathbf y$ vectors (as data points in $\mathbb R^m$) to approximate simultaneously. For a fixed $\mathbf X$, OLS solves the best approximation of each$\mathbf y$ in $\operatorname{col}(\mathbf X)$, which is exactly the projection of $\mathbf y$ onto $\operatorname{col}(\mathbf X)$. In PCA, we seek the best $\mathbf X$ whose column space captures the maximum variance of the data.
 
 ## LMMSE Estimation
 

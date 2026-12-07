@@ -467,7 +467,7 @@ $$
 \operatorname{tr}(\mathbf{W}^\top \boldsymbol{\Sigma}_{\mathbf{x}} \mathbf{W}) \le \sum_{i=1}^k \lambda_i,
 $$
 
-with equality iff $\mathbf{W}$ consists of the top $k$ eigenvectors of $\boldsymbol{\Sigma}_{\mathbf{x}}$. Using the EVD of $\boldsymbol{\Sigma}_{\mathbf{x}}$, we can express the objective as
+with equality if $\mathbf{W}$ consists of the top $k$ eigenvectors of $\boldsymbol{\Sigma}_{\mathbf{x}}$. Using the EVD of $\boldsymbol{\Sigma}_{\mathbf{x}}$, we can express the objective as
 
 $$
 \begin{align*}
@@ -478,23 +478,72 @@ $$
 \end{align*}
 $$
 
-For each $\mathbf{W}^\top \mathbf{u}_i$, we apply the Pythagorean theorem by decomposing $\mathbf{u}_i$ into $\operatorname{col}(\mathbf{W})$ and its orthogonal complement:
+For brevity, let $\alpha_i = \|\mathbf{W}^\top \mathbf{u}_i\|^2$. Then, we claim:
+
+1. $0 \le \alpha_i \le 1$ for all $i = 1, \dots, d$.
+2. $\sum_{i=1}^d \alpha_i = k$.
+
+To see the first claim, we apply the Pythagorean theorem by decomposing $\mathbf{u}_i$ into $\operatorname{col}(\mathbf{W})$ and its orthogonal complement:
 
 $$
 \begin{align*}
-0\le \|\mathbf{W}^\top \mathbf{u}_i\|^2
+0\le \alpha_i = \|\mathbf{W}^\top \mathbf{u}_i\|^2
 &= \|\mathbf{W} \mathbf{W}^\top \mathbf{u}_i\|^2 \\
 &= \| \mathbf{u}_i \|^2 - \| (\mathbf{I} - \mathbf{W} \mathbf{W}^\top) \mathbf{u}_i \|^2 \\
 &\le \| \mathbf{u}_i \|^2 = 1 \\
 \end{align*}
 $$
 
-Hence, we have 
+To see the second claim, note that
+
 $$
-\|\mathbf{W}^\top \mathbf{u}_i\|^2 \in [0, 1], \quad \forall i = 1, \dots, d.
+\begin{align*}
+\sum_{i=1}^d \alpha_i = \sum_{i=1}^d \|\mathbf{W}^\top \mathbf{u}_i\|^2
+&= \sum_{i=1}^d \operatorname{tr}(\mathbf{W}^\top \mathbf{u}_i \mathbf{u}_i^\top \mathbf{W} ) \\
+&= \operatorname{tr}\left(\mathbf{W}^\top \sum_{i=1}^d \mathbf{u}_i \mathbf{u}_i^\top \mathbf{W}\right) \\
+&= \operatorname{tr}(\mathbf{W}^\top \underbrace{\mathbf{U} \mathbf{U}^\top}_{\mathbf{I}_d} \mathbf{W}) \\
+&= \operatorname{tr}(\underbrace{\mathbf{W}^\top \mathbf{W}}_{\mathbf{I}_k}) = k
+\end{align*}
 $$
 
-TODO: complete the proof.
+The PCA optimization problem can now be expressed as linear programming over the variables $\alpha_i$:
+
+$$
+\max_{\alpha_1, \dots, \alpha_d} \sum_{i=1}^d \lambda_i \alpha_i
+\quad \text{s.t.} \quad 0 \le \alpha_i \le 1, \quad \sum_{i=1}^d \alpha_i = k.
+$$
+
+Solving this linear program (see [Appendix A](#linear-programming-in-pca)) gives:
+
+$$
+\alpha_i^* =
+\begin{cases}
+1, & i = 1, \dots, k, \\
+0, & i = k+1, \dots, d.
+\end{cases}
+$$
+
+Intuitively, we have a budget of $k$ "dollars" to distribute among $d$ assets, with each asset able to receive at most 1 dollar. Each asset $i$ has a return $\lambda_i$. W.l.o.g., assume $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d$. To maximize the total return, we should allocate exactly 1 dollar to the top $k$ assets and 0 dollars to the rest.
+
+Let
+
+$$
+\mathbf{W}^* = [\mathbf{u}_1 \mid \dots \mid \mathbf{u}_k].
+$$
+
+Then, we conclude that the optimal $\{\alpha_i^*\}_{i=1}^d$ are attainable under this $\mathbf{W}^*$.
+
+$$
+\mathbf{W}^{*\top} \mathbf{u}_i =
+\begin{bmatrix}
+\mathbf{u}_1^\top \mathbf{u}_i \\ \vdots \\ \mathbf{u}_k^\top \mathbf{u}_i
+\end{bmatrix} =
+\begin{cases}
+\mathbf{e}_i, & i = 1, \dots, k, \\
+\mathbf{0}, & i = k+1, \dots, d,
+\end{cases}
+\tag*{$\blacksquare$}
+$$
 
 ## Empirical PCA
 
@@ -815,3 +864,24 @@ $$
 $$
 
 The second equality follows from $\operatorname{tr}(\mathbf{A} \mathbf{B}) = \operatorname{tr}(\mathbf{B} \mathbf{A})$. $\quad\blacksquare$
+
+### Linear Programming in PCA
+
+Claim: Let $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d \ge 0$. Then, the linear programming
+
+$$
+\max_{\alpha_1, \dots, \alpha_d} \sum_{i=1}^d \lambda_i \alpha_i
+\quad \text{s.t.} \quad 0 \le \alpha_i \le 1, \quad \sum_{i=1}^d \alpha_i = k.
+$$
+
+has an optimal solution given by
+
+$$
+\alpha_i^* =
+\begin{cases}
+1, & i = 1, \dots, k, \\
+0, & i = k+1, \dots, d.
+\end{cases}
+$$
+
+*Proof*: TODO

@@ -1,0 +1,19 @@
+name: Notify blog
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Request a build of the latest notes
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_DISPATCH_TOKEN }}
+        run: >
+          gh api --method POST
+          repos/AlgorithmiKee/algorithmikee.github.io/actions/workflows/publish.yml/dispatches
+          -f ref=main

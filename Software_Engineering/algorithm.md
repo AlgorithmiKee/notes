@@ -135,7 +135,7 @@ Namely, if $a_\ell \ge a_r$, we can not improve the area by moving the left poin
 
 To summarize, we can not improve the area by moving the pointer at $\max\{a_\ell, a_r\}$ while keeping the other pointer fixed. The only way to potentially compensate the reduced width is to move the pointer at $\min\{a_\ell, a_r\}$, hoping to find a taller line.
 
-After moving the poiner, we re-compare $a_\ell$ and $a_r$ and repeat the above procedure as long as $\ell < r$. This approach has the time complexity $O(n)$.
+After moving the pointer, we re-compare $a_\ell$ and $a_r$ and repeat the above procedure as long as $\ell < r$. This approach has the time complexity $O(n)$.
 
 Implementation in C++:
 
@@ -167,7 +167,7 @@ $$
 a_k \ne a_{k+1}, \quad \forall k = 0,\dots,n-2
 $$
 
-We call $a_k$ a ***peak element*** of $\mathbf a$ if $a_k$ is larger than its neighours, i.e.
+We call $a_k$ a ***peak element*** of $\mathbf a$ if $a_k$ is larger than its neighbours, i.e.
 
 $$
 a_k > a_{k-1} \:\land\: a_k > a_{k+1}
@@ -269,7 +269,7 @@ x_1, \dots, x_n &\in \mathbb N
 \end{align}
 $$
 
-Boudary conditions:
+Boundary conditions:
 
 * $c \ge 1, \forall c \in\mathcal C$
 * $\vert\mathcal C\vert \ge 1$

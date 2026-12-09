@@ -49,7 +49,7 @@ $$
 Remark:
 
 * For simplicity, we often call $p(\mathbf x_* \mid \hat{\boldsymbol{\theta}}_\text{MAP})$ ***plug-in predictive***.
-* The term "plug-in" hightlights the fact that we plug a single point estimate $\hat{\boldsymbol{\theta}}_\text{MAP}$ into $p(\mathbf x_* \mid \boldsymbol{\theta})$
+* The term "plug-in" highlights the fact that we plug a single point estimate $\hat{\boldsymbol{\theta}}_\text{MAP}$ into $p(\mathbf x_* \mid \boldsymbol{\theta})$
 
 Key idea of ***Bayesian inference***:
 
@@ -188,7 +188,7 @@ $$
 \end{align*}
 $$
 
-In general, the posterior and the posterior predictive requires numerical approximation since they have no closed-form solution. Here, we show two exceptions where the prior and the posterior belong to the same parameteric family.
+In general, the posterior and the posterior predictive requires numerical approximation since they have no closed-form solution. Here, we show two exceptions where the prior and the posterior belong to the same parametric family.
 
 ### Example: Learning a Bernoulli Distribution with Beta Prior
 
@@ -210,7 +210,7 @@ $$
 
 which is proportional to the PMF of binomial distribution $\operatorname{Bin}(n_1+n_0, \theta)$.
 
-The conjugate prior to binomial distribuion is Beta distribution, i.e. $\theta\sim\operatorname{Beta}(\alpha,\beta)$ with
+The conjugate prior to binomial distribution is Beta distribution, i.e. $\theta\sim\operatorname{Beta}(\alpha,\beta)$ with
 
 $$
 p(\theta) = \frac{\theta^{\alpha-1} (1-\theta)^{\beta-1}}{B(\alpha,\beta)}
@@ -263,7 +263,7 @@ $$
 
 ### Example: Learning a Gaussian Distribution with Gaussian Prior
 
-Suppose we have iid observations $D=\{\mathbf x_1, \dots, \mathbf x_n\}$ drawn from a multivariate Gaussian with known covariance matirx $\boldsymbol\Sigma$ but unknown mean vector $\boldsymbol\mu$.
+Suppose we have iid observations $D=\{\mathbf x_1, \dots, \mathbf x_n\}$ drawn from a multivariate Gaussian with known covariance matrix $\boldsymbol\Sigma$ but unknown mean vector $\boldsymbol\mu$.
 
 $$
 \begin{align}
@@ -337,7 +337,7 @@ $$
 &= \boldsymbol\Sigma_n  \left(n\boldsymbol\Sigma^{-1}\bar{\mathbf x} + \boldsymbol\Sigma^{-1}_0 \boldsymbol\mu_0 \right)
 \end{align}
 $$
-The posterior predicitve distribution can be calculated without evaluating any integral by noting that
+The posterior predictive distribution can be calculated without evaluating any integral by noting that
 $$
 \begin{align}
 \mathbf{x}_* &= \boldsymbol{\mu} + \boldsymbol{\varepsilon}, \quad
@@ -345,7 +345,7 @@ $$
 \boldsymbol{\varepsilon} \perp \boldsymbol{\mu}
 \end{align}
 $$
-Recall that sum of independent Gaussian is again Guassian. Hence, we obtain the posterior predictive distribution
+Recall that sum of independent Gaussian is again Gaussian. Hence, we obtain the posterior predictive distribution
 $$
 \begin{align}
 \mathbf x_* \mid D \sim
@@ -423,7 +423,7 @@ $$
 \end{align*}
 $$
 
-In 1D speical case, the posterior becomes
+In 1D special case, the posterior becomes
 
 $$
 \begin{align}
@@ -468,7 +468,7 @@ $$
 \end{align*}
 $$
 
-## Recurisve Bayesian Inference
+## Recursive Bayesian Inference
 
 Key idea: Posterior today $\triangleq$ Prior tomorrow
 
@@ -518,9 +518,9 @@ At time $t$, the **prediction** step computes the posterior **predictive** using
 Remarks:
 
 * Here, we use $\mathbf x_{t}$ instead of $\mathbf x_*$ to denote the yet unseen data at time $t$. The posterior predictive gives the forecast of $\mathbf x_{t}$ before we observe it.
-* Note that $p(\mathbf x_t \mid \mathbf x_{1:t-1}) \ne p(\mathbf x_t)$, due to assumption $\mathbf x_1,\dots,\mathbf x_t \stackrel{\text{iid}}{\sim} p(\mathbf x \mid \boldsymbol{\theta})$, which translates into conditional indepdence of $\mathbf x_1,\dots,\mathbf x_t$ given $\boldsymbol{\theta}$. Conditional independence $\not\Rightarrow$ independence
+* Note that $p(\mathbf x_t \mid \mathbf x_{1:t-1}) \ne p(\mathbf x_t)$, due to assumption $\mathbf x_1,\dots,\mathbf x_t \stackrel{\text{iid}}{\sim} p(\mathbf x \mid \boldsymbol{\theta})$, which translates into conditional independence of $\mathbf x_1,\dots,\mathbf x_t$ given $\boldsymbol{\theta}$. Conditional independence $\not\Rightarrow$ independence
 
-*Proof*: The predictive distribution follows from the law of total proability and conditional independence.
+*Proof*: The predictive distribution follows from the law of total probability and conditional independence.
 
 $$
 \begin{align*}
@@ -585,7 +585,7 @@ p(\boldsymbol{\theta} \mid \mathbf x_{1:t})
 \tag*{$\blacksquare$}
 \end{align*}
 $$
-*Proof (alt.)*: The conclusion follows from the property of conditional indepdence:
+*Proof (alt.)*: The conclusion follows from the property of conditional independence:
 $$
 \begin{align*}
 X \perp Y \mid Z \implies
@@ -623,7 +623,7 @@ Kalman filter is a special case of Bayesian filter where
 
 ### Recursive Inference for Multivariate Gaussian
 
-Recall the example of Multivariate Guassian with unknown mean $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$. Previously, we derived the Bayesian inference based on the data set $D=\{\mathbf x_1, \dots, \mathbf x_n\}$. Now, suppose we collected the data sequentially instead of all at once. Appying recursive Bayesian inference results in closed-from solution due to Gaussian-ness.
+Recall the example of Multivariate Gaussian with unknown mean $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$. Previously, we derived the Bayesian inference based on the data set $D=\{\mathbf x_1, \dots, \mathbf x_n\}$. Now, suppose we collected the data sequentially instead of all at once. Applying recursive Bayesian inference results in closed-form solution due to Gaussian-ness.
 
 Assume we have a Gaussian prior on $\boldsymbol\mu$ before seeing any data.
 
@@ -725,7 +725,7 @@ $$
 p(y_*  \mid \mathbf{x}_*, \hat{\mathbf{w}}_\text{MAP})
 $$
 
-In Bayesian inference, we use the full distribution of the model parameter $\mathbf{w}$ rather than a single point esitmate.
+In Bayesian inference, we use the full distribution of the model parameter $\mathbf{w}$ rather than a single point estimate.
 
 Before observing the training data, we have the ***(conditional) prior predictive distribution***:
 

@@ -126,11 +126,11 @@ $$
 >    \end{align}
 > $$
 >
->For L2-regularised squred loss, the minimizer(s) must lie in the span of $\phi(x_1), \dots, \phi(x_n)$.
+>For L2-regularised squared loss, the minimizer(s) must lie in the span of $\phi(x_1), \dots, \phi(x_n)$.
 
 Remark:
 
-* The statement is stronger for minimizers of the L2-regularised squred loss.
+* The statement is stronger for minimizers of the L2-regularised squared loss.
 * Instead of searching in $\mathbb R^p$, it suffices to search in the span of $\phi(x_1), \dots, \phi(x_n)$, which has the dimensionality at most $n \ll p$.
 * In SVM, we derived similar results using KKT conditions.
 * The theorem can be generalized to $\infty$-dimensional feature space. For that, replace $\mathbb R^p$ with the reproducing kernel Hilbert space. Details omitted here.
@@ -239,7 +239,7 @@ The cost function $C_\mathrm{LS}(w)$ can be kernelized into
 Remark:
 
 * Here, the sum of squared loss can be written more compactly as the squared 2-norm of $K\alpha - y$. However, such reformulation is impossible for other loss functions, e.g. hinge loss or logistic loss.
-* $\tilde C_\mathrm{LS}(\alpha)$ depends only on kernel matirx $K$, not directly on high-dimensional features.
+* $\tilde C_\mathrm{LS}(\alpha)$ depends only on kernel matrix $K$, not directly on high-dimensional features.
 * $\tilde C_\mathrm{LS}(\alpha)$ is strongly convex in $\alpha$ since $K$ is positive definite.
 
 *Proof*: For each training sample $x_i$, the kernelized model would predict $\hat y_i = \hat f(x_i) = \sum_{j=1}^n \alpha_j  k(x_i, x_j)$. Plug in $\hat y_i$ into $C_\mathrm{LS} = \sum_{i=1}^n \left( y_i - \hat f(x_i) \right)^2$ and we conclude.

@@ -123,7 +123,7 @@ For fixed-design regression problems, the expectation $\mathbb{E}_{XY}$ is simpl
 > \end{align}
 > $$
 
-But $\mathbb{E}_{XY} \big[ \ell(\hat{f}_D(x), y) \big]$ only calulates the expected test error of a **specific model** $\hat{f}_D$. Suppose that we run our ML algorithm $\mathcal A$ on different training data sets. As mentioned before, we will get a different model on different training data set. If we pointwise average $\hat{f}_D$ over infinitely  many training sets, we get the **averaged model**
+But $\mathbb{E}_{XY} \big[ \ell(\hat{f}_D(x), y) \big]$ only calculates the expected test error of a **specific model** $\hat{f}_D$. Suppose that we run our ML algorithm $\mathcal A$ on different training data sets. As mentioned before, we will get a different model on different training data set. If we pointwise average $\hat{f}_D$ over infinitely  many training sets, we get the **averaged model**
 
 > $$
 > \begin{align}
@@ -140,7 +140,7 @@ Remark:
 
 Hence, we would like to incorporate two sources of randomness:
 
-1. The random data set $D \sim p_{XY}^n$, on which we obtain the trained model $\hat{f}_D$ throutgh ML algorithm​​.
+1. The random data set $D \sim p_{XY}^n$, on which we obtain the trained model $\hat{f}_D$ through ML algorithm​​.
 2. The random test sample $(x,y) \sim p_{XY}$, on which we calculate the expected test error.
 
 and get  
@@ -166,7 +166,7 @@ Remark:
   * The test sample $(x,y)$ is statistically independent of training set $D$ due to iid assumption.
 * The RHS is more interesting as the expected test error comprises three parts
   * **Noise**: This reflects the quality of the data. There is nothing we can do about it. Even if we trained a perfect model $\hat{f}_D = f^\star$​, we still can't get rid of this term.
-  * **Bias**: This reflects asympototic property of our ML algorithm. We hope that the averaged model converges to the ground truth as we increase the number of training sets.
+  * **Bias**: This reflects asymptotic property of our ML algorithm. We hope that the averaged model converges to the ground truth as we increase the number of training sets.
   * **Variance**: This reflects the sensitivity of the resulting model $\hat{f}_D$ on the training data set $D$. We hope that variance is low so that our ML algorithm produces a consistent model which generalises well.
 * Derivation: see appendix.
 

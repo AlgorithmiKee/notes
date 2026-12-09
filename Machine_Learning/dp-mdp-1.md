@@ -11,11 +11,11 @@ fontsize: 12pt
 
 Notation:
 
-* upercase (e.g. $R_t$): random variable
+* uppercase (e.g. $R_t$): random variable
 
 * lowercase (e.g. $s_t$): instance of random variable
 
-* bold straight (e.g. $\mathbf{v}$): determineistic vector
+* bold straight (e.g. $\mathbf{v}$): deterministic vector
   $$
   \DeclareMathOperator*{\argmax}{arg\max}
   $$
@@ -49,7 +49,7 @@ $$
 
 $\to$ Intuitive goal: Maximize the sum of all $r_t$.
 
-In the stochastic setting, all states $S_{t}, S_{t+1}, \dots$ are random. Since the agent takes action based on current state, the action sequence is also random. Similary, the reward sequence is also random. $\implies$ stochastic state-action-reward trajectory:
+In the stochastic setting, all states $S_{t}, S_{t+1}, \dots$ are random. Since the agent takes action based on current state, the action sequence is also random. Similarly, the reward sequence is also random. $\implies$ stochastic state-action-reward trajectory:
 
 $$
 S_t     \xrightarrow[R_t]    {A_t \:}
@@ -123,7 +123,7 @@ Hence, all stochasticity of $G_t$ comes from stochasticity in $\{S_k\}_{k \ge t+
 
 Remarks:
 
-* The expectation is take over $\{S_k\}_{k \ge t+1}$. The random variable $G_t$ depends implicity on policy $\pi$ as it represents the total reward by executing $\pi$.
+* The expectation is take over $\{S_k\}_{k \ge t+1}$. The random variable $G_t$ depends implicitly on policy $\pi$ as it represents the total reward by executing $\pi$.
 
 * State value $v_{\pi}(s)$ is defined for **ALL** possible states in space $\mathcal S$.
 
@@ -131,7 +131,7 @@ Remarks:
 
 * For a fixed initial state $s$, $v_{\pi}(s)$ quantifies the goodness of policy $\pi$.
 
-* For a stationanry MDP, $v_{\pi}(s)$ is independent of $t$. i.e. The state value of $s$ remains the same regardless of when the agents arrives at $s$. Hence, we can assume without loss of generality that the agent arrived at $s$ at $t=0$. The state value then becomes
+* For a stationary MDP, $v_{\pi}(s)$ is independent of $t$. i.e. The state value of $s$ remains the same regardless of when the agents arrives at $s$. Hence, we can assume without loss of generality that the agent arrived at $s$ at $t=0$. The state value then becomes
 
   $$
   v_{\pi}(s) = \mathbb E
@@ -361,7 +361,7 @@ $$
 
 ## Policy Evaluation
 
-Given a policy $\pi$, computing its value function $v_{\pi}(\cdot)$ is called ***policy evaluation***. Effectively, we would like to evaluate how good $\pi$ is for each state $s$. This is equivelent to solving Bellman equations. We will see later:
+Given a policy $\pi$, computing its value function $v_{\pi}(\cdot)$ is called ***policy evaluation***. Effectively, we would like to evaluate how good $\pi$ is for each state $s$. This is equivalent to solving Bellman equations. We will see later:
 
 * If $\mathcal S$ is a finite set, solving Bellman equations boils down to solving a system of linear equations.
 * If $\mathcal S$ is a infinite set, there is generally no closed-form solution for $v_{\pi}(s)$ expect for a few special cases (not covered here).
@@ -412,7 +412,7 @@ The above algorithm can be reformulated element-wise as follows
 
 Remarks:
 
-* During iteration, $\mathbf v_{n}$ itself does not neccessarily satisfy Bellman equation for any policy.
+* During iteration, $\mathbf v_{n}$ itself does not necessarily satisfy Bellman equation for any policy.
 * The sequence $\mathbf v_{0}, \mathbf v_{1}, \dots$ obtained from Bellman update converges to $\mathbf v_{\pi}$, i.e.
   $$
   \begin{align}
@@ -546,7 +546,7 @@ $$
 *Proof 3*:
 By Bellman equation, we know that $v_{\pi}$ is a fixed point of $\mathcal B_{\pi}$. The uniqueness follows from contraction mapping theorem and completeness of $\mathcal V$. $\quad\blacksquare$
 
-Hence, starting from any $v\in\mathcal V$ (which does not neccessarily need to satisfy Bellman equation for any policy). Repeatedly applying $\mathcal B_{\pi}$ on $v$ leads to convergence to $v_{\pi}$. Formally,
+Hence, starting from any $v\in\mathcal V$ (which does not necessarily need to satisfy Bellman equation for any policy). Repeatedly applying $\mathcal B_{\pi}$ on $v$ leads to convergence to $v_{\pi}$. Formally,
 $$
 \forall v \in\mathcal V: \lim_{n\to\infty} \Vert B_{\pi}^n v - v_{\pi}\Vert_{\infty} =0
 $$
@@ -614,7 +614,7 @@ $$
 
 Yet, we are unable to solve the optimal state value since the optimal current action $\pi^*(s)$ is unknown. However, we can reformulate $v^*(s)$ without explicit reference to $\pi^*(s)$.
 
-**Trick**: Note that $\pi^*(s)$ is the best action to take on current state $s$. $\implies$ Taking $\pi^*(s)$ now followed by executing $\pi^*$ yields a state value no less than taking any other $a\in\mathcal A$ followed by exectuting $\pi^*$, as illustrated below.
+**Trick**: Note that $\pi^*(s)$ is the best action to take on current state $s$. $\implies$ Taking $\pi^*(s)$ now followed by executing $\pi^*$ yields a state value no less than taking any other $a\in\mathcal A$ followed by executing $\pi^*$, as illustrated below.
 
 * Optimal: Executing the optimal policy from now onward.
   $$
@@ -757,7 +757,7 @@ Hence, we get BOE in vector form
 
 ### BOE for Q-function
 
-Similary, the optimal Q-function is defined as
+Similarly, the optimal Q-function is defined as
 $$
 q^*(s,a) = q_{\pi^*}(s,a)
 $$
@@ -771,7 +771,7 @@ Relation between optimal Q-function and optimal state value:
   \end{align}
   $$
 
-* Compute $q^*(s,a)$ from $v^*(s)$: use recurisve structure
+* Compute $q^*(s,a)$ from $v^*(s)$: use recursive structure
   $$
   \begin{align}
   q^*(s,a)
@@ -876,7 +876,7 @@ $$
 \tag*{$\blacksquare$}
 $$
 
-Once again, starting from any $v \in\mathcal V$ (which does not neccessarily need to satisfy Bellman equation for any policy), repeatedly applying $\mathcal B_{*}$ leads convergence to the optimal value function $v_{*}$.
+Once again, starting from any $v \in\mathcal V$ (which does not necessarily need to satisfy Bellman equation for any policy), repeatedly applying $\mathcal B_{*}$ leads convergence to the optimal value function $v_{*}$.
 $$
 \forall v \in\mathcal V: \lim_{n\to\infty} \Vert B_{*}^n v - v_{*}\Vert_{\infty}
 \implies  \lim_{n\to\infty} B_{*}^n v(s) =  v_{*}(s)
@@ -945,7 +945,7 @@ Remarks:
 
 ### Policy Iteration
 
-Policy iteration is another algorithm to compute optimal policy. It starts with abitrary policy and iteratively improves it. The algorithm is backed by policy improvement theorem.
+Policy iteration is another algorithm to compute optimal policy. It starts with arbitrary policy and iteratively improves it. The algorithm is backed by policy improvement theorem.
 
 #### Policy Improvement Theorem
 
@@ -1127,7 +1127,7 @@ $$
 \end{array}
 $$
 
-Since $v_0 = v_{\pi_0}$, policy iteration and value iteration coincide from steps 1 to step 3. The step 4 is the key difference between the two algorithms and is anaylsed as follows.
+Since $v_0 = v_{\pi_0}$, policy iteration and value iteration coincide from steps 1 to step 3. The step 4 is the key difference between the two algorithms and is analysed as follows.
 
 * In policy iteration, $\pi_1$  is greedy w.r.t. $q_{\pi_0}$. By property of greedy policy, we have $v_{\pi_1} \ge v_{\pi_0}$. Hence,
 
@@ -1186,7 +1186,7 @@ v_{\pi_{n+1}}(s)
 \tag*{$\blacksquare$}
 $$
 
-In the previous dicussion, we assumed that policy evaluation yields the exact solution. In practice, policy evalution is performed by iterative Bellman updates which gives approximate solution. In particular, consider policy evaluation with a single-step Bellman update:
+In the previous discussion, we assumed that policy evaluation yields the exact solution. In practice, policy evaluation is performed by iterative Bellman updates which gives approximate solution. In particular, consider policy evaluation with a single-step Bellman update:
 
 $$
 \tilde{v}_{\pi_{n}} = \mathcal B_{\pi_{n}} \tilde{v}_{\pi_{n-1}}, \quad\forall n\ge 1
@@ -1329,8 +1329,8 @@ $$
 
 *Proof*: see notes *Fixed Point Iteration*.
 
-> **Montonic Contraction**  
-> Suppose that $(\mathcal X, d)$ is a complete metric space with a **partial oder** "$\le$". Let $f:\mathcal X \to \mathcal X$ be a **monotonic increasing** contraction mapping w.r.t. "$\le$". Then,
+> **Monotonic Contraction**
+> Suppose that $(\mathcal X, d)$ is a complete metric space with a **partial order** "$\le$". Let $f:\mathcal X \to \mathcal X$ be a **monotonic increasing** contraction mapping w.r.t. "$\le$". Then,
 > $$
 > \forall x: x\le x^* \iff x\le f(x)
 > $$
@@ -1399,7 +1399,7 @@ $$
 
 A square matrix $\mathbf A \in\mathbb R^{n \times n}$ is called a ***row stochastic matrix*** iff each row of $\mathbf A$ is a probability vector. i.e.
 
-* all its entires are nonnegative: $a_{ij} \ge 0, \forall i,j\in\{1,\dots,n\}$
+* all its entries are nonnegative: $a_{ij} \ge 0, \forall i,j\in\{1,\dots,n\}$
 * and each row sums to 1. $\sum_{j=1}^n a_{ij} = 1, \forall i\in\{1,\dots,n\}$
 
 > Let $\mathbf A \in\mathbb R^{n \times n}$ be a state transition matrix. Then,

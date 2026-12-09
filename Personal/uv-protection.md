@@ -8,7 +8,7 @@ author: "Ke Zhang"
 
 ## Abstract
 
-This article explains the necessity of ultraviolet (UV) protection and gives practical guide on UV protection. UV radiation from the sun can cause skin damage, premature aging, and increase the risk of skin cancer. Therefore, UV protection is crutial for maintaining skin health.
+This article explains the necessity of ultraviolet (UV) protection and gives practical guide on UV protection. UV radiation from the sun can cause skin damage, premature aging, and increase the risk of skin cancer. Therefore, UV protection is crucial for maintaining skin health.
 
 ## UV Light
 

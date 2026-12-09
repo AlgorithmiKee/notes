@@ -642,7 +642,7 @@ Problem formulation:
 * Given: training data $D = \{\mathbf x_1, y_1, \cdots, \mathbf x_n, y_n\}$ iid from unknown $p(\mathbf x, y)$
 * Goal: estimate $p(y \mid \mathbf x)$
 
-We model $y$ as a paramterized function of $\mathbf x$ with additive label noise.
+We model $y$ as a parameterized function of $\mathbf x$ with additive label noise.
 
 > $$
 > \begin{align}
@@ -650,7 +650,7 @@ We model $y$ as a paramterized function of $\mathbf x$ with additive label noise
 > \end{align}
 > $$
 
-Examples of paramterized function $f_{\boldsymbol{\theta}}: \mathbb R^d \to \mathbb R$:
+Examples of parameterized function $f_{\boldsymbol{\theta}}: \mathbb R^d \to \mathbb R$:
 
 * linear model: $\boldsymbol{\theta} = \mathbf{w}\in\mathbb R^d$.
     $$
@@ -666,7 +666,7 @@ Examples of paramterized function $f_{\boldsymbol{\theta}}: \mathbb R^d \to \mat
     \end{align*}
     $$
 
-The conditional distribution $p(y \mid \mathbf x)$ is then paramterized by $\boldsymbol{\theta}$. Hence, we write $p(y \mid \mathbf x, \boldsymbol{\theta})$
+The conditional distribution $p(y \mid \mathbf x)$ is then parameterized by $\boldsymbol{\theta}$. Hence, we write $p(y \mid \mathbf x, \boldsymbol{\theta})$
 
 > $$
 > \begin{align}

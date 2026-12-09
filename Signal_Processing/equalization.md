@@ -9,7 +9,7 @@ fontsize: 12pt
 
 ## Motivation
 
-Consider the digital communication channel modeled by FIR filter, characterized by the dicrete-time complex-valued impulse response $h[\cdot]$:
+Consider the digital communication channel modeled by FIR filter, characterized by the discrete-time complex-valued impulse response $h[\cdot]$:
 $$
 h: \mathbb Z \to \mathbb C, k \mapsto h[k] 
 \begin{cases}
@@ -81,7 +81,7 @@ In general, $G(z)$ represents an IIR filter. Now, we will answer the following q
 1. Does $G(z)$ represent a casual and stable filter?
 2. Is the resulting equalization resilliant to noise?
 
-From signal processing, we know that $g[\cdot]$ is causal and stable $\iff$ All poles of $G(z)$ lies inside of the unit circle. Since $G(z)$ is the inverse of $H(z)$ up to a delay factor. It follows that $g[\cdot]$ is causal and stable $\iff$ All zeros of $H(z)$ lies inside of the unit cirle.
+From signal processing, we know that $g[\cdot]$ is causal and stable $\iff$ All poles of $G(z)$ lies inside of the unit circle. Since $G(z)$ is the inverse of $H(z)$ up to a delay factor. It follows that $g[\cdot]$ is causal and stable $\iff$ All zeros of $H(z)$ lies inside of the unit circle.
 
 Example: ZF-IIR equalizer. Consider $H(z) = z^{-1} + \frac{1}{2} z^{-2}$. It has one zero at $z=-\frac{1}{2}$. Hence, the inverse filer is stable.  The inverse filter is
 $$

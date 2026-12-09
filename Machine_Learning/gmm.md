@@ -570,7 +570,7 @@ $$
 
 Note:
 
-* $ \mathbb V_Y[Y \vert X]$ is a random variable depdent on $X$.
+* $ \mathbb V_Y[Y \vert X]$ is a random variable dependent on $X$.
 * For an instance $x$, $ \mathbb V_Y[Y \vert x]$ is just a deterministic number.
 
 *Proof*: Express the variance in 2nd order moments and use the law of total mean

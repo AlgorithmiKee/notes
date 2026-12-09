@@ -55,7 +55,7 @@ Remarks:
 > \end{align}
 > $$
 
-**Core Inituition**: Consider $\mathbb E[X]$ as the center of mass. The inequality tells: If $\mathbb E[X]$ is small, then $X$ is unlikely to be large. e.g. If $\mathbb E[X] = 0.1$, then the probability that $X\ge 10$ is at most $0.01$.
+**Core Intuition**: Consider $\mathbb E[X]$ as the center of mass. The inequality tells: If $\mathbb E[X]$ is small, then $X$ is unlikely to be large. e.g. If $\mathbb E[X] = 0.1$, then the probability that $X\ge 10$ is at most $0.01$.
 
 *Proof*: We assume $X$ is continuous and has a PDF. For discrete random variables, replace the integral with summation. By definition of $\mathbb E[X]$ and that $X \ge 0$, we have:
 
@@ -90,7 +90,7 @@ $$
 > \end{align}
 > $$
 
-**Core Inituition**: Consider $\vert X - \mathbb E[X] \vert$ as the deviation of $X$ from the mean. The inequality tells: If $\mathbb V[X]$ is small, then $X$ is unlikely to deviate far from its mean.
+**Core Intuition**: Consider $\vert X - \mathbb E[X] \vert$ as the deviation of $X$ from the mean. The inequality tells: If $\mathbb V[X]$ is small, then $X$ is unlikely to deviate far from its mean.
 
 *Proof*: Let $Y = (X - \mathbb E[X])^2$. Then, applying Markov inequality on $Y$ yields Chebyshev inequality:
 
@@ -131,7 +131,7 @@ p(x\mid z) &= \mathbb E_{\Theta \mid z} [p(x\mid z,\Theta)] \\
 \end{align}
 $$
 
-**Core Inituition**: computing a probability can be seen as
+**Core Intuition**: computing a probability can be seen as
 
 1. introducing an intermediate variable $\theta$,
 2. computing the conditional probability,
@@ -193,11 +193,11 @@ $$
 \end{align}
 $$
 
-**Core Inituition**: computing an expectation can be seen as
+**Core Intuition**: computing an expectation can be seen as
 
 1. introducing an intermediate variable $\theta$,
 2. computing the conditional expectation,
-3. and then averaging the conditional expecation over $\theta$.
+3. and then averaging the conditional expectation over $\theta$.
 
 Special case: $g(\cdot) = \operatorname{id}(\cdot)$
 
@@ -342,7 +342,7 @@ For a continuous distribution $p$, the resulting $H(p)$ is called ***differentia
 
 Remarks:
 
-* **Core Inituition**: The entropy quantifies the average surprise of $x$ sampled from $p$.
+* **Core Intuition**: The entropy quantifies the average surprise of $x$ sampled from $p$.
 * Without otherwise specified, the term "*entropy*" refers to both Shannon entropy and differential entropy.
 * The Shannon entropy is extensively studied in information theory. In machine learning, we also encounter differential entropy, whose properties are different from Shannon entropy.
 
@@ -386,7 +386,7 @@ Let $p,q$ be two probability distributions. The ***cross entropy*** of $q$ w.r.t
 
 Remarks:
 
-* **Core Inituition**: The cross entropy quantifies the average surprise when we assume $x \sim q$ while the true distribution is $p$.
+* **Core Intuition**: The cross entropy quantifies the average surprise when we assume $x \sim q$ while the true distribution is $p$.
 * In machine learning, $p$ often denotes the unknown ground truth distribution which generates the training data. A typical task is to compute a model distribution $q$ as close to $p$ as possible.
 
 For discrete distributions, the cross entropy becomes
@@ -415,7 +415,7 @@ Decomposition of cross entropy:
 > \end{align}
 > $$
 
-**Core Inituition**: The average surprise when we assume $x \sim q$ while the true distribution is $p$ consists of
+**Core Intuition**: The average surprise when we assume $x \sim q$ while the true distribution is $p$ consists of
 
 * $H(p)$: the uncertainty in the true distribution $p$
 * $D_\text{KL}(p \parallel q)$: the additional surprise incurred by assuming $x \sim q$ while the true distribution is $p$
@@ -485,7 +485,7 @@ Let $p,q$ be two probability distributions. The ***KL Divergence*** (or ***relat
 > \end{align}
 > $$
 
-**Core Inituition**: KL divergence quantifies the additional surprise incurred by assuming $x \sim q$ while the true distribution is $p$. It can also be viewed as a asymmetric distance between $p$ and $q$.
+**Core Intuition**: KL divergence quantifies the additional surprise incurred by assuming $x \sim q$ while the true distribution is $p$. It can also be viewed as a asymmetric distance between $p$ and $q$.
 
 For discrete distributions, the KL divergence becomes
 
@@ -513,7 +513,7 @@ KL divergence is generally **asymmetric**:
 > \end{align}
 > $$
 
-KL divergence is **ALWAYS** non negative (Gibb's inequality):
+KL divergence is **ALWAYS** non negative (Gibbs' inequality):
 
 > $$
 > \begin{align}

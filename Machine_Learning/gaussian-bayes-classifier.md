@@ -148,14 +148,14 @@ The criterion $\delta_k(\mathbf{x}) = \delta_l(\mathbf{x})$ is equivalent to
 
 Remark:
 
-* In general, the decision boundary between two classes $k$ and $l$ is a quadratic hypersurface in $\mathbb{R}^d$. Later, we will see that the decision boudary can be simplified under certain additional assumptions.
+* In general, the decision boundary between two classes $k$ and $l$ is a quadratic hypersurface in $\mathbb{R}^d$. Later, we will see that the decision boundary can be simplified under certain additional assumptions.
 * For two-class problems, simply let $k=+1$ and $l=-1$.
 
 <img src="./figs/qda_plot.png" alt="qda_plot" style="zoom: 18%;" />
 
 ### LLR and LOR
 
-For two-class problems, $y\in\{+1, -1\}$. To make the notation more concise, we use $p(+\vert\mathbf{x})$ to denote $p(Y=+1\vert\mathbf{x})$, etc. There are only two discrimiant functions: $\delta_{+}(\mathbf{x})$ and $\delta_{-}(\mathbf{x})$. To predict the class label, we simply compare  $\delta_{+}(\mathbf{x})$ and $\delta_{-}(\mathbf{x})$, or equivalently examine the sign of $\delta_{+}(\mathbf{x}) - \delta_{-}(\mathbf{x})$.
+For two-class problems, $y\in\{+1, -1\}$. To make the notation more concise, we use $p(+\vert\mathbf{x})$ to denote $p(Y=+1\vert\mathbf{x})$, etc. There are only two discriminant functions: $\delta_{+}(\mathbf{x})$ and $\delta_{-}(\mathbf{x})$. To predict the class label, we simply compare  $\delta_{+}(\mathbf{x})$ and $\delta_{-}(\mathbf{x})$, or equivalently examine the sign of $\delta_{+}(\mathbf{x}) - \delta_{-}(\mathbf{x})$.
 
 The ***log likelihood ratio*** (LLR) is defined as
 > $$
@@ -222,8 +222,8 @@ Rearranging the terms, we conclude. $\quad\quad\quad\square$
 
 Next, we will examine two special cases of GBC under simplified assumptions:
 
-* **Linear Discriminant Analysis** (LDA): All covariance matrices $\Sigma_1, \dots, \Sigma_K$ are the **same** (but not neccessarily diagonal).
-* **Gaussian Naive Bayes** (GNB): All covariance matrices $\Sigma_1, \dots, \Sigma_K$ are **diagonal** matrices (but not neccessarily the same), which implies that the features are statistically independent. Recall: For Gaussian rand var, uncorelatednes $\iff$ independence).
+* **Linear Discriminant Analysis** (LDA): All covariance matrices $\Sigma_1, \dots, \Sigma_K$ are the **same** (but not necessarily diagonal).
+* **Gaussian Naive Bayes** (GNB): All covariance matrices $\Sigma_1, \dots, \Sigma_K$ are **diagonal** matrices (but not necessarily the same), which implies that the features are statistically independent. Recall: For Gaussian rand var, uncorrelatedness $\iff$ independence).
 
 <img src="./figs/GBC_roadmap.pdf" style="zoom:90%;" />
 
@@ -263,7 +263,7 @@ Remark:
   * $\mu_k^\top\Sigma^{-1}\mu_k$ is small $\iff$ $\mu_k$ is small w.r.t. the Mahalanobis norm $\Vert \mathbf{v} \Vert_{\Sigma} = \mathbf{v}^\top \Sigma^{-1} \mathbf{v}$.
   * $\ln\pi_k$ is large $\iff$ strong prior belief on class $k$.
 
-*Proof*: Just let $\Sigma_k = \Sigma$ and igonore those terms which are independent of $k$.
+*Proof*: Just let $\Sigma_k = \Sigma$ and ignore those terms which are independent of $k$.
 $$
 \delta_k(\mathbf{x}) = \ln\pi_k - \frac{1}{2}\ln\vert\Sigma\vert - \frac{1}{2} (\mathbf{x} - \mu_k)^\top  \Sigma^{-1} (\mathbf{x} - \mu_k) \\
 $$
@@ -293,7 +293,7 @@ Remark:
   * Difference in prior beliefs on class $k$ and $l$
 * If $\pi_k=\pi_l$, the hyperplane goes through the middle of the class centres $\dfrac{\mu_k + \mu_l}{2}$.
 
-*Proof*: Plugging the linear discriminant fucntions into $\delta_k(\mathbf{x}) = \delta_l(\mathbf{x})$, we conclude. $\quad\square$​​
+*Proof*: Plugging the linear discriminant functions into $\delta_k(\mathbf{x}) = \delta_l(\mathbf{x})$, we conclude. $\quad\square$​​
 
 <img src="./figs/lda_plot.png" alt="lda_plot" style="zoom:18%;" />
 
@@ -448,7 +448,7 @@ Remark:
 
 * **Why summing over classes?** To get an expression which explicitly depends on parameters $\pi_k, \mu_k, \Sigma_k$.
 
-* **Why does the trick work?** Intutition: Imagine you have dozens of coins and you want to know their total value. Instead of summing up all the coins one by one, you count the number of one-dollar coins, half-dollar coins, etc., and then sum up the totals for each category.
+* **Why does the trick work?** Intuition: Imagine you have dozens of coins and you want to know their total value. Instead of summing up all the coins one by one, you count the number of one-dollar coins, half-dollar coins, etc., and then sum up the totals for each category.
 
 The MLE for GBC: $\forall k = 1,\dots, K$
 
@@ -478,8 +478,8 @@ Remark:
 1. **Multi Choice**: Gaussian Naive Bayes model is
     * [ ] a type of generative model
     * [ ] a type of discriminative model
-    * [ ] used for superivsed learning
-    * [ ] used for unsuperivsed learning
+    * [ ] used for supervised learning
+    * [ ] used for unsupervised learning
 
     
 
@@ -518,7 +518,7 @@ Remark:
 
     
 
-1. **Naive Bayes Classifier**: Suppose you learned a **naive** Bayes model for two features $(x_1, x_2)$ and two classes $\{+, - \}$. After estimating all parameters, you found out that prior class proability for *positive* is $p(+) = 0.6$.
+1. **Naive Bayes Classifier**: Suppose you learned a **naive** Bayes model for two features $(x_1, x_2)$ and two classes $\{+, - \}$. After estimating all parameters, you found out that prior class probability for *positive* is $p(+) = 0.6$.
 
     **a)** Calculate the prior class probability for *negative* $p(-)$​.
 

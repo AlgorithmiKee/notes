@@ -169,7 +169,7 @@ If $X_A$ and $X_B$ have the same length, then any **linear combination** $\alpha
 
 ### Product
 
-We differentiate product of two Gaussian densities and product of two Gaussain random variables!
+We differentiate product of two Gaussian densities and product of two Gaussian random variables!
 
 * Product of two Gaussian rand. vec. is generally **NOT** a Gaussian rand. vec.!
 * Product of two Gaussians densities is **almost** a Gaussian density up to a normalization constant.

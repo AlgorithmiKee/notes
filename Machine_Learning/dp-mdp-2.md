@@ -15,11 +15,11 @@ $$
 
 Notation:
 
-* upercase (e.g. $R_t$): random variable
+* uppercase (e.g. $R_t$): random variable
 
 * lowercase (e.g. $s_t$): instance of random variable
 
-* bold straight (e.g. $\mathbf{v}$): determineistic vector
+* bold straight (e.g. $\mathbf{v}$): deterministic vector
 
 Preliminary: Dynamic Programming for Markov Decision Process I
 
@@ -56,7 +56,7 @@ Remarks:
   \end{align}
   $$
 
-* A determinstic policy $s\mapsto a_s$ can be seen as a special of stochastic policy
+* A deterministic policy $s\mapsto a_s$ can be seen as a special of stochastic policy
   $$
   \begin{align}
   \pi(a \mid s) = \delta(a-a_s), \quad\forall a\in\mathcal A
@@ -66,9 +66,9 @@ Remarks:
 
 * Under this setting, our stochastic policy is time-invariant (or ***stationary***). i.e. The distribution $\pi(\cdot\mid s)$ does not depend on when we arrived at $s$.
 
-* If both $\mathcal A$ and $\mathcal S$, we can represent a stochastic policy as a $\vert\mathcal S\vert\times\vert\mathcal A\vert$ matrix. Each entry $\pi(a\mid s)$ represents the proability of taking action $a$ at state $s$.
+* If both $\mathcal A$ and $\mathcal S$, we can represent a stochastic policy as a $\vert\mathcal S\vert\times\vert\mathcal A\vert$ matrix. Each entry $\pi(a\mid s)$ represents the probability of taking action $a$ at state $s$.
 
-**Example**: An extremely simplifed model of stock trading. $\mathcal S$ denotes the market condition. $\mathcal A$ denotes your trading action.
+**Example**: An extremely simplified model of stock trading. $\mathcal S$ denotes the market condition. $\mathcal A$ denotes your trading action.
 
 $$
 \begin{align*}
@@ -86,13 +86,13 @@ A trading strategy inspired by the principle *"Be fearful when others are greedy
 
 #### Why stochastic policy?
 
-If the agent has perfect knowledge of the environment (state transiton, rewards, etc.), then any deviation from the optimal policy (which is deterministic, as shown later) will indeed yield a lower total reward. In this case, a deterministic policy suffices. The agent only needs to compute the optimal policy -- this is called ***planning problem***. e.g. shortest path problem in a graph with known weights.
+If the agent has perfect knowledge of the environment (state transition, rewards, etc.), then any deviation from the optimal policy (which is deterministic, as shown later) will indeed yield a lower total reward. In this case, a deterministic policy suffices. The agent only needs to compute the optimal policy -- this is called ***planning problem***. e.g. shortest path problem in a graph with known weights.
 
 In contrast, a ***learning problem*** assumes that the agent does not have the perfect environment model. e.g. shortest path problem in a graph with unknown edge weights. The optimal policy derived from an imperfect environment model is unlikely to be optimal in real environment. In this case, stochastic policy allows the agent to explore the environment by occasionally try different actions, even at a risk of receiving a lower total reward.
 
 #### Exploitation vs. Exploration
 
-* ***Exploitation***: execute the optimal policy based on current understanding of the environment. It yields the highest total reward based on current understanding but misses the oppurtunity for a potentially higher total reward.
+* ***Exploitation***: execute the optimal policy based on current understanding of the environment. It yields the highest total reward based on current understanding but misses the opportunity for a potentially higher total reward.
 
 * ***Exploration***: deviate from the optimal policy by occasionally trying different actions. It may yield a lower or higher total reward compared to exploitation.
 
@@ -102,7 +102,7 @@ In planning problems, only exploitation is necessary because the environment is 
 
 ### Stochastic Rewards
 
-Given a state action pair $(s,a)$, instead of receving a deterministic reward, the agent receives a stochastic reward sampled from $p(\cdot\mid s,a)$.
+Given a state action pair $(s,a)$, instead of receiving a deterministic reward, the agent receives a stochastic reward sampled from $p(\cdot\mid s,a)$.
 
 $$
 R\sim p(r\mid s,a)
@@ -121,7 +121,7 @@ Remarks:
   \end{align}
   $$
 
-* A determinstic reward $(s,a)\mapsto r_{sa}$ can be seen as a special of stochastic reward
+* A deterministic reward $(s,a)\mapsto r_{sa}$ can be seen as a special of stochastic reward
   $$
   \begin{align}
   p(r\mid s,a) = \delta(r - r_{sa}), \quad\forall r\in\mathcal R
@@ -159,7 +159,7 @@ Key observation:
   1. stoachsticity in action $A$ due to stochastic policy
   1. reward probability
 * Starting from the next state, the stochasticity in $R'$ comes from
-  1. stoachsticity in state $S'$ due to state transition proability
+  1. stochasticity in state $S'$ due to state transition probability
   1. stoachsticity in action $A'$ due to stochastic policy
   1. reward probability
 
@@ -208,7 +208,7 @@ Q-function:
 
 Remarks:
 
-* $v_{\pi}(s) \triangleq$ the expected total reward of following a stochastic policy $\pi$ fron now onwards.
+* $v_{\pi}(s) \triangleq$ the expected total reward of following a stochastic policy $\pi$ from now onwards.
 * $q_{\pi}(s,a) \triangleq$ the expected total reward of taking a **deterministic** action $a$ now and then following a stochastic policy $\pi$.
 * Relation between $q_{\pi}$ and $v_{\pi}$:
 
@@ -341,7 +341,7 @@ v_{\pi}(s)
 \end{align*}
 $$
 
-$\text{(BE-V)}$ and $\text{(BE-V1)}$ follow from $\text{(BE-V2)}$ and the [law of total expecation](#law-of-total-expectation)
+$\text{(BE-V)}$ and $\text{(BE-V1)}$ follow from $\text{(BE-V2)}$ and the [law of total expectation](#law-of-total-expectation)
 as
 
 $$
@@ -448,7 +448,7 @@ Bellman equation for $q_{\pi}$:
 > \end{align}
 > $$
 
-*Proof*: Equation $\text{(Q2V)}$ follows from the law of total expecation:
+*Proof*: Equation $\text{(Q2V)}$ follows from the law of total expectation:
 
 $$
 \begin{align*}
@@ -508,7 +508,7 @@ Plugging $\text{(Q2V)}$ into $\text{(V2Q)}$ yields $\text{(BE-Q)}$. $\qquad\blac
 
 In this section, we assume that $\mathcal S$, $\mathcal A$ and $\mathcal R$ are all finite. Under this setting, Bellman equation can be solved (either analytically or numerically) entirely based on the system model.
 
-In contrast, when $\mathcal S$ is continuous, the Bellman equation becomes an integral equation of $v_{\pi}$. It is challanging to derive model-based algorithms to solve Bellman equation without additional assumptions (e.g. all random variables are Gaussian). This difficulty arises because the expectations in the Bellman equation correspond to high-dimensional integrals, which are generally intractable to compute exactly. To address this difficulty, other techniques like function approximation are used (not detailed here).
+In contrast, when $\mathcal S$ is continuous, the Bellman equation becomes an integral equation of $v_{\pi}$. It is challenging to derive model-based algorithms to solve Bellman equation without additional assumptions (e.g. all random variables are Gaussian). This difficulty arises because the expectations in the Bellman equation correspond to high-dimensional integrals, which are generally intractable to compute exactly. To address this difficulty, other techniques like function approximation are used (not detailed here).
 
 Algorithm to compute state values:
 
@@ -534,7 +534,7 @@ Equivalent element-wise form:
 
 Remarks:
 
-* The correctness of Bellman update here follows the same principle as in MDP I. The stochasitcity of policy and rewards does not alter the contractiveness of the affine mapping $f(\mathbf v) = \mathbf r_{\pi} + \gamma \mathbf P_{\pi} \mathbf v$, even though the definition of $\mathbf r_{\pi}$ and $\mathbf P_{\pi}$ are slightly different from those in MDP I. A detailed proof is omitted.
+* The correctness of Bellman update here follows the same principle as in MDP I. The stochasticity of policy and rewards does not alter the contractiveness of the affine mapping $f(\mathbf v) = \mathbf r_{\pi} + \gamma \mathbf P_{\pi} \mathbf v$, even though the definition of $\mathbf r_{\pi}$ and $\mathbf P_{\pi}$ are slightly different from those in MDP I. A detailed proof is omitted.
 * In practice, $p_{\pi}(r\mid s)$ and $p_{\pi}(s'\mid s)$ can be pre-computed by
   $$
   \begin{align*}
@@ -589,7 +589,7 @@ Equivalent formulation of $v^*$:
 
 Remarks:
 
-* The 1st reformulation is not useful to solve $v^*$ and $\pi^*$ since the optmization variable $\pi$ apears in both expectation and in Q-function.
+* The 1st reformulation is not useful to solve $v^*$ and $\pi^*$ since the optimization variable $\pi$ appears in both expectation and in Q-function.
 * The 2nd reformulation is again not useful for solving $v^*$ and $\pi^*$ since it explicitly refers to $\pi^*$.
 * The 3rd reformulation serves as the starting point to solve $v^*$ and $\pi^*$. Here, the optimization variable $\pi$ only appears in the expectation. The optimal Q-function inside the expectation does not require direct referencing to $\pi^*$ as $q^*(s,a) = \mathbb E_{r\sim p(r\mid s,a)}[r] + \gamma \mathbb E_{s'\sim p(s'\mid s,a)}[v^*(s')]$
 
@@ -715,7 +715,7 @@ p(x\mid z) &= \mathbb E[p(x\mid z,\Theta)] \\
 $$
 
 
-**Core Inituition**: computing a probability can be seen as
+**Core Intuition**: computing a probability can be seen as
 
 1. introducing an intermediate variable $\theta$,
 2. computing the conditional probability,
@@ -777,11 +777,11 @@ $$
 \end{align}
 $$
 
-**Core Inituition**: computing an expectation can be seen as
+**Core Intuition**: computing an expectation can be seen as
 
 1. introducing an intermediate variable $\theta$,
 2. computing the conditional expectation,
-3. and then averaging the conditional expecation over $\theta$.
+3. and then averaging the conditional expectation over $\theta$.
 
 *Proof*: For the sake of simplicity, we assume all random variables are continuous. Otherwise, replace the integral with sum. For $\mathbb E_{x\sim p(x)}[g(x)]$, we have
 

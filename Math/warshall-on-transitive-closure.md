@@ -33,7 +33,7 @@ due to the fact that
 
 > Intersection of two transitive relation is again transitive.
 
-The uniqueness of $R^*$ can be argued that suppose we have two distinct transtive closures $R_1^*$ and $R_2^*$, both of which contains $R$. We can always form the intersection $R^*=R_1^*\cap R_2^*$, which is a smaller transitive relation containing $R$.  
+The uniqueness of $R^*$ can be argued that suppose we have two distinct transitive closures $R_1^*$ and $R_2^*$, both of which contains $R$. We can always form the intersection $R^*=R_1^*\cap R_2^*$, which is a smaller transitive relation containing $R$.
 
 The existence of $R^*$ can be argue as follows. It is trivial that $V^2$ is a transitive relation containing $R$. If there is no other transitive relation containing $R$, then $R^*=V^2$. Otherwise, we form $R^*$ as follows
 
@@ -44,7 +44,7 @@ for all transitive relation T on V:
 end for
 ```
 
-The algorithm guranntees that we will end up with the closure of $R$. However, the above approach is computationally expensive and hence not suitable for real-world computation. 
+The algorithm guarantees that we will end up with the closure of $R$. However, the above approach is computationally expensive and hence not suitable for real-world computation.
 
 ## The Algorithm
 
@@ -68,7 +68,7 @@ Let the directed graph $G=(V,\,E)$ represent a relation $R$ on set $V$.
 >     end for  
 > ```
 
-Intuition: Consider each node $v\in V$ as the intermidiate node of the path $(v_i, v)-(v, v_o)$. If there is no direct connection from $v_i$ to $v_o$, then we connect them.
+Intuition: Consider each node $v\in V$ as the intermediate node of the path $(v_i, v)-(v, v_o)$. If there is no direct connection from $v_i$ to $v_o$, then we connect them.
 
 To see that the above algorithm indeed produces the transitive closure of $R$, we need to show
 
@@ -80,7 +80,7 @@ Let $R'$ be the resulting relation. Clearly, $R\subseteq R'$ since we are only a
 
 We show the transitivity of $R'$ by induction. 
 
-Suppose we visited the vertices in oder $v_1,\cdots, v_n$. Let $V_k$ be the set of visited vertices after $k$ iterations. Note that at each iteration, we add a few edges. Let $E_k$ be the set of all edges after $k$ iterations. Define $G_k=(V, \, E_k)$. 
+Suppose we visited the vertices in order $v_1,\cdots, v_n$. Let $V_k$ be the set of visited vertices after $k$ iterations. Note that at each iteration, we add a few edges. Let $E_k$ be the set of all edges after $k$ iterations. Define $G_k=(V, \, E_k)$.
 
 We claim that the graph $G_k$ restricted on $V_k$ is transitive for all $k=1,\cdots, n$. i.e.
 $$
@@ -96,14 +96,14 @@ For $k=1,2,3$, our claim is obviouly true. The induction step for $k\ge 4$ is as
 
 Suppose $G_{k-1}$ is transitive, we show that $G_k$ is transitive by contradiction. Suppose $G_k$ fails to be transitive. There are two cases:
 
-* The transitivity breaks at intermidiate vertex $v_k$. i.e.
+* The transitivity breaks at intermediate vertex $v_k$. i.e.
   $$
   \exists a,b\in V_{k-1} \text{ s.t. } 
   (a,v_k),(v_k, b)\in E_k 
   \: \and \:
   (a,b)\notin E_k
   $$
-  Note that  $(a,v_k),(v_k, b)\in E_{k-1}$ in particular since we won't add egdes directly connecting $v_k$.  The pre-existence of $(a,v_k),(v_k, b)\in E_{k-1} $ leads to contradiction since $(a,b)$ is guranteed to be added to $E_k$ at iteration $k$.
+  Note that  $(a,v_k),(v_k, b)\in E_{k-1}$ in particular since we won't add edges directly connecting $v_k$.  The pre-existence of $(a,v_k),(v_k, b)\in E_{k-1} $ leads to contradiction since $(a,b)$ is guaranteed to be added to $E_k$ at iteration $k$.
 
 * The transitivity breaks at some already visited vertex $w$. i.e.
   $$

@@ -4,13 +4,13 @@ date: "2025"
 author: "Ke Zhang"
 ---
 
-# Exercise Reinfocement Learning
+# Exercise Reinforcement Learning
 
 ## Basic Understanding
 
 > Each question has exactly **one** correct solution
 
-1. Consider an MDP where both state space $\mathcal S$ and action space $\mathcal A$ are finite. What is the total number of deteriministic policies? (Assume time-independent policies only)
+1. Consider an MDP where both state space $\mathcal S$ and action space $\mathcal A$ are finite. What is the total number of deterministic policies? (Assume time-independent policies only)
 
     $$
     \begin{array}{lll}
@@ -99,7 +99,7 @@ p(\varsigma_1 \mid \varsigma_n, \pi(\varsigma_1)) & \dots & p(\varsigma_n \mid \
 $$
 
 1. Show that if $\lambda$ is an eigenvalue of $\mathbf P_{\pi}$, then $1-\gamma\lambda$ is an eigenvalue of $\mathbf{I} - \gamma \mathbf{P}_{\pi}$.
-1. Is $1-\gamma$ an eigenvalue of $\mathbf{I} - \gamma \mathbf{P}_{\pi}$? If so, what is the correspoinding eigenvector? If not, justify your answer.
+1. Is $1-\gamma$ an eigenvalue of $\mathbf{I} - \gamma \mathbf{P}_{\pi}$? If so, what is the corresponding eigenvector? If not, justify your answer.
 1. Show that $\mathbf{I} - \gamma \mathbf{P}_{\pi}$ is invertible for $\forall\gamma\in[0,1)$.
 
 ## Bellman Optimality Operator
@@ -113,7 +113,7 @@ $$
 $$
 
 1. Show that for any policy $\pi$, it holds that $\mathcal B_{*}v_{\pi} \ge v_{\pi}$.
-1. Does the inequality $\mathcal B_{*}v \ge v$ hold for arbitray bounded value function $v\in\mathcal V$? Justify your answer.
+1. Does the inequality $\mathcal B_{*}v \ge v$ hold for arbitrary bounded value function $v\in\mathcal V$? Justify your answer.
 
 ## Transformed Reward Function
 
@@ -133,7 +133,7 @@ The same policy $\pi$ results in value function $v'_{\pi}$ in the new MDP.
 
 ## Model Mismatch
 
-Consider an MDP whose true state transition probability is $p(s'\mid s,a)$. A policy $\pi$ results in value function $v_{\pi}$ in this ground-truth MDP. The agent has however limited knowledge about the environment and thus assumes a deviated state transition probability $\hat p(s'\mid s,a)$. Assume the agent has perfect knowlege of the true reward function $r(s,a)$ and discount factor $\gamma$, i.e. the only model mismatch is state transition probability. The same policy $\pi$ results in value function $\hat v_{\pi}$ in the mismatched MDP.
+Consider an MDP whose true state transition probability is $p(s'\mid s,a)$. A policy $\pi$ results in value function $v_{\pi}$ in this ground-truth MDP. The agent has however limited knowledge about the environment and thus assumes a deviated state transition probability $\hat p(s'\mid s,a)$. Assume the agent has perfect knowledge of the true reward function $r(s,a)$ and discount factor $\gamma$, i.e. the only model mismatch is state transition probability. The same policy $\pi$ results in value function $\hat v_{\pi}$ in the mismatched MDP.
 
 **For subtask 1,2 and 3, assume the following**:  
 The state space $\mathcal S$ is finite. Let $\mathbf v_{\pi}, \hat{\mathbf v}_{\pi}\in\mathbb R^{\vert\mathcal S\vert}$ denote the state values under ground-truth MDP and mismatched MDP respectively. Let $\mathbf r_{\pi}\in\mathbb R^{\vert\mathcal S\vert}$ denote the immediate rewards. Let $\mathbf P_{\pi}, \hat{\mathbf P}_{\pi}\in\mathbb R^{\vert\mathcal S\vert \times \vert\mathcal S\vert}$ (both are row-stochastic) denote the state transition matrices under ground-truth MDP and mismatched MDP respectively.
@@ -162,7 +162,7 @@ The state space is $\mathcal S=\mathbb R^n$. Let $v_{\pi}, \hat{v}_{\pi}$ denote
 
 ## Policy Evaluation for Stochastic Linear Dynamics
 
-Let the state space $\mathcal S = \mathbb R^n$ and action space $\mathcal A = \mathbb R^m$. Consider the following stochastic linear dymanics with quadratic reward function
+Let the state space $\mathcal S = \mathbb R^n$ and action space $\mathcal A = \mathbb R^m$. Consider the following stochastic linear dynamics with quadratic reward function
 $$
 \begin{align*}
 s_{t+1} &= As_{t} + Ba_{t} + \epsilon, \quad \epsilon\sim\mathcal N(0,\Sigma) \\
@@ -187,7 +187,7 @@ Throughout this problem, assume the system parameters $(A, B, Q, R, \Sigma, \gam
     $$
     p(s'\mid s,a) \triangleq p(s_{t+1}=s' \mid s_{t}=s, a_{t}=a)
     $$
-2. For a given current state $s$, calulate the immediate reward by executing $\pi$.
+2. For a given current state $s$, calculate the immediate reward by executing $\pi$.
     $$
     r(s,\pi(s)) \triangleq r(s_{t}=s, a_t=\pi(s))
     $$

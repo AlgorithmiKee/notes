@@ -173,7 +173,7 @@ Remarks:
 
 The density coincides with PDF or PMF under standard state space settings
 
-* For a discrete random variable $X$ with $S \subset \mathbb R$, suppose $\mathbb P_X$ is absolutely continuous w.r.t. the counting measure $\mu$. Then, the density conincides with PMF:
+* For a discrete random variable $X$ with $S \subset \mathbb R$, suppose $\mathbb P_X$ is absolutely continuous w.r.t. the counting measure $\mu$. Then, the density coincides with PMF:
     $$
     \begin{align*}
     f_X(x)
@@ -181,14 +181,14 @@ The density coincides with PDF or PMF under standard state space settings
     \end{align*}
     $$
 
-* For a continuous random variable $X$, suppose $\mathbb P_X$ is absolutely continuous w.r.t. the Lebesgue measure $\lambda$. Then, the density conincides with PDF:
+* For a continuous random variable $X$, suppose $\mathbb P_X$ is absolutely continuous w.r.t. the Lebesgue measure $\lambda$. Then, the density coincides with PDF:
     $$
     \begin{align*}
     f_X(x) &= F_X'(x), \quad \mu\text{-a.e.}
     \end{align*}
     $$
 
-* For a random vector $X$, suppose $\mathbb P_X$ is absolutely continuous w.r.t. the Lebesgue measure $\lambda^n$. Then, the density conincides with PDF:
+* For a random vector $X$, suppose $\mathbb P_X$ is absolutely continuous w.r.t. the Lebesgue measure $\lambda^n$. Then, the density coincides with PDF:
     $$
     \begin{align*}
     f_X(x)

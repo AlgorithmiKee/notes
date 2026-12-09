@@ -157,7 +157,7 @@ $$
 \end{align}
 $$
 
-where (see notes *everthing about Gaussian*) $\forall i=1,\dots,n$:
+where (see notes *everything about Gaussian*) $\forall i=1,\dots,n$:
 
 $$
 \begin{align}

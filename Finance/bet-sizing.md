@@ -13,7 +13,7 @@ You start with $w_0$ dollars and play the following game: You choose a fixed bet
 
 We aim to address
 
-1. The expecated wealth after $n$ rounds
+1. The expected wealth after $n$ rounds
 2. The variance of your wealth after $n$ rounds
 3. The optimal bet size $\alpha$
 
@@ -92,7 +92,7 @@ $$
 
 Thus, the base in the exponential term is always non-negative. The sign of the gradient only depends on $p_w g - (1-p_w)\ell$.
 
-If $p_w g - (1-p_w)\ell\le0$, then $\frac{d}{d\alpha}\mathbb E[W_n] \le 0$ and $\mathbb E[W_n]$ is monotonically decreasing w.r.t. $\alpha$. Hence, the maximium is obtained at $\alpha^* = 0$. i.e. The optimal strategy is to bet nothing. The resulting mean and variance of $W_n$ are
+If $p_w g - (1-p_w)\ell\le0$, then $\frac{d}{d\alpha}\mathbb E[W_n] \le 0$ and $\mathbb E[W_n]$ is monotonically decreasing w.r.t. $\alpha$. Hence, the maximum is obtained at $\alpha^* = 0$. i.e. The optimal strategy is to bet nothing. The resulting mean and variance of $W_n$ are
 
 $$
 \begin{align*}
@@ -102,7 +102,7 @@ $$
 
 Namely, we expect zero growth rate and no volatility. Trivial.
 
-If $p_w g - (1-p_w)\ell\ge 0$, then $\frac{d}{d\alpha}\mathbb E[W_n] \ge 0$ and $\mathbb E[W_n]$ is monotonically increasing w.r.t. $\alpha$. Hence, the maximium is obtained at $\alpha^* = 1$. i.e. The optimal strategy is to go all-in at each round. The resulting expected wealth is
+If $p_w g - (1-p_w)\ell\ge 0$, then $\frac{d}{d\alpha}\mathbb E[W_n] \ge 0$ and $\mathbb E[W_n]$ is monotonically increasing w.r.t. $\alpha$. Hence, the maximum is obtained at $\alpha^* = 1$. i.e. The optimal strategy is to go all-in at each round. The resulting expected wealth is
 
 $$
 \begin{align*}

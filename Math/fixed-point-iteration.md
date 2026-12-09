@@ -14,7 +14,7 @@ fontsize: 12pt
 In this article, $(X,d)$ represents a metric space. Some typical metric spaces are
 
 * Real number line $X=\mathbb R$ with $d(x,y) = \vert x - y \vert$
-* Euclidean space $X=\mathbb R^n$ with $d(u,v) = \Vert u - v \Vert$ where $\Vert \cdot \Vert $ can be any norm on $\mathbb R^n$. In paritcular,
+* Euclidean space $X=\mathbb R^n$ with $d(u,v) = \Vert u - v \Vert$ where $\Vert \cdot \Vert $ can be any norm on $\mathbb R^n$. In particular,
   * L1 distance: $d_1(u,v) = \sum_{i=1}^n \vert u_i - v_i\vert$.
   * L2 distance: $d_2(u,v) = \sqrt{\sum_{i=1}^n (u_i - v_i)^2}$.
   * sup distance: $d_\infty(u,v) = \max_{1\le i\le n} \vert u_i - v_i\vert$.
@@ -54,7 +54,7 @@ Question:
 1. Which functions have (unique) fixed points?
 2. How to find fixed points of a function?
 
-To answer these questions, we need the notion of contractiom mapping.
+To answer these questions, we need the notion of contraction mapping.
 
 ## Contraction Mapping
 
@@ -83,7 +83,7 @@ Checking whether a function is a contraction mapping by verifying the definition
 
 ### First Derivative Test
 
-For univariant functions over closed intervals, we use the fact that
+For univariate functions over closed intervals, we use the fact that
 
 > Let $X = [a,b] \subseteq\mathbb{R}$ and $f: X \to X$ be differentiable. Then,
 > $$
@@ -147,7 +147,7 @@ For multivariante function, the first derivative test is generalised to Jacobian
 Remark:
 
 * The proof is rather similar to the 1D case. Omitted here.
-* The spectral norm of a matrix $A$ is the largest sigular value of $A$. Hence, we have the equivalent criterion.
+* The spectral norm of a matrix $A$ is the largest singular value of $A$. Hence, we have the equivalent criterion.
   $$
   \begin{align*}
   \sup_{x\in X} \left\Vert J_f(x) \right\Vert < 1
@@ -176,10 +176,10 @@ Corollary:
 
 Remark:
 
-* Also known as *Banch Contraction Theorem*
-* This is a sufficient yet not neccessary condition for exsitence of unique fixed point.
+* Also known as *Banach Contraction Theorem*
+* This is a sufficient yet not necessary condition for existence of unique fixed point.
   * e.g. $X=\mathbb R$, $f(x)=\sin(x)$ is not a contraction mapping but it has unique FP.
-* To use the theorem, we must make sure that $f$ is contractive. The weaker condtion $d( f(u), f(v) ) < d( u, v )$ does not gurantee the existence of fixed point.
+* To use the theorem, we must make sure that $f$ is contractive. The weaker condition $d( f(u), f(v) ) < d( u, v )$ does not guarantee the existence of fixed point.
   * e.g. $X = \mathbb [1, \infty)$. $f(x)=x + \dfrac{1}{x}$ satisfies the weaker condition but it has no FP.
 
 *Proof of Part 1*: Suppose $f$ has two distinct fixed points $u$ and $u'$. Then,
@@ -342,7 +342,7 @@ $$
 > $$
 > N > \frac{\log(\epsilon) + \log(1-\gamma) - \log(d_{01}) }{\log(\gamma)}
 > $$
-> iterations to achive the tolerance $\epsilon$, where $d_{01} = d\!\left(x_0, f(x_0)\right)$
+> iterations to achieve the tolerance $\epsilon$, where $d_{01} = d\!\left(x_0, f(x_0)\right)$
 
 *Proof:* This is a direct result from the offline error bound. Let
 $$
@@ -429,7 +429,7 @@ f'(x)       &= \frac{g(x) \cdot g''(x)}{g'(x)^2} \\
 \end{align*}
 $$
 
-$g$ is twice differentiable $\implies$ $f'$ is continous. In particular,  at $\bar{x}$
+$g$ is twice differentiable $\implies$ $f'$ is continuous. In particular,  at $\bar{x}$
 $$
 \forall \gamma \in(0,1), \exists \delta >0,  \text{ s.t. } \forall x\in B_\delta[\bar{x}],\:
 \vert f'(x) - \underbrace{f'(\bar{x})}_{0} \vert < \gamma \\

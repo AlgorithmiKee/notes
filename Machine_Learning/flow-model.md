@@ -17,7 +17,7 @@ $$
 
 How do we model a complex distribution $p_\text{data}$ by transforming a simple distribution?
 
-A variational autoencoder (VAE) models $p_\text{data}$ using deep latent varible models:
+A variational autoencoder (VAE) models $p_\text{data}$ using deep latent variable models:
 
 1. start from simple prior distribution $z \sim \mathcal N( 0,  I)$.
 
@@ -361,7 +361,7 @@ Let $f_t$ be parameterized by $\theta_t$. Let $\theta = \{\theta_1, \dots, \thet
 
 ### Examples of Simple Flow Models
 
-**Example 1: rotational flow preseves spherical Gaussian**  
+**Example 1: rotational flow preserves spherical Gaussian**
 We start with a 2D spherical Gaussian
 $$
 Z \sim \mathcal{N}(0, I_2)

@@ -7,7 +7,7 @@ fontsize: 12pt
 
 # Constrained Optimization Problem
 
-Original optimizaiton problem
+Original optimization problem
 $$
 \boxed{
 \begin{aligned}
@@ -44,7 +44,7 @@ $$
 \end{cases}
 $$
 
-Here, we introduced infinite penalty if the constaint is not satisfied. However, the resulting unconstraint problem is equally hard to solve. Nevertheless, this reformulation gives us insight to the next step.
+Here, we introduced infinite penalty if the constraint is not satisfied. However, the resulting unconstraint problem is equally hard to solve. Nevertheless, this reformulation gives us insight to the next step.
 
 ## Lagrangian Function
 
@@ -64,7 +64,7 @@ where $\pmb\mu = \begin{bmatrix} \mu_1, \cdots, \mu_m \end{bmatrix}^\top\!$, $\:
 Remark:
 
 * $\mu_1, \cdots, \mu_m$ are called *Lagrange multipliers*, also known as *dual variables*
-* Each constraint is assciated with a Lagrange multiplier.
+* Each constraint is associated with a Lagrange multiplier.
 * For fixed $\pmb x$, the Lagrangian $L(\pmb x, \pmb\mu)$ is affine in $\pmb\mu$, regardless the nature of $f(\cdot)$ and $g_i(\cdot)$
 
 Here, instead of introducing infinite penalty, we introduce linear penalty $\mu_i\ge 0 $ for constraint $g_i(\pmb x) \le 0$. In other words, $L(\pmb x, \pmb\mu)$ is an approximation of $J(\pmb x)$. The resulting problem is easier to handle.
@@ -159,7 +159,7 @@ $$
 }
 $$
 
-The assoicated dual problem is defined by
+The associated dual problem is defined by
 
 $$
 \boxed{
@@ -186,7 +186,7 @@ The 1st remark is obviously true. The 2nd remark is true by considering the cons
 $$
 \hat{\pmb x} = \argmin_{\pmb x} L(\pmb x, \pmb\mu)  \in\mathbb R^n
 $$
-implicity depends on $\pmb\mu$, which impolses $n$ equality constraints on $\pmb\mu$.
+implicitly depends on $\pmb\mu$, which imposes $n$ equality constraints on $\pmb\mu$.
 
 #### Why Bother with Dual Problem?
 

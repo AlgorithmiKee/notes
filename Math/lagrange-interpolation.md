@@ -16,7 +16,7 @@ Given $n$ distinct data points $(x_1, y_1), \dots , (x_n, y_n) \in\mathbb{R}^2$,
   * error-prone due to numerical issues 
 
 * Is there a faster way to compute $p(x)$?
-  * Yes. Lagrage Interpolation does exactly that!
+  * Yes. Lagrange Interpolation does exactly that!
 
 
 ## The Claim
@@ -108,6 +108,6 @@ $$
 
 ## Relation to Machine Learning
 
-Consider data points $(x_1, y_1), \dots , (x_n, y_n) \in\mathbb{R}^2$ as training data. We would like to discover the underlaying relation between $x$ and $y$ using regression.
+Consider data points $(x_1, y_1), \dots , (x_n, y_n) \in\mathbb{R}^2$ as training data. We would like to discover the underlying relation between $x$ and $y$ using regression.
 
-Fitting data points to arbitarily complex models leads to overfitting. As Lagrange interpolation suggests, while the Lagrange polynomial achives exactly zero training loss, it ususally generalize poorly.
+Fitting data points to arbitrarily complex models leads to overfitting. As Lagrange interpolation suggests, while the Lagrange polynomial achieves exactly zero training loss, it usually generalize poorly.

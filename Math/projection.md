@@ -55,7 +55,7 @@ Consider the vector space $\mathbb R^2$. A  valid projection could be defined by
 
 ## Orthogonal Projection
 
-The orthogoanl projection requires more preservation properties since Hilber space has extra structures than plain vector space.
+The orthogonal projection requires more preservation properties since Hilbert space has extra structures than plain vector space.
 
 
 > **DEF** If $V$ is a Hilbert space, a projection $P$ becomes **orthogonal projection** if $P$ is symmetric
@@ -65,11 +65,11 @@ The orthogoanl projection requires more preservation properties since Hilber spa
 
 ### Properties of Orthogonal Projection
 
-An orthogoanl projection inherits all properties of projections, plus...
+An orthogonal projection inherits all properties of projections, plus...
 
 >1. $\id = P_U + P_{U^\perp}$
 >2. **Orthogonality Principle:** $\forall x\in V, \forall y\in\img(P): \iprod{y}{x-Px} = 0$
->3. **Minimial Distance:** $Px$ is the best approximation of $x$ in $\img (P)$, i.e.
+>3. **Minimal Distance:** $Px$ is the best approximation of $x$ in $\img (P)$, i.e.
 >
 >$$
 >\forall x \in V, \: Px=\argmin_{y\in\img{P}} \Vert y-x\Vert

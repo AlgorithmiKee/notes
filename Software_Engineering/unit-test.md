@@ -96,7 +96,7 @@ In this chapter, we illustrate the ideas in greater details on the following exa
   }
   ```
 
-* Fixure: The fixure `QueueTest` defines common setup and teardown actions for all tests within it. Here, we initialize the queue with two elements.
+* Fixture: The fixture `QueueTest` defines common setup and teardown actions for all tests within it. Here, we initialize the queue with two elements.
 
   ```C++
   class QueueTest : public ::testing::Test{
@@ -147,9 +147,9 @@ Remarks:
 * As each `TEST_F` ended, `QueueTest::TearDown()` is called
   * In general, `TearDown()` may contain destructors
 
-Fixure is more capable than just setting up common data.  For example, we can detect the run time of each test case. We claim a test case to be failed if it takes too long. This can be implemented by modiying our example as follows
+Fixture is more capable than just setting up common data.  For example, we can detect the run time of each test case. We claim a test case to be failed if it takes too long. This can be implemented by modifying our example as follows
 
-* Fixure
+* Fixture
 
   ```C++
   class QueueTest : public ::testing::Test{
@@ -188,7 +188,7 @@ Motivation: The system under test may has collaborators (i.e. dependencies) as f
 
 ### Motivation
 
-In this chapter, we examin mocks in greater details using the ATM machine example. Suppose we have the system under test. We want to test `AtmMachine::WithDraw()`.
+In this chapter, we examine mocks in greater details using the ATM machine example. Suppose we have the system under test. We want to test `AtmMachine::WithDraw()`.
 
 ```C++
 // AtmMachine.h
@@ -253,7 +253,7 @@ What is a mock?
 
 > A mock class is just a subclass of the interface with mocked methods.
 
-Defining a mock class is easy using gmock framework. In our examle, simply do
+Defining a mock class is easy using gmock framework. In our example, simply do
 
 ```C++
 // MockBankServer.h
@@ -288,16 +288,16 @@ A closer look at mocked method:
 Remark:
 
 * `MOCK_METHOD` is a pre-defined macro and thus has limitations (*see below*)
-* The field `spces` may include
-  * `const`: required when overrriding const method
-  * `overried`: recommended when overriding a virtual method
-  * `noexcept`: required when overriding a nonexcept method
+* The field `specs` may include
+  * `const`: required when overriding const method
+  * `override`: recommended when overriding a virtual method
+  * `noexcept`: required when overriding a noexcept method
 
 Mocking a function with template => use alias
 
 ### Testing with Mock
 
-In testing, we use the mock instead of the real collaborator. Inside the test case, we define the behaviour of mocked methods. In our ATM example, we could define a test case by assuming sufficient fund in the banck account.
+In testing, we use the mock instead of the real collaborator. Inside the test case, we define the behaviour of mocked methods. In our ATM example, we could define a test case by assuming sufficient fund in the bank account.
 
 ```C++
 // BankServerTest.h
@@ -346,7 +346,7 @@ protected:
 };
 ```
 
-In our simple example, there is no need to define `SetUp()` and `TearDown()`. If our `AtmMachine` requires more comoplex initialization, we might define it in `SetUp()`.
+In our simple example, there is no need to define `SetUp()` and `TearDown()`. If our `AtmMachine` requires more complex initialization, we might define it in `SetUp()`.
 
 ```c++
 class AtmMachineTestAlternative :  public ::testing::Test {
@@ -535,7 +535,7 @@ The test suite declaration should be changed so that a `TestData` should be pass
 class QueueContainsValueTest : public testing::TestWithParam<TestData> {};
 ```
 
-In test data intantiation, the constructor `TestData` should be called instead of `std::make_tuple()`. 
+In test data instantiation, the constructor `TestData` should be called instead of `std::make_tuple()`.
 
 ```c++
 INSTANTIATE_TEST_SUITE_P(

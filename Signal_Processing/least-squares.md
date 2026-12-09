@@ -178,7 +178,7 @@ $$
 )
 $$
 
-The optimal coefficents becomes
+The optimal coefficients becomes
 
 $$
 w_k

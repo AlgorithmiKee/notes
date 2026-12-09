@@ -382,7 +382,7 @@ Given the test sample $x$
     R(-\mid x) = p(+ \mid x)\cdot c_{FN} + p(-\mid x)\cdot c_{TN}
     $$
 
-Hence, predict $\hat{y} = +$ iff $R(+ \mid x) < R(-\mid x)$, which is equivalent to any of followings
+Hence, predict $\hat{y} = +$ iff $R(+ \mid x) < R(-\mid x)$, which is equivalent to any of following
 
 1. Posterior ratio test
     $$
@@ -399,7 +399,7 @@ Hence, predict $\hat{y} = +$ iff $R(+ \mid x) < R(-\mid x)$, which is equivalent
     >   \underbrace{\ln\frac{p(-)}{p(+)}}_{T_P}
     > $$
 
-*Proof*: 1 follows from the definition by plugging in Bayes risks. 2 follows from 1 by Bayes rule. 3 follows from 2 by properties of log. Details omited.
+*Proof*: 1 follows from the definition by plugging in Bayes risks. 2 follows from 1 by Bayes rule. 3 follows from 2 by properties of log. Details omitted.
 
 Remark:
 
@@ -531,12 +531,12 @@ $$
 
 Let $X$ and $Y$ be two random variables and $g:\mathbb R^2 \to \mathbb R$ be a function.
 
-The ***total expecation*** is defined as the statistical average of $g(x,y)$ w.r.t. $p(x,y)$.
+The ***total expectation*** is defined as the statistical average of $g(x,y)$ w.r.t. $p(x,y)$.
 > $$
 > \mathbb{E}_{XY}[g(x,y)] = \int\int g(x,y) \cdot p(x,y) \:\mathrm{d}x \mathrm{d}y
 > $$
 
-The ***conditional expecation*** for a given $x$ is defined as the statistical average of $g(x,y)$ w.r.t. $p(y \mid x)$.
+The ***conditional expectation*** for a given $x$ is defined as the statistical average of $g(x,y)$ w.r.t. $p(y \mid x)$.
 > $$
 > \mathbb{E}_{Y}[g(x,y) \mid x] = \int g(x,y) \cdot p(y \mid x) \:\mathrm{d}y
 > $$

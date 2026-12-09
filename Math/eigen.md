@@ -46,7 +46,7 @@ $$
 
 > Elementary properties of eigenvectors:
 >
-> 1. For a matrix $A$, eigenvectors corresponding to distinct eigenvalues are linearly indepedent.
+> 1. For a matrix $A$, eigenvectors corresponding to distinct eigenvalues are linearly independent.
 > 1. Similar matrices share the same spectrum.
 > 1. If $\lambda$ is an eigenvalue of $A$, then $\lambda^n$ is an eigenvalue of $A^n$.
 > 1. If $\lambda$ is an eigenvalue of an invertible matrix $A$, then $\lambda^{-1}$ is an eigenvalue of $A^{-1}$.

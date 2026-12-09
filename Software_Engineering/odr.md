@@ -93,14 +93,14 @@ Remarks:
 
 * Not to be confused with the C++ keyword `inline`.
   * `inline` as C++ keyword: suggests the compiler to inline the code
-  * An inline entity may not necessarily be defined/delcared with the keyword `inline`
+  * An inline entity may not necessarily be defined/declared with the keyword `inline`
 * Example of inline entities:
   * variables defined with `inline`
   * functions defined with `inline` or `constexpr`
   * class
   * enum
   * function template
-  * class tempalte
+  * class template
 
 ### Overview
 
@@ -151,7 +151,7 @@ double PI = 3.14;
 #include "math_const.h"
 ```
 
-During linking, the linker will complain that the varibale `PI` got defined twice. Two options to fix this:
+During linking, the linker will complain that the variable `PI` got defined twice. Two options to fix this:
 
 * Option 1: Define & declare the variable with `const` (or `static`) in the header
   * `const` implies `static`.
@@ -235,7 +235,7 @@ TODO:
 
 ## ODR for Function Templates
 
-A function template is not really a function, but a recepie to create a function based on the function template. The compiler will only generate code when it encounters a template instantiation, e.g. `abs<int>()`. Which code will be generated at this point?
+A function template is not really a function, but a recipe to create a function based on the function template. The compiler will only generate code when it encounters a template instantiation, e.g. `abs<int>()`. Which code will be generated at this point?
 
 * If `abs<int>()` is defined in the current TU, then the compiler will generate the code of the function body.
 * If `abs<int>()` is not defined in the current TU, then the compiler will generate a label for it. The linker will link the label to some other TU.
@@ -291,7 +291,7 @@ Solution:
   * Put both declaration and definition in the `.h` file.
   * No `.cpp` file for containing the definitions
   * Simply put, this approach inlines the complete function template into each TU
-  * Pro: maximial flexibility, easy to maintain
+  * Pro: maximal flexibility, easy to maintain
   * Con: increases compile time since everything is inlined
 * Explicit instantiation model
   * Put the declaration in the `.h` file
@@ -339,7 +339,7 @@ Analysis:
     * Template definition is found in current TU
     * The compiler defines `abs<int>()`
 3. Linking `analysis.o` and `lin_alg.o`:
-    * The linker sees two definitions of `abs<int>()` but they appear in different TU and they are identical. The requirments of relaxed ODR are satisfied. Success.
+    * The linker sees two definitions of `abs<int>()` but they appear in different TU and they are identical. The requirements of relaxed ODR are satisfied. Success.
 
 ### Explicit Instantiation Model
 
@@ -386,7 +386,7 @@ Analysis:
 2. Compiling TU `math_common.i`:
     * The compiler defines three instances `abs<int>`, `abs<float>` and `abs<double>`
 3. Linking `analysis.o`, `lin_alg.o` and `math_common.o`:
-    * The linker resolves the reference to `abs<int>()`. Successs.
+    * The linker resolves the reference to `abs<int>()`. Success.
 
 Remark: Not to be confused with template specialization!!!
 
@@ -406,7 +406,7 @@ Remark: Not to be confused with template specialization!!!
   template void swap<double>(double&, double&);
   ```
   
-* **template specialization**: Provides a specific implementation for a paritcular type. It makes the function non-inline.
+* **template specialization**: Provides a specific implementation for a particular type. It makes the function non-inline.
 
   ```c++
   // declaration and definition: default implementation
@@ -424,7 +424,7 @@ Remark: Not to be confused with template specialization!!!
 
 ### ODR for Template Specialization
 
-A template specialization is no longer a template, aka a recepie which is used to generate functions or classes. Hence, we must treat template specializations as if they are non-inline entities.
+A template specialization is no longer a template, aka a recipe which is used to generate functions or classes. Hence, we must treat template specializations as if they are non-inline entities.
 
 ```c++
 //-----------------------------------

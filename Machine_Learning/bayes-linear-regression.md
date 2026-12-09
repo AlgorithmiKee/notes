@@ -1161,7 +1161,7 @@ Special cases:
 **Outer Products**  
 The outer product of two vectors $\mathbf u \in\mathbb R^m, \mathbf v \in\mathbb R^n$ is a matrix, defined by $\mathbf u \mathbf v^\top \in\mathbb R^{m \times n}$.
 
-**Fact**: For $\mathbf u = \mathbf v$, the outer product $\mathbf u \mathbf u^\top$ is always postive semidefinite.
+**Fact**: For $\mathbf u = \mathbf v$, the outer product $\mathbf u \mathbf u^\top$ is always positive semidefinite.
 
 *Proof*: For any $\mathbf x \ne \mathbf 0$, we see that the quadratic form is non negative as
 $$

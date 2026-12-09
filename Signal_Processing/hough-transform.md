@@ -32,7 +32,7 @@ Remarks:
 
 ## Single Point Voting
 
-Consider all straight lines through a single point $(x_0, y_0)$ in image space. From previous discussion, we know that each line is characterized by its paramters $\theta$ and $r$. Hence, in Hough space, it is equivalent to consider
+Consider all straight lines through a single point $(x_0, y_0)$ in image space. From previous discussion, we know that each line is characterized by its parameters $\theta$ and $r$. Hence, in Hough space, it is equivalent to consider
 $$
   V(x_0, y_0) := \{ (\theta, r)\in\mathcal H : r = x_0\cos\theta + y_0\sin\theta \}
 $$
@@ -109,15 +109,15 @@ Hot spots in Hough space: a single point $(\theta_0, r_0)$
 
 Hot spots in Hough space: Two point $(\theta_1, r_1), (\theta_2, r_2)$ with $\theta_1 \ne \theta_2$
 
-![Parellel Lines Detection](https://)
+![Parallel Lines Detection](https://)
 
-### Detecting Two Parellel Lines
+### Detecting Two Parallel Lines
 
 Hot spots in Hough space: Two points in vertical $(\theta_0, r_1), (\theta_0, r_2)$
 
-![Parellel Lines Detection](https://)
+![Parallel Lines Detection](https://)
 
 ### Detecting a Rectangle
 
-![Parellel Lines Detection](https://)
+![Parallel Lines Detection](https://)
 Hot spots in Hough space: Four points $(\theta_0, r_1), (\theta_0, r_2), (\theta_0 +\pi/2, r_3), (\theta_0 +\pi/2, r_4)$

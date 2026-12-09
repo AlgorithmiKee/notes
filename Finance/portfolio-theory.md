@@ -609,7 +609,7 @@ Connection to the old mean-variance optimization problem:
 
 ### Non-negativity of Variance
 
-Let $\sigma_X^2$ , $\sigma_Y^2$ be the variance of random variables $X$, $Y$ repectively. Let $\sigma_{XY}$ be the covariance between $X$ and $Y$. Then, it holds that
+Let $\sigma_X^2$ , $\sigma_Y^2$ be the variance of random variables $X$, $Y$ respectively. Let $\sigma_{XY}$ be the covariance between $X$ and $Y$. Then, it holds that
 
 $$
 \begin{align}

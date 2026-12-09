@@ -10,7 +10,7 @@ author: "Ke Zhang"
 
 The continuity equation is a first-order partial differential equation expressing local mass conservation in  fluid mechanics. It can be understood from two perspectives:
 
-* Eulerian perspective: Intutively, we observe the fluid at a fixed location and at a fixed time. We describe the local change.
+* Eulerian perspective: Intuitively, we observe the fluid at a fixed location and at a fixed time. We describe the local change.
 * Lagrange perspective: Trace a single particle along the flow.
 
 ## Eulerian Perspective
@@ -70,7 +70,7 @@ $$
 \end{align*}
 $$
 
-This equality must hold for any control volumne $\Omega$. The integrand must thus be zero everywhere. Therefore, we conclude the ***continuity equation*** in differential form.
+This equality must hold for any control volume $\Omega$. The integrand must thus be zero everywhere. Therefore, we conclude the ***continuity equation*** in differential form.
 
 $$
 \begin{align}
@@ -102,7 +102,7 @@ Remarks:
   \frac{D\rho}{Dt} \triangleq \frac{\partial \rho}{\partial t} + \mathbf{u} \cdot \nabla \rho
   \end{align}
   $$
-* For incompressible flow, the density of a fluid parcel is contant (both in time and space), i.e. $\frac{\partial \rho}{\partial t} = 0$ and $\nabla \rho = \mathbf{0}$. The continuity equation simplifies to
+* For incompressible flow, the density of a fluid parcel is constant (both in time and space), i.e. $\frac{\partial \rho}{\partial t} = 0$ and $\nabla \rho = \mathbf{0}$. The continuity equation simplifies to
   $$
   \operatorname{div} \mathbf{u} = 0
   $$
@@ -146,7 +146,7 @@ Remarks:
 * The flow map $\boldsymbol{\phi}$ represents the family of solutions to the ODE subject to all possible initial conditions. It describes the movement of all particles.
 * $\boldsymbol{\phi}(t, \mathbf{x}_0)$ describes the location of a particle at time $t$ by starting from $\mathbf{x}_0$ and then following the ODE. In particular, $\boldsymbol{\phi}(0, \mathbf{x}_0) = \mathbf{x}_0$.
 
-Consider a collection of particles inside an infinitesimal fluid parcel drifting along the velocity field. Suppose the fluid parcel has initial volume $\mathrm d V_0$ and start drifting at $\mathbf{s}$. At time $t$, the fluid parcel is tranported to location $\boldsymbol{\phi}(t, \mathbf{s})$. The shape of this fluid parcel is also distorted by the velocity field and so does its volume. Let $\mathrm d V_t$ denote the volume of the fluid parcel after drifting time $t$. Then,
+Consider a collection of particles inside an infinitesimal fluid parcel drifting along the velocity field. Suppose the fluid parcel has initial volume $\mathrm d V_0$ and start drifting at $\mathbf{s}$. At time $t$, the fluid parcel is transported to location $\boldsymbol{\phi}(t, \mathbf{s})$. The shape of this fluid parcel is also distorted by the velocity field and so does its volume. Let $\mathrm d V_t$ denote the volume of the fluid parcel after drifting time $t$. Then,
 
 $$
 \mathrm d V_t = \det \mathbf{F}(t, \mathbf{s}) \ \mathrm d V_0
@@ -337,9 +337,9 @@ $$
 \end{align}
 $$
 
-Analogy: How to describe the termperature in a city in 24h?
+Analogy: How to describe the temperature in a city in 24h?
 
-* Eulerian: For each point $\mathbf{x}$ in the city, let $T(\mathbf{x},t)$ denote the termperature measured at time $t$.
+* Eulerian: For each point $\mathbf{x}$ in the city, let $T(\mathbf{x},t)$ denote the temperature measured at time $t$.
 * Lagrangian: For each starting point $\mathbf{s}$ in the city. Record the termprature $T(t, \mathbf{s})$ along some trajectory.
 
 Recall

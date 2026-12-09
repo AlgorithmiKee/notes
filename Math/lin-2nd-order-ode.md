@@ -738,7 +738,7 @@ where $\delta(t - \tau)$ is the Dirac delta centered at $\tau$.
 
 Remarks:
 
-- Intuitively, $G(t, \tau)$ represents the response of the system at time $t$ due to an impulse (a "kick") occurring at time $\tau$. The zero intial conditions ensure that the system contains no energy before it get kicked.
+- Intuitively, $G(t, \tau)$ represents the response of the system at time $t$ due to an impulse (a "kick") occurring at time $\tau$. The zero initial conditions ensure that the system contains no energy before it get kicked.
 - $G(t, \tau)$ does not depend on the inhomogeneous term $f(t)$. It is an inherent property of the system described by the homogeneous equation.
 - If the system is time-invariant, i.e., $p(t)$ and $q(t)$ are constants, the Green's function only depends on the difference $t - \tau$. We often call it the **impulse response** of the system, denoted by $h(t - \tau) \triangleq G(t, \tau)$.
 

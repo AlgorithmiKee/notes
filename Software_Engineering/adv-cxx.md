@@ -12,7 +12,7 @@ date: "2023"
 
 C++ supports multiple ways of explicit typecast:
 
-1. **C style typecast**: No type safety (Conversion between arbitray types are allowed) and hence error-prone. Not recommanded in C++ code.
+1. **C style typecast**: No type safety (Conversion between arbitrary types are allowed) and hence error-prone. Not recommended in C++ code.
 
    ```c++
    double pi = 3.14;
@@ -52,7 +52,7 @@ T2 b1 = x;					// [ERROR] X::operator T2() must be called explicitly
 T2 b1 = static_cast<T2>(x);	// [OK] This is the only way to call X::operator T2()
 ```
 
-Casting functions are often `const` since developers expect casting operatrions to be non-modifying operations.
+Casting functions are often `const` since developers expect casting operations to be non-modifying operations.
 
 ## Type Alias
 
@@ -101,7 +101,7 @@ Why introduce `using` as we already have `typedef`?
 | Unscoped Enumeration                                         | Scoped Enumeration                                           |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Weakly typed: implicitly converted to `int`                  | Strongly typed: no implicit conversion to `int`              |
-| Unscoped: enumerator and enumeration share the same scope. e.g. `Color c1 = red` | Scoped: enumerator defines a namespace. Enumerator anly accessible via `::` e.g. `Color c1 = Color::red` |
+| Unscoped: enumerator and enumeration share the same scope. e.g. `Color c1 = red` | Scoped: enumerator defines a namespace. Enumerator only accessible via `::` e.g. `Color c1 = Color::red` |
 | Name collision more probable due to unscopeness              | Name collision less probable due to scopeness                |
 | Comparison between enumeration variables of different enum type is allowed (although it makes no sense) | Comparison between enumeration variables of different enum type is NOT allowed |
 | Declared by key word `enum`                                  | Declared by key word `enum class`                            |
@@ -124,7 +124,7 @@ if(c1==d1){			// OK, although non sense
   ...
 }
 ```
-Here, `Color, Day` and `red, blue, Mon, Tue, ...` share the same scope. No qulifier is needed when using the enumerator. This leads to the disadvantage that name collison becomes more probable. Another disadvange comes from weak typicality. Comparision between `c1` and `d1` is allowed since they are both implicitly converted into `int`. However, it makes no sense to do the comparison. 
+Here, `Color, Day` and `red, blue, Mon, Tue, ...` share the same scope. No qualifier is needed when using the enumerator. This leads to the disadvantage that name collision becomes more probable. Another disadvantage comes from weak typicality. Comparison between `c1` and `d1` is allowed since they are both implicitly converted into `int`. However, it makes no sense to do the comparison. 
 
 ```c++
 enum class Color{
@@ -143,7 +143,7 @@ if(c1===d1){						// Compiler error
 }
 ```
 
-Here, the enumeration `Color` and `Day`  declared by `enum class` has the global scope. The enumerators are put in their corresponding subscopes qualified by the enumeration names. To access the color red, one must write `Color::red`. Scoped enumeration is strongly typed, meaning that comparion is only allowed among variables of the same enum type.
+Here, the enumeration `Color` and `Day`  declared by `enum class` has the global scope. The enumerators are put in their corresponding subscopes qualified by the enumeration names. To access the color red, one must write `Color::red`. Scoped enumeration is strongly typed, meaning that comparison is only allowed among variables of the same enum type.
 
 ## OOP
 
@@ -318,7 +318,7 @@ int main() {
 }
 ```
 
-Likewise, we can define another functoin class to enable sorting by brand in alphabetical order.
+Likewise, we can define another function class to enable sorting by brand in alphabetical order.
 However, we can unify the comparison logic into one single functor class and thus avoid code repetition.
 
 ```c++
@@ -584,7 +584,7 @@ Stores an array of elements in continuous memory. The size of the array is dynam
   v.erase(v.begin() + k);       // remove elm. at index k
   ```
 
-* Search: `std::vector` has no memeber function `.find()`. We must use `std::find()` from STL algorithm library!
+* Search: `std::vector` has no member function `.find()`. We must use `std::find()` from STL algorithm library!
 
   ```c++
   #include <algorithm>
@@ -595,7 +595,7 @@ Stores an array of elements in continuous memory. The size of the array is dynam
   if(it != v.end())
   ```
 
-* Sort: `std::vector` has no memeber function `.sort()`. We must use `std::sort()` from STL algorithm library!
+* Sort: `std::vector` has no member function `.sort()`. We must use `std::sort()` from STL algorithm library!
 
   ```c++
   #include <algorithm>  
@@ -605,7 +605,7 @@ Stores an array of elements in continuous memory. The size of the array is dynam
 
 ### 2D Array
 
-Here, we focues on 2D array implemented by nesting `std::vector`.
+Here, we focus on 2D array implemented by nesting `std::vector`.
 
 * Construction:
 
@@ -667,7 +667,7 @@ A C++ function `std::function` is an extended STL class that can store:
 * functors (objects that overload `operator()`)
 * bound member functions (using `std::bind`)
 
-`std::function` uses **type erasure** technique, which allows it to store differnt types of objects that shares the same signature.
+`std::function` uses **type erasure** technique, which allows it to store different types of objects that shares the same signature.
 
 ## Lvalues & Rvalues
 
@@ -695,7 +695,7 @@ A C++ function `std::function` is an extended STL class that can store:
           <li>variables (local, global, static)</li>
           <li>function parameters</li>
           <li>array elements</li>
-          <li>deferenced pointers</li>
+          <li>dereferenced pointers</li>
         </ul>
       </td>
       <td>
@@ -727,14 +727,14 @@ Before we dive in, keep in mind that
 
 > Thou shalt not return (lvalue or rvalue) reference to local variables
 
-as local varibales get destroyed when a function returns, leading to dangling reference. 
+as local variables get destroyed when a function returns, leading to dangling reference. 
 
 ### Lvalue reference 
 
 **Properties**
 
 * An lvalue reference must be initialised when it is declared. After initialisation, it can't be reset. i.e. There is no way to rebind it to another object.
-* An lvalue reference is essentially an alias of the object which it binds to. It is perticularly useful to define call-by-reference functions.
+* An lvalue reference is essentially an alias of the object which it binds to. It is particularly useful to define call-by-reference functions.
 * When a call-by-reference function is invoked: No copy-constructor is invoked since the argument itself rather than a copy is passed into the function. This significantly improves efficiency when the argument is a large data structure.
 * Nonconst lvalue references only bind to nonconst lvalue objects.
 * Const lvalue references binds to everything, including rvalue objects.
@@ -779,7 +779,7 @@ int main(){
 * Nonconst rvalue references only bind to nonconst rvalues.
 * Const rvalue references bind to all rvalues.
 * An rvalue usually has rather short lifespan. However, once it binds to an rvalue reference, its lifespan is extended until the reference dies.
-* Nonconst rvalue reference can modiy a nonconst rvalue
+* Nonconst rvalue reference can modify a nonconst rvalue
 
 > 💣 An rvalue reference variable itself is an lvalue!
 
@@ -815,7 +815,7 @@ int main(){
 
 **Rvalue Reference in OOP**
 
-We can overloade class method depending on whether the argument object is an lvalue or rvalue. This brings especially benifits under the situaion below
+We can overload class method depending on whether the argument object is an lvalue or rvalue. This brings especially benefits under the situation below
 
 ## Move Semantics
 
@@ -837,7 +837,7 @@ Is the source managing any resources?
     * rvalue. $\implies$ Move is the best option due to its efficiency and safety. Deep copy is OK but may be expensive. Shallow copy should be reconsidered depending on how the source handles the resource as it dies.
      
 
-In C++, move semantics is implemeted via rvalue references (vs. copy semantics via lvalue reference)
+In C++, move semantics is implemented via rvalue references (vs. copy semantics via lvalue reference)
 
 ```c++
 class Student{
@@ -877,7 +877,7 @@ Although C++ has built-in pointers, working with raw pointers often causes probl
   * Early return so that the pointers defined earlier won't be freed
   * Passing pointers between functions. Sometimes the caller or callee is responsible to free memory
 * Dangling pointer. i.e. A pointer binds to a memory block which is already freed
-* Two variances of freeing the memory: `delete` for non-array objects vs. `delelte []` for arrays.
+* Two variances of freeing the memory: `delete` for non-array objects vs. `delete []` for arrays.
 
 Consider the example
 
@@ -904,7 +904,7 @@ Hence, it would be nicer if we can create some new class which automatically han
 
 ### A bit history: auto pointer
 
-A naive implementaiton of wrapped smart pointer is
+A naive implementation of wrapped smart pointer is
 
 ```c++
 template <typename T>
@@ -946,9 +946,9 @@ To address this problem, we must override the default copy constructor. But how?
 
 * <span style="color:red">**Deep Copy:**</span> Not a good idea. Copying large objects is expensive. It also introduced inconsistency with the `=` for raw pointers.
 * <span style="color:green">**Impose exclusive ownership of the raw pointer:**</span> `s2` takes the ownership of the resource while `s1` gives up its ownership. i.e. The ownership is transferred from `s1` to `s2` when the copy constructor is invoked. Later, we will see that `unique_ptr` introduced in C++11 implements this idea.
-* <span style="color:green">**Implement proper shared ownership of the raw poiner:**</span> By *proper*, we mean that no smart pointers may release the resource unless no other smart pointers own it. This makes sure that no smart pointers somewhen become a dangling pointer. Later, we will see that `shared_ptr` introduced in C++11 implements this idea.
+* <span style="color:green">**Implement proper shared ownership of the raw pointer:**</span> By *proper*, we mean that no smart pointers may release the resource unless no other smart pointers own it. This makes sure that no smart pointers somewhen become a dangling pointer. Later, we will see that `shared_ptr` introduced in C++11 implements this idea.
 
-The `auto_ptr` in C++98 tries to implement the exlusiveness of the ownership but in an evil way. In particular, it allows owner `A` to quietly steal the ownership from owner `B`  when performing `=`.
+The `auto_ptr` in C++98 tries to implement the exclusiveness of the ownership but in an evil way. In particular, it allows owner `A` to quietly steal the ownership from owner `B`  when performing `=`.
 
 ```c++
 class auto_ptr{
@@ -970,11 +970,11 @@ int main(){
 }
 ```
 
-Stealing the resource of a lvalue causes error when we dereference that lvalue again. Thus, we need here a **move constructor** rather than a **copy constructor**. i.e. Only an rvalue smart pointer shall transfer its ownership to another smart poiner. `auto_ptr` tries to implement move semantics by overriding copy constructor, which is why it fails.
+Stealing the resource of a lvalue causes error when we dereference that lvalue again. Thus, we need here a **move constructor** rather than a **copy constructor**. i.e. Only an rvalue smart pointer shall transfer its ownership to another smart pointer. `auto_ptr` tries to implement move semantics by overriding copy constructor, which is why it fails.
 
 ### Unique Pointer
 
-A simplied implementaion of `unique_ptr`  is illustrated as
+A simplified implementation of `unique_ptr`  is illustrated as
 
 ```c++
 template <typename T>
@@ -1025,7 +1025,7 @@ public:
 };
 ```
 
-Note: The actual implementaion of `unique_ptr` is more complex than we illustrated here. Nonetheless, the code snippets still give us some key insights of `unique_ptr` :
+Note: The actual implementation of `unique_ptr` is more complex than we illustrated here. Nonetheless, the code snippets still give us some key insights of `unique_ptr` :
 
 * `unique_ptr` has **NO** copy constructors or copy assignment operator, i.e. it is move only.
 * Exclusive ownership of the resource. This is a direct consequence of move-only property
@@ -1078,7 +1078,7 @@ Note: In approach 2), the parameter is the number of elements in array-like obje
 
 > Pass `unique_ptr` by value into a function $\iff$ Move the ownership from caller to callee
 
-Note: Passing `unique_ptr`  by reference is not recommanded unless three is a good reason to do so.
+Note: Passing `unique_ptr`  by reference is not recommended unless there is a good reason to do so.
 
 ```c++
 bool is_rock(std::unique_ptr<Song> s){
@@ -1090,7 +1090,7 @@ bool is_rock(std::unique_ptr<Song> s){
 
 > Return `unique_ptr` by value $\iff$ Move the ownership from callee to caller
 
-The resource allocated in the callee is guranteed to be freed by the caller.
+The resource allocated in the callee is guaranteed to be freed by the caller.
 
 ```c++
 std::unique_ptr<Song> create_song(std::string title, std::string autor){
@@ -1119,7 +1119,7 @@ std::vector<std::unique_ptr<T>>
 
    In this example, the `Song` object is heap is freed twice. The program will crash due to double free. 
 
-   > Best Practice: Don't create `unique_ptr` from raw pointer unless it is stricly necessary 
+   > Best Practice: Don't create `unique_ptr` from raw pointer unless it is strictly necessary 
 
 2. `unique_ptr` is not immuned to dangling pointer
 
@@ -1184,7 +1184,7 @@ We give a brief introduction to the API by omitting the discussion of the detail
   shared_ptr(unique_ptr&& source);
   ```
 
-* Factory:  In addition, it allocate one memeory block in heap for both the resource and the control block.
+* Factory:  In addition, it allocate one memory block in heap for both the resource and the control block.
 
   ```c++
   shared_ptr<T> make_shared(Arg args);		// for managing an object
@@ -1228,7 +1228,7 @@ std::shared<Song> s3 = s1;												// counter=3
 
 * Weak pointers are "slaves" of shared pointers
 * Weak pointers does not claim the ownership. i.e. It has no effect on control block.
-* Weak pointer can check the validality of the data. (whether it is freed.)
+* Weak pointer can check the validity of the data. (whether it is freed.)
 
 ## Lambda
 
@@ -1242,7 +1242,7 @@ std::shared<Song> s3 = s1;												// counter=3
 
 ## Guidelines for Modern C++
 
-The guidelines originate from practice and help the programmer write robust and managable software. 
+The guidelines originate from practice and help the programmer write robust and manageable software.
 
 The guidelines are not bibles. 
 

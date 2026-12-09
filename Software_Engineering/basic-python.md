@@ -89,7 +89,7 @@ Storing the elements of a tuple into multiple variables is called tuple **unpack
 
 Remarks:
 
-* After unpacking, the varaibles can be changed freely.
+* After unpacking, the variables can be changed freely.
 * Parentheses can be omitted when unpacking variables.
 
 ```python

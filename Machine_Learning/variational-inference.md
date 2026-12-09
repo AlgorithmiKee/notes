@@ -215,7 +215,7 @@ $$
 \end{align*}
 $$
 
-If both the prior $p(\mathbf{z})$ and the variational distribution $q(\mathbf{z})$ are Gaussian, the KL divergence in the 2nd term can be computed in closed form. To compute the ELBO, we only need to apply MC esimation to the 1st term.
+If both the prior $p(\mathbf{z})$ and the variational distribution $q(\mathbf{z})$ are Gaussian, the KL divergence in the 2nd term can be computed in closed form. To compute the ELBO, we only need to apply MC estimation to the 1st term.
 
 $$
 \begin{align*}
@@ -266,7 +266,7 @@ The entropy term, however, favors $q$ with higher entropy. In contrast, the Dira
 
 <img src="./figs/elbo_maximizer.pdf" alt="elbo maximizer" style="zoom:67%;" />
 
-Again, if the variational distribution $q(\mathbf{z})$ is Gaussian, the entropy in the 2nd term can be computed in closed form. To compute the ELBO, we only need to apply MC esimation to the 1st term.
+Again, if the variational distribution $q(\mathbf{z})$ is Gaussian, the entropy in the 2nd term can be computed in closed form. To compute the ELBO, we only need to apply MC estimation to the 1st term.
 
 $$
 \begin{align*}
@@ -374,7 +374,7 @@ Remarks:
 
 * The abstract mapping $f$ maps each data point to a variational distribution. Mathematically, it is a complex point-to-function mapping.
 * ⚠️ To reduce visual clutter, we write $f(\mathbf{x}) = q(\cdot \mid \mathbf{x})$ rather than $f(\mathbf{x}) = q_{f}(\cdot \mid \mathbf{x})$
-* The globalness hightlights the fact that $f$ is shared by all $\mathbf{x}\in\mathbb R^d$.
+* The globalness highlights the fact that $f$ is shared by all $\mathbf{x}\in\mathbb R^d$.
 * Once we learned such $f$ on training data $D$, not only can we plug in $\mathbf{x}_i$ and use $q(\cdot \mid \mathbf{x}_i) \approx p(\cdot \mid \mathbf{x}_i)$, but also we can plug in any unseen $\mathbf{x}_*$ and get $q(\cdot \mid \mathbf{x}_*) \approx p(\cdot \mid \mathbf{x}_*)$.
 
 For each sample $\mathbf{x}_i$, the per-sample ELBO is
@@ -869,7 +869,7 @@ where
 * $\boldsymbol{\epsilon}^{(k)} \stackrel{\text{iid}}{\sim} \mathcal N(\mathbf{0}, \mathbf{I}), \quad k=1,\dots,m$
 * $\mathbf{z}^{(k)} = \boldsymbol{\mu}_{\boldsymbol{\phi}}(\mathbf{x}) + \mathbf{L}_{\boldsymbol{\phi}}(\mathbf{x}) \boldsymbol{\epsilon}^{(k)}, \quad k=1,\dots,m$
 
-The complete algorith of amortized variatioal inference is summarized below:
+The complete algorithm of amortized variational inference is summarized below:
 
 ---
 
@@ -884,7 +884,7 @@ $\quad$ For each $\mathbf{x}\in B$: do
 $\qquad$ Forward-pass: compute $\boldsymbol{\mu}_{\boldsymbol{\phi}}(\mathbf{x}), \mathbf{L}_{\boldsymbol{\phi}}(\mathbf{x})$  
 $\qquad$ For $k = 1,\dots,m$: do  
 $\qquad\quad$ Sampling: $\boldsymbol{\epsilon}^{(k)} \stackrel{\text{iid}}{\sim} \mathcal N(\mathbf{0}, \mathbf{I})$  
-$\qquad\quad$ Reparamterization: $\mathbf{z}^{(k)} = \boldsymbol{\mu}_{\boldsymbol{\phi}}(\mathbf{x}) + \mathbf{L}_{\boldsymbol{\phi}}(\mathbf{x}) \boldsymbol{\epsilon}^{(k)}$  
+$\qquad\quad$ Reparameterization: $\mathbf{z}^{(k)} = \boldsymbol{\mu}_{\boldsymbol{\phi}}(\mathbf{x}) + \mathbf{L}_{\boldsymbol{\phi}}(\mathbf{x}) \boldsymbol{\epsilon}^{(k)}$
 
 $\qquad$ Compute the per-sample ELBO:
 
@@ -918,7 +918,7 @@ Remarks:
 
 ### Summary of Terminologies
 
-Variational Inference (VI): A class of optimization-based methods that approximate the true posterior within a variational family by optimzing the ELBO. We distinguish different types of VI based on the following criteria:
+Variational Inference (VI): A class of optimization-based methods that approximate the true posterior within a variational family by optimizing the ELBO. We distinguish different types of VI based on the following criteria:
 
 How is the ELBO and its gradient computed?
 
@@ -927,7 +927,7 @@ How is the ELBO and its gradient computed?
 
 Additional assumption on the structure of variational distribution?
 
-* Mean-field variatioal inference: The variational distribution can be factorized component-wise, i.e. no correlation among latent dimensions.
+* Mean-field variational inference: The variational distribution can be factorized component-wise, i.e. no correlation among latent dimensions.
 
 Parameter sharing across observations?
 

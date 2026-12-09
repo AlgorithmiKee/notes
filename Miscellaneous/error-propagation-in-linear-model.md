@@ -4,7 +4,7 @@ date: "2025"
 author: "Ke Zhang"
 ---
 
-# Error Probagation in Linear Estimator Transform
+# Error Propagation in Linear Estimator Transform
 
 ## Notions
 
@@ -19,7 +19,7 @@ author: "Ke Zhang"
 | $C, \: C_{\hat\Theta}$ or $C( \hat\Theta, \theta )$          | Variance of $\hat\Theta$, defined by $C=\E\left[(\hat\Theta-\E\hat\Theta) (\hat\Theta-\E\hat\Theta) ^{\top}\right]$ |
 | $\mse, \: \mse_{\hat\Theta}$ or $\mse( \hat\Theta, \theta )$ | MSE of $\hat\Theta$, defined by $\mse=\E\left[ \norm{\hat\Theta-\theta}^2 \right]$ |
 
-Note: The expcetation is taken over the distribution of the random sample
+Note: The expectation is taken over the distribution of the random sample
 
 ## Error Propagation
 
@@ -39,8 +39,8 @@ $$
 
 Let
 
-* $\hat\Theta$ be an esitmator of $\theta$  with bias $b$, variance $C$ and mean squared error $\mse$. 
-* $\hat\Xi=A\hat\Theta$ be an esitmator of $\xi$ with bias $\tilde b$ , variance $\tilde C$ and mean squared error $\widetilde \mse$. 
+* $\hat\Theta$ be an estimator of $\theta$  with bias $b$, variance $C$ and mean squared error $\mse$.
+* $\hat\Xi=A\hat\Theta$ be an estimator of $\xi$ with bias $\tilde b$ , variance $\tilde C$ and mean squared error $\widetilde \mse$.
 
 Then,
 
@@ -77,7 +77,7 @@ $$
 $$
 
 
-## An Upper Bound for Propogated MSE
+## An Upper Bound for Propagated MSE
 
 Although there is no explicit equality between between $\widetilde \mse$ and $\mse$ in general, we can still upper-bound  $\widetilde\mse$ with $\mse.$ 
 
@@ -197,7 +197,7 @@ $$
 
 
 
-To determine which $x$ achives the matrix norm, we have the theorem
+To determine which $x$ achieves the matrix norm, we have the theorem
 
 > $$
 > x^* = \argmax{ \frac{\norm{Ax}_2}{\norm{x}_2} } \iff x^* \text{is an eigenvector of $A^\top A$ corresponding to $\lambda_{\max}(A^\top A)$}

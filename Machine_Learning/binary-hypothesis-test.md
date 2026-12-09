@@ -69,7 +69,7 @@ denote the cost of predicting $H_i$ while $H_j$ is true.
 
 * $x_1, \dots, x_N$ are elements from ***feature space*** $\mathcal{X}$, e.g. $\mathcal{X} = \mathbb{R}$ or $\mathcal{X} = \mathbb{R}^d$
 * Standard assumption: $x_1, \dots, x_N$ are drawn iid from some distribution $p_X(\cdot)$.
-* The data set $D$ is an element from ***data space*** (or ***observation space***) $\mathcal{D} \triangleq \mathcal{X}^N$. In other words, the obervation space consists of all possible data sets.
+* The data set $D$ is an element from ***data space*** (or ***observation space***) $\mathcal{D} \triangleq \mathcal{X}^N$. In other words, the observation space consists of all possible data sets.
 
 Special cases:
 
@@ -84,7 +84,7 @@ Special cases:
 
 Throughout this article, we use data vector as our statistics. i.e. $T$ and $D$ coincide.  
 
-***Probabilities***: There are three major probabilities of paricular interest
+***Probabilities***: There are three major probabilities of particular interest
 
 * ***Prior probability***  $p(H_i)$: our prior belief in hypothesis $H_i$ before seeing any data.
 * ***Likelihood***  $p(D \mid H_i)$: the distributinon of data $D$ if $H_i$ is true. Thanks to iid assumption, we can factorize
@@ -112,7 +112,7 @@ Throughout this article, we use data vector as our statistics. i.e. $T$ and $D$ 
     \end{align*}
     $$
 
-The decision rule partions the observation space $\mathcal{D}$ into two regions
+The decision rule partitions the observation space $\mathcal{D}$ into two regions
 
 * $\mathcal{D}_0 \triangleq \{[x_1, \dots, x_N]\in\mathcal{D} : \hat H = H_0 \}$. i.e. the region where we predict $H_0$.
   * If $N$ happens to be 1, we also denote this region by $\mathcal{X}_0$.
@@ -177,7 +177,7 @@ Remark:
 
 Suppose we have a loss function $\ell_{i,j}$. One natual prediction would be the $H_i$ with least averaged loss, which leads to minimizing Bayesian risk.
 
-***Bayesian risk*** for predicting $H_i$ is defined as the expcted loss w.r.t. the posterior.
+***Bayesian risk*** for predicting $H_i$ is defined as the expected loss w.r.t. the posterior.
 $$
 \begin{align}
 R(H_i)
@@ -193,7 +193,7 @@ R(H_1) \:\underset{H_1}{\overset{H_0}{\gtrless}}\: R(H_0)
 \end{align}
 $$
 
-which is equivalent to any of followings
+which is equivalent to any of following
 
 1. Thresholding posterior ratio
     $$
@@ -326,7 +326,7 @@ $$
     \gamma
 \right\}
 $$
-If the data set is singleton $D=\{x\}$, the critical region simplies to
+If the data set is singleton $D=\{x\}$, the critical region simplifies to
 $$
 \mathcal{D}_1 =
 \left\{
@@ -347,7 +347,7 @@ Remarks:
 
 In this section, we focus on two metrics to evaluate a decision rule which predicts $\hat H$ from $D=[x_1, \dots, x_N]$.
 
-* true positve rate (or recall), denote by
+* true positive rate (or recall), denote by
   $$
   \mathrm{TPR} = \frac{P(\hat H = H_1, H = H_1)}{P(H = H_1)}
   $$
@@ -421,7 +421,7 @@ Ideally, we would like to maximize TPR and simultaneously minimize FPR. However,
 
 How to find the best balance? That is why ROC curve comes to play.
 
-The name receiver operating characteristic (ROC) curve was a leftover from World War II. It was originally developed to detect enemy aircrafts from radar signals. The basic idea of ROC is to visualize all possible pairs of TPR and FPR for every possible $\gamma$.
+The name receiver operating characteristic (ROC) curve was a leftover from World War II. It was originally developed to detect enemy aircraft from radar signals. The basic idea of ROC is to visualize all possible pairs of TPR and FPR for every possible $\gamma$.
 
 <img src="./figs/roc_curve.png" alt="roc_curve" style="zoom:33%;" />
 
@@ -469,7 +469,7 @@ $$
 \max_{\gamma}\: & \mathrm{TPR}(\gamma) - \mathrm{FPR}(\gamma)
 \end{align*}
 $$
-or equivalently minimising the Euclidean distance bewteen (TPR, FPR) and the top left corner
+or equivalently minimising the Euclidean distance between (TPR, FPR) and the top left corner
 $$
 \min_{\gamma} \Big(1 - \mathrm{TPR}(\gamma) \Big)^2 + \mathrm{FPR}(\gamma)^2
 $$
@@ -511,7 +511,7 @@ p(x_{1:N} \mid H_0)
 &=  \prod_{n=1}^N \mathcal{N}(x_n \mid 0, \sigma^2)
 \end{align*}
 $$
-Simiarly, for $H_1$​, 
+Similarly, for $H_1$​,
 $$
 \begin{align*}
 p(x_{1:N} \mid H_1)
@@ -543,7 +543,7 @@ $$
 \:\underset{H_0}{\overset{H_1}{\gtrless}}\:
 \frac{1}{2}
 $$
-Intutively, we would predict
+Intuitively, we would predict
 
 * $H_0$, i.e. the true mean is 0 if the empirical mean is smaller than 1/2
 * $H_1$​, i.e. the true mean is 1 if the empirical mean is smaller than 1/2
@@ -581,7 +581,7 @@ p(x_{1:N} \mid H_0)
 &=  \prod_{n=1}^N \mathcal{N}(x_n \mid 0, 1)
 \end{align*}
 $$
-Simiarly, for $H_1$​, 
+Similarly, for $H_1$​,
 $$
 \begin{align*}
 p(x_{1:N} \mid H_1)
@@ -613,7 +613,7 @@ N \ln(2) - \frac{3}{8} \sum_{n=1}^N x_n^2
 \:\underset{H_0}{\overset{H_1}{\gtrless}}\:
 \frac{8}{3}\ln(2)
 $$
-Intutively, we would predict
+Intuitively, we would predict
 
 * $H_0$, i.e. the true variance is 1 if the empirical variance is less than $\frac{8}{3}\ln(2)$
 * $H_1$, i.e. the true variance is 4 if the empirical variance is more than $\frac{8}{3}\ln(2)$

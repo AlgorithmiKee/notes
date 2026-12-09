@@ -413,7 +413,7 @@ Remarks:
 
 *Proof:* To show $f$ is a contraction in $B_\delta[\bar{x}]$, it is sufficient to show that $\vert f'(x) \vert$ is uniformly bounded by some constant $\gamma\in(0,1)$ in $B_\delta[\bar{x}]$ (see [First Derivative Test](#first-derivative-test)). Formally, we want to show
 $$
-\exist\delta >0, \exist\gamma\in(0,1),
+\exists\delta >0, \exists\gamma\in(0,1),
 \text{ s.t. } \forall x\in B_\delta[\bar{x}], \vert f'(x) \vert < \gamma
 $$
 
@@ -458,7 +458,7 @@ Note that the dynamic system $T$ is time-varying and even nonlinear in general.
 
 > Suppose that $T$ is continuous in $t$ and Lipschitz continuous in $v$. Then,
 > $$
-> \exist \varepsilon >0, \forall x_0\in\mathbb R^n,
+> \exists \varepsilon >0, \forall x_0\in\mathbb R^n,
 > \text{ the IVP }
 > \begin{cases}
 >   \dot x(t) = T(x(t), t), \:\: t \in[t_0,\, t_0+\varepsilon] \\
@@ -504,7 +504,7 @@ is indeed complete.
 Now, we show the existence of $\varepsilon$, for which $\mathcal{M}$ is a contraction mapping. More formally, we want to show
 $$
 \begin{align*}
-\exist\varepsilon>0, \exist\gamma\in(0,1), \text{ s.t. }
+\exists\varepsilon>0, \exists\gamma\in(0,1), \text{ s.t. }
 &\forall x,y \in C^{???}([t_0,\, t_0+\varepsilon], \mathbb{R}^n), \\
 &\Vert \mathcal{M}(x)-\mathcal{M}(y) \Vert_\infty < \gamma \Vert x-y \Vert_\infty
 \end{align*}

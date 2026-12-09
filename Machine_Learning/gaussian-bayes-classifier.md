@@ -303,7 +303,7 @@ Now, we analyze the deicsion boundary of LDA in transformed data space to get mo
 
 The matrix $\Sigma^{-1}$​ is symmetric positive definite and thus has matrix root (see [Appendix](#precision-matrix-decomposition)). i.e.
 $$
-\exist S\in\mathbb{R}^{d\times d} \text{ s.p.d.} \quad\text{s.t.} \quad \Sigma^{-1} = S^2
+\exists S\in\mathbb{R}^{d\times d} \text{ s.p.d.} \quad\text{s.t.} \quad \Sigma^{-1} = S^2
 $$
  The hyperplane becomes
 $$

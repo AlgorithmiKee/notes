@@ -1347,7 +1347,7 @@ $$
 Taking the limit, we conclude $x\le \displaystyle\lim_{n\to\infty} f^n(x) = x^*$. $\qquad\blacksquare$
 
 $\implies$:  
-For the sake of contradiction, suppose $\exist x: x\le x^*$ but $x> f(x)$. By induction,
+For the sake of contradiction, suppose $\exists x: x\le x^*$ but $x> f(x)$. By induction,
 $$
 x > f^n(x),
 \quad \forall x\in\mathbb N
@@ -1504,13 +1504,13 @@ $$
 
 $(f_n)_{n\in\mathbb N}$ is **point-wise bounded** iff for each $x\in\mathcal X$, the sequence $(f_n(x))_{n\in\mathbb N}$ is bounded by some $M_x\in\mathbb R$, i.e.
 $$
-\forall x\in\mathcal X, \exist M_x\in\mathbb R \text{ s.t. }
+\forall x\in\mathcal X, \exists M_x\in\mathbb R \text{ s.t. }
 \forall n\in\mathbb N, \vert f_n(x) \vert \le M_x
 $$
 
 $(f_n)_{n\in\mathbb N}$ is **uniformly bounded** iff
 $$
-\exist M\in\mathbb R \text{ s.t. }
+\exists M\in\mathbb R \text{ s.t. }
 \forall x\in\mathcal X, \forall n\in\mathbb N, \vert f_n(x)\vert \le M
 $$
 

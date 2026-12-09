@@ -138,7 +138,7 @@ $$
   * the eigenvector of $A^\top A$ corresponding to $\sigma_1^2$. 
   * 0 vector i.e. $\hat\Theta$ is unbiased
 
-# Error Propagation in Kalman Filter
+## Error Propagation in Kalman Filter
 
 Consider the state space model
 $$
@@ -163,9 +163,9 @@ $$
 
 
 
-# Appendix
+## Appendix
 
-## Trace as Linear Product
+### Trace as Linear Product
 
 The **Frobenius norm** of a matrix $A\in\mathbb R^{m\times n}$ is given by $\norm{A}_F = \sum_{i=1}^m\sum_j^n A_{ij}^2$ . 
 
@@ -182,7 +182,7 @@ $$
 \tr(A^TB) \le \norm{A}_F \norm{B}_F
 $$
 
-## Matrix 2-Norm
+### Matrix 2-Norm
 
 The 2-norm a matrix $A\in\mathbb R^{m\times n}$is defined by
 $$
@@ -203,7 +203,7 @@ To determine which $x$ achives the matrix norm, we have the theorem
 > x^* = \argmax{ \frac{\norm{Ax}_2}{\norm{x}_2} } \iff x^* \text{is an eigenvector of $A^\top A$ corresponding to $\lambda_{\max}(A^\top A)$}
 > $$
 
-*Proof* 
+*Proof*
 
 
 

@@ -477,7 +477,7 @@ Combining the update rules for cluster weights, cluster center and cluster sprea
 >   $$
 >
 
-# Exercise
+## Exercise
 
 1. **Responsibility**:  Let $p(k\vert x_n,\theta)$ denote the responsibility in GMM. Show that
     $$
@@ -503,9 +503,9 @@ Combining the update rules for cluster weights, cluster center and cluster sprea
    * You are given a data set $x_1,\dots,x_N$ which is i.i.d. sampled from $p_X$. Derive the EM algorithm for estimating the parameters of $p_X$​.
    * Suppose you trained your GMM on some data set. After training, you discovered that the sender sends 1s and 0s with probabilities of 0.3 and 0.7 respectively, and that the variance $\sigma^2=0.25$. Calculate the decision boundary for classifying a newly received data point.
 
-# Appendix
+## Appendix
 
-## Fixed-Point Iteration
+### Fixed-Point Iteration
 
 Suppose we would like to solve the equation for a function $f:\mathbb R^d \to \mathbb R^d$
 $$
@@ -523,9 +523,9 @@ $$
 $$
 We can apply fixed point iteration over $g(\cdot)$ to solve the original equation.
 
-## Law of Total Expectation
+### Law of Total Expectation
 
-### Law of Total Mean
+#### Law of Total Mean
 
 $$
 \begin{align}
@@ -560,7 +560,7 @@ $$
 \end{align*}
 $$
 
-### Law of Total Variance
+#### Law of Total Variance
 
 $$
 \begin{align}

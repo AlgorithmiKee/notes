@@ -145,9 +145,9 @@ Summary: The following optimization problems are equivalent
 1. Reformulation with indicator: $\displaystyle\min_{\pmb x} J(\pmb x) $
 1. Reformulation with Lagrangian: $\displaystyle\min_{\pmb x} \max_{\pmb\mu\ge \pmb0} L(\pmb x, \pmb\mu) $
 
-# Duality
+## Duality
 
-## Dual Problem
+### Dual Problem
 
 Given the primal problem
 $$
@@ -188,7 +188,7 @@ $$
 $$
 implicity depends on $\pmb\mu$, which impolses $n$ equality constraints on $\pmb\mu$.
 
-### Why Bother with Dual Problem?
+#### Why Bother with Dual Problem?
 
 The original problem is constrained and hence hard to solve in general. The dual problem, however, is often easier to solve due to following observation:
 
@@ -199,7 +199,7 @@ The original problem is constrained and hence hard to solve in general. The dual
   $$
   is an affine function in $\pmb\mu$. The dual problem $\displaystyle\max_{\pmb\mu \ge 0} D(\pmb\mu)$ is easy to solve.
 
-## Min-Max Inequality
+### Min-Max Inequality
 
 Before we introduce weak duality, we need to revisit min-max inequality, which is fundamental in proving weak duality theorem.
 
@@ -242,7 +242,7 @@ $$
 
 Note that the LHS depends only on $\pmb y$ and the RHS depends only on $\pmb x$. The inequality holds jointly for $\pmb x$ and $\pmb y$. Hence, taking the maximum of the LHS and the minimum of the RHS, we conclude.
 
-## Weak Duality
+### Weak Duality
 
 Suppose $\pmb x^*$ is an optimal solution of the primal problem and $\pmb\mu^*$ be an optimal solution of the dual problem. Then, the weak duality holds:
 $$
@@ -261,9 +261,9 @@ $$
 The LHS is exactly the dual problem and the RHS is the primal problem reformulated with $J(\pmb x)$.
 
 
-# Examples
+## Examples
 
-## Linear Program (LP)
+### Linear Program (LP)
 
 We would like to derive the dual problem of the LP
 $$

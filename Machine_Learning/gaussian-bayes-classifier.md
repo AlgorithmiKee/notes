@@ -473,7 +473,7 @@ Remark:
 
 *Proof*: Here, we only prove the formula of $\hat{\pi}_k$. For $\hat\mu_k$ and $\hat\Sigma_k$, see notes *Everything about Gaussian Distribution*.
 
-# Exercise
+## Exercise
 
 1. **Multi Choice**: Gaussian Naive Bayes model is
     * [ ] a type of generative model
@@ -535,9 +535,9 @@ Remark:
 
     **d)** Would you classify the data point $(1, 2)$ as *positive* or *negative*? Justify your answer.
 
-# Appendix
+## Appendix
 
-## Precision Matrix Decomposition
+### Precision Matrix Decomposition
 
 Some important results from linear algebra, which is important for decomposing the precision matrix $\Sigma^{-1}$.
 
@@ -627,7 +627,7 @@ $$
 
 The symmetry of $R$ is obvious. $\quad\quad\quad\square$
 
-## Mahalanobis Distance
+### Mahalanobis Distance
 
 Let $\Sigma\in\mathbb R^{d \times d}$ be a covariance matrix. The Mahalanobis distance between two points $u,v \in\mathbb R^d$ is defined as
 
@@ -649,7 +649,7 @@ d(u,v)
 \end{align}
 $$
 
-## Indicator Function
+### Indicator Function
 
 The indicator function $\mathbb{I}[\cdot]$ is defined by
 > $$

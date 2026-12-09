@@ -413,7 +413,7 @@ The decision boundary is
 
 Binary classification is very similar to binary hypothesis testing. see notes *Binary Hypothesis Test*.
 
-# Exercise
+## Exercise
 
 1. **Collision Avoidance System (CAS)**: Back to the CAS problem at the very beginning of this article. Let $p$ be the probability of obstacle being present given the sensor data. The cost function is summarized in the table below. The term *optimal decision* refers to the decision(or action) which minimizes the conditional risk.
 

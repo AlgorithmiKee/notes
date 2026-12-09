@@ -1,3 +1,9 @@
+---
+title: "Error Propagation in Linear Model"
+date: "2025"
+author: "Ke Zhang"
+---
+
 # Error Probagation in Linear Estimator Transform
 
 ## Notions

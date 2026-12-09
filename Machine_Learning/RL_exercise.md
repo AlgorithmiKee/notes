@@ -1,3 +1,9 @@
+---
+title: "Reinforcement Learning Exercise"
+date: "2025"
+author: "Ke Zhang"
+---
+
 # Exercise Reinfocement Learning
 
 ## Basic Understanding

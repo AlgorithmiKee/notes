@@ -1,3 +1,9 @@
+---
+title: "One Definition Rule"
+date: "2025"
+author: "Ke Zhang"
+---
+
 # Compiling And Linking
 
 ## Declaration and Definitions

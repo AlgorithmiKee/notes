@@ -1,3 +1,9 @@
+---
+title: "Logistic Regression"
+date: "2025"
+author: "Ke Zhang"
+---
+
 # Logistic Regression
 
 ## Logistic Function

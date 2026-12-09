@@ -340,7 +340,7 @@ $$
 
 ### Classical VI
 
-Classical VI optimzes $\phi$ for each $\mathbf{x}^{(i)} \in D$ individually using a tractable variational family. Formally, classical VI solves $n$ optimization problems:
+Classical VI optimizes $\phi$ for each $\mathbf{x}^{(i)} \in D$ individually using a tractable variational family. Formally, classical VI solves $n$ optimization problems:
 
 $$
 \begin{align}

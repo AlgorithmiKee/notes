@@ -384,7 +384,7 @@ Remarks:
 
 * The predictive mean $\mathbf{w}_n^\top \mathbf{x}_*$ coincides with the label predicted by plugging the MAP estimate $\hat{\mathbf{w}}_\text{MAP} = \mathbf{w}_n$ into $\mathbf{w}^\top \mathbf{x}_*$.
 * The variance $\mathbf{x}_*^\top \boldsymbol{\Sigma}_n \mathbf{x}_* + \sigma^2$ quantifies the uncertainty about $y_*$, which consists of two parts:
-  * ***Epistemic uncertainty*** $\mathbf{x}_*^\top \boldsymbol{\Sigma}_n \mathbf{x}_*$, which arises arises from limited training data and parameter uncertainty. It also depends on the location of the test data point relative to the training data set. In point estimate of parameter, this term is implicity ignored.
+  * ***Epistemic uncertainty*** $\mathbf{x}_*^\top \boldsymbol{\Sigma}_n \mathbf{x}_*$, which arises arises from limited training data and parameter uncertainty. It also depends on the location of the test data point relative to the training data set. In point estimate of parameter, this term is implicitly ignored.
   * ***Irreducible noise*** $\sigma^2$, which quantifies the inherent uncertainty due to label noise. Also known as ***aleatoric uncertainty***.
 
 ### Important Special Cases
@@ -756,7 +756,7 @@ $$
 \end{align*}
 $$
 
-Applying [matrix inversion lemma](#useful-matrix-identities) on $\left( \mathbf{X}^\top \mathbf{X} + \sigma^{2}\boldsymbol{\Sigma}_0^{-1} \right)^{-1}$ yields
+Applying [matrix inversion lemma](#useful-matrix-identities) to $\left( \mathbf{X}^\top \mathbf{X} + \sigma^{2}\boldsymbol{\Sigma}_0^{-1} \right)^{-1}$ yields
 
 $$
 \begin{align*}

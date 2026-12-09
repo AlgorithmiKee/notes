@@ -10,11 +10,11 @@ fontsize: 12pt
 
 ## Motivation
 
-PCA is about dimension reduction. It maps higher dimentional data to their lower dimensional representaitons. The motivations for dimension reduction are
+PCA is about dimension reduction. It maps higher dimensional data to their lower dimensional representations. The motivations for dimension reduction are
 
-* Sometimes, there are more features than the number of samples. e.g. The pixels per image often exceeds the number of images in a trainig set. 
+* Sometimes, there are more features than the number of samples. e.g. The pixels per image often exceeds the number of images in a training set. 
 * Higher dimensional data are often correlated. An extreme example is a feature set containing both date of birth and age. There is no need to keep both as features.
-* Higher dimenional data requires more complex machine learning models (models with more parameters), which suffer from overfitting.
+* Higher dimensional data requires more complex machine learning models (models with more parameters), which suffer from overfitting.
 
 ## Basic Idea
 
@@ -44,7 +44,7 @@ $$
 &\min_{ U} \sum_{k=1}^n \norm{x_k' - P_{U}(x_k')}^2 \\
 \end{align}
 $$
-*Proof* (1)$\iff$(2) : *Spceial thanks to 王家慧 & 曾卓尧*
+*Proof* (1)$\iff$(2) : *Special thanks to 王家慧 & 曾卓尧*
 
 We notice the following equivalence
 $$
@@ -118,7 +118,7 @@ Hence, without loss of generality, we may assume that the original data are cent
 >    \max_{ U}\:  \sum_{k=1}^n \norm{P_U(x_k)}^2
 >    $$
 
-In fact, the two interpreations are equivalent
+In fact, the two interpretations are equivalent
 
 *Proof* This is the direct result of Pythagoras theorem
 $$
@@ -207,7 +207,7 @@ Given centered data set $x_1,\cdots, x_n\in\mathbb R^p$. To find the optimal $d$
 
 1. Define data matrix $X= [x_1,\cdots, x_n] \in\mathbb R^{p\times n}$
 2. Perform SVD on data matrix: $X=U\Sigma V^\top$ with $\sigma_1>\cdots>\sigma_r$ in $\Sigma$
-3. The principle componets are the first d columns of $U$. The optimal subspace is the span of principle components
+3. The principle components are the first d columns of $U$. The optimal subspace is the span of principle components
 4. Let $B=U_{:, \, 1:d}$. The lower dimensional representation of $X$ is $\hat X = B^\top X\in\mathbb R^{d\times n}$. 
 
 If the data are not centered,

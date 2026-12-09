@@ -73,7 +73,7 @@ $$
 && \blacktriangleright \,\text{max. expected log-liklihood} \\
 \end{align}
 $$
-In practice, we do not know $p_\star$. However, if we can sample from it, the expected log-likelihood can be approximed by empirical mean.
+In practice, we do not know $p_\star$. However, if we can sample from it, the expected log-likelihood can be approximated by empirical mean.
 $$
 \mathbb E_{x \sim p_\star} [ \log p_\theta(x) ]
 \approx \frac{1}{n} \sum_{i=1}^n \log p_\theta(x_i), \quad
@@ -115,7 +115,7 @@ Remarks:
 * The 1st term encourages $p_\theta$ to place all mass at the mode of $p_\star$. (mode seeking)
 * The 2nd term encourages $p_\theta$ to spread out. (regularization)
 
-Here, the expectation is over $p_\theta$ (model distribution). We can sample from $p_\theta$, but evaluating $\log p_\star(x)$ requires knowing $p_\star$. In practice, we have additional assumption making the optimzaition viable.
+Here, the expectation is over $p_\theta$ (model distribution). We can sample from $p_\theta$, but evaluating $\log p_\star(x)$ requires knowing $p_\star$. In practice, we have additional assumption making the optimization viable.
 
 Suppose $p_\star$ is known up to a normalization constant, which is the common scenario in Bayesian inference.
 $$
@@ -125,7 +125,7 @@ Remarks:
 
 * $\tilde p$ is the unnormalized density, which integrates to unknown normalization constant $\aleph$. In latent variable model, it represents the *evidence*.
 * In practice, we can not compute $\aleph$ as high dimensional integration is intractable.
-* In ML literatures, the normalizaiton constant is often written as $Z$, which is confusing as $Z$ also denotes latent variables.
+* In ML literatures, the normalization constant is often written as $Z$, which is confusing as $Z$ also denotes latent variables.
 
 Then, miminizng the reverse KL is equivalent to
 $$

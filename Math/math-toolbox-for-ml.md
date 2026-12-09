@@ -415,7 +415,7 @@ Decomposition of cross entropy:
 > \end{align}
 > $$
 
-**Core Inituition**: The average surprise when we assume $x \sim q$ while the true distribution is $p$ consits of
+**Core Inituition**: The average surprise when we assume $x \sim q$ while the true distribution is $p$ consists of
 
 * $H(p)$: the uncertainty in the true distribution $p$
 * $D_\text{KL}(p \parallel q)$: the additional surprise incurred by assuming $x \sim q$ while the true distribution is $p$

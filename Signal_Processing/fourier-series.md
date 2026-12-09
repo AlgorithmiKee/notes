@@ -283,7 +283,7 @@ $$
 \end{align}
 $$
 
-Let $x(t)$ be a periodic function with period $T$. Then, $x$ resctricted to $[0, T]$ can be expressed as a linear combination of the orthonormal basis functions:
+Let $x(t)$ be a periodic function with period $T$. Then, $x$ restricted to $[0, T]$ can be expressed as a linear combination of the orthonormal basis functions:
 
 $$
 \begin{align}

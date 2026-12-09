@@ -839,7 +839,7 @@ $$
 \mathbf{w}_t \triangleq \mathbf{w}_0 + t\mathbf{d}
 $$
 
-also satisfies the contraints.
+also satisfies the constraints.
 
 Plugging $\mathbf{w}_t$ into the objective yields
 

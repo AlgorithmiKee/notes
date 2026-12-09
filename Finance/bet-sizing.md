@@ -9,7 +9,7 @@ fontsize: 12pt
 
 ## Kelly's Optimal Bet Size
 
-You start with $w_0$ dollars and play the following game: You choose a fixed bet size $\alpha\in[0,1]$ as the percentage of your current wealth. You bet multiple indepedent rounds. Each round has the win probability of $p_w$ and loss probability of $1-p_w$. For each win, you gain $g\in[0,1]$ of your bet. For each loss, you lose $\ell\in[0,1]$ of your bet.
+You start with $w_0$ dollars and play the following game: You choose a fixed bet size $\alpha\in[0,1]$ as the percentage of your current wealth. You bet multiple independent rounds. Each round has the win probability of $p_w$ and loss probability of $1-p_w$. For each win, you gain $g\in[0,1]$ of your bet. For each loss, you lose $\ell\in[0,1]$ of your bet.
 
 We aim to address
 
@@ -17,7 +17,7 @@ We aim to address
 2. The variance of your wealth after $n$ rounds
 3. The optimal bet size $\alpha$
 
-This problem models stock trading. The paramters $p_w$, $g$ and $\ell$ are given by the market and can not be influenced by the investor. The investor can choose a proper $\alpha$ -- the percentage of the money invested in stocks, to maximize the growth.
+This problem models stock trading. The parameters $p_w$, $g$ and $\ell$ are given by the market and can not be influenced by the investor. The investor can choose a proper $\alpha$ -- the percentage of the money invested in stocks, to maximize the growth.
 
 ### Mean and Variance of Wealth
 
@@ -132,7 +132,7 @@ where the 2nd step follows from mean value theorem applied to $f(x) = x^n$ (see 
 
 Hence, maximizing $\mathbb E[W_n]$ also maximizes the lower bound of $\mathbb V[W_n]$, making the variance explode. Intuitively, $\mathbb E[W_n]$ is driven extremely rare sequences of wins, and not by typical outcomes. Intuition: If we existed in multiverse, we could just care about maximizing $\mathbb E[W_n]$ since we are playing infinitely many such games all at once. But in reality, life is only once and thus the realized wealth matters instead of expected wealth.
 
-### Maximizing Averge Growth Factor
+### Maximizing Average Growth Factor
 
 The average growth factor $\bar X$, defined as the geometric mean of $X_1,\dots,X_n$.
 

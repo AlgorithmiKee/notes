@@ -40,12 +40,12 @@ Remarks
   * `./foo_test --gtest_filter=A.*` runs everything in test suite `A`
   * `./foo_test --gtest_filter=A.b` runs a specific test case `b` in test suite `A`
 * Although in our the example, the test cases are quite short. In general, a test case typically consists of
-  * Arrange: set things up. It can either be put in the test body or in `SetUp()` when using fixures (*will see later*).
-  * Expecations (*optional*): define what to expect, e.g. what function should be called how many times.
+  * Arrange: set things up. It can either be put in the test body or in `SetUp()` when using fixtures (*will see later*).
+  * Expectations (*optional*): define what to expect, e.g. what function should be called how many times.
   * Act: call some functions
   * Assert: check the result. Report failure if something went wrong.
 
-## Test with Fixures
+## Test with Fixtures
 
 Basic idea: fixture groups tests that share common setup and teardown actions.
 

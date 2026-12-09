@@ -55,7 +55,7 @@ An objective file contains
 * **data**: machine instruction in binaries
 * **metadata**: information which the linker needs to combine objective files into executable, including (but not limited to)
   * Function names and their addresses:
-    * Some names represents definitions. i.e. This function is defined in current obj file. Other object files refering to this function can find the definition here.
+    * Some names represents definitions. i.e. This function is defined in current obj file. Other object files referring to this function can find the definition here.
     * Some names represents references. i.e. The definition of this function is missing in current obj file. It should be in other object files.
   * Object names and their address: defs and refs (similar to function names)
   * Program section names
@@ -87,13 +87,13 @@ Entities are classified either as **inline** or **non-inline**
 
 ### Inline Entities
 
-> Inline entities are entities which can be defined multiple times under certain constarints. (c.f. Next section)
+> Inline entities are entities which can be defined multiple times under certain constraints. (c.f. Next section)
 
 Remarks:
 
 * Not to be confused with the C++ keyword `inline`.
   * `inline` as C++ keyword: suggests the compiler to inline the code
-  * An inline entity may not neccessarily be defined/delcared with the keyword `inline`
+  * An inline entity may not necessarily be defined/delcared with the keyword `inline`
 * Example of inline entities:
   * variables defined with `inline`
   * functions defined with `inline` or `constexpr`

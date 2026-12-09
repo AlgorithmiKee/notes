@@ -72,10 +72,10 @@ $$
 
 The level sets of a multivariate Gaussian $\mathcal{N}(\mu, \Sigma)$ are ellipsoids centered at $\mu$.
 
-Let $\lambda_i$ be eigenvalues of $\Sigma$, and $v_i$ the corresonding eigenvectors ($i=1,\dots,d$). Then:
+Let $\lambda_i$ be eigenvalues of $\Sigma$, and $v_i$ the corresponding eigenvectors ($i=1,\dots,d$). Then:
 
 * The ellipsoids are aligned along the directions of $v_i$.
-* The semi-axis lengths of ellipsoids are proprotional to $\sqrt{\lambda_i}$.
+* The semi-axis lengths of ellipsoids are proportional to $\sqrt{\lambda_i}$.
 
 ### Moment Generating Function
 
@@ -100,7 +100,7 @@ $$
 
 ## Invariance
 
-The Gaussian distribution is invariant under affine transformation, summation, marginallisation, and conditioning. i.e. "Once Gaussian, (almost) always Gaussian".
+The Gaussian distribution is invariant under affine transformation, summation, marginalisation, and conditioning. i.e. "Once Gaussian, (almost) always Gaussian".
 
 * **Affine transformation** of a Gaussian rand. vec. is again a Gaussian rand. vec.
     > $$

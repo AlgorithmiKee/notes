@@ -196,7 +196,7 @@ Using the dual representation theorem, we are ready to kernelize the model, cost
 
 ### Kernelized Model
 
-The extended model $f(x)=w^\top \phi(x)$ can be reparametrized (or kernalized) into
+The extended model $f(x)=w^\top \phi(x)$ can be reparametrized (or kernelized) into
 
 > $$
 > \begin{align}
@@ -261,7 +261,7 @@ The kernelized optimization problem is then
 > \end{align}
 > $$
 
-The kernel matrix is often chosen so that the kernel matrix $K$ is invertible. Hence, the kernalized LS has the analytical solution
+The kernel matrix is often chosen so that the kernel matrix $K$ is invertible. Hence, the kernelized LS has the analytical solution
 
 > $$
 > \begin{align}

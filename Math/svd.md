@@ -59,13 +59,13 @@ $$
 
 ## Appendix
 
-### Trace as Innerproduct
+### Trace as Inner Product
 
 Consider the vector space $\mathbb R^{m\times n}$ over $\mathbb R$. An inner product can be defined via trace
 $$
 \iprod{A}{B} = \tr (A^\top B)
 $$
-The norm induced by trace inner product is exatly Frobenius norm
+The norm induced by trace inner product is exactly Frobenius norm
 $$
 \norm{A}_F^2 = \tr(A^\top A) = \sum_{i,j} a_{ij}^2
 $$

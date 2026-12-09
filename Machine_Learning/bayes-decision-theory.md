@@ -28,7 +28,7 @@ The learning procedure aims to estimate $p(y \mid x)$ from training data. We can
 * learn a generative model: learn $p(x,y)$. e.g. linear discriminant analysis, naive Bayes classifier.
 
 The technical details about learning $p(y \mid x)$ are not part of this article. Instead, we ask the question: How to use $p(y \mid x)$ to make predictions or decisions?
-By assuming that $p(y \mid x)$​ is either known or has been solidly estimated, we can rigoriously define the optimal decision making.
+By assuming that $p(y \mid x)$​ is either known or has been solidly estimated, we can rigorously define the optimal decision making.
 
 ### A Practical Example
 

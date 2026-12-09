@@ -4,7 +4,7 @@ date: "2025"
 author: "Ke Zhang"
 ---
 
-Proof-read my notes about SIL test, which is for me a quite new topic. There might be misunderstanding of the subject. Read it carefully and make sure everthing is written precisely and rigorously. Address the inline questions and TODOs.
+Proof-read my notes about SIL test, which is for me a quite new topic. There might be misunderstanding of the subject. Read it carefully and make sure everything is written precisely and rigorously. Address the inline questions and TODOs.
 
 # Software in the Loop Test
 
@@ -75,7 +75,7 @@ Example: embedded software running on an arm processor, which connects to a rota
 
 Prepare the code for SIL:
 
-* sensor and actuator status are typically modelded as global variables.
+* sensor and actuator status are typically modeled as global variables.
 * interrupt-driven behavior is typically modeled using scheduled callbacks or polling mechanisms.
 
 **Example**: stub for rotary switch (sensor)
@@ -158,7 +158,7 @@ Remarks:
 
 * `interface` is conceptually similar to class in C++. The prefix `I` in `IRotary` and `ILed` is a common naming convention, not mandatory in vCDL.
 * `IRotary rotary;` creates an instance of the interface, just like creating an object from a class.
-* `[Binding="SilKit"]` pecifies that SilKit is the communication middleware between CANoe and the SUT.
+* `[Binding="SilKit"]` specifies that SilKit is the communication middleware between CANoe and the SUT.
 * Each `provided` or `consumed` data item is like a one-way transmission portal from CANoe to SUT or vice versa.
 * For our toy example, a single-interface vCDL also works. $\to$ See [appendix](#single-interface-vcdl).
 

@@ -44,7 +44,7 @@ $$
 \end{align}
 $$
 
-> Elementrary properties of eigenvectors:
+> Elementary properties of eigenvectors:
 >
 > 1. For a matrix $A$, eigenvectors corresponding to distinct eigenvalues are linearly indepedent.
 > 1. Similar matrices share the same spectrum.
@@ -69,13 +69,13 @@ $$
 M_1 = \prod_{k=2}^m (A - \lambda_k I)
 $$
 
-Left-multiplying $M_1$ on both side of $c_1 v_1 + \dots + c_m v_m = 0$ yeilds
+Left-multiplying $M_1$ on both side of $c_1 v_1 + \dots + c_m v_m = 0$ yields
 
 $$
 \sum_{k=1}^n c_k M_1v_k = 0
 $$
 
-Note that the factors in $M_1$ are communitive. For any $k\ne 1$, we reorder the factors inside $M_1$ to put $(A - \lambda_k I)$ at the end. Hence, most terms in $\sum_{k=1}^n c_k M_1v_k$ vanishes as
+Note that the factors in $M_1$ are commutative. For any $k\ne 1$, we reorder the factors inside $M_1$ to put $(A - \lambda_k I)$ at the end. Hence, most terms in $\sum_{k=1}^n c_k M_1v_k$ vanishes as
 
 $$
 \begin{align*}

@@ -31,7 +31,7 @@ while $S \neq V$, do:
 $\quad$ // select the cheapest **unexplored** vertex and mark it as explored.    
 $\quad$ $u^* = \argmin d(u)$ s.t. $u\in V\setminus S$.  
 $\quad$ $S = S \cup \{u^*\}$.  
-$\quad$ // update info of **unexplored** neibours of $u^*$.    
+$\quad$ // update info of **unexplored** neighbours of $u^*$.    
 $\quad$ for each $v \in \mathcal N(u^*) \setminus S$:  
 $\qquad$ if $d(v) > d(u^*) + w(u^*, v)$:  
 $\qquad\quad$ $d(v) = d(u^*) + w(u^*, v)$.    

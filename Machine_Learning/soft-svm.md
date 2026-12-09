@@ -45,8 +45,8 @@ Remarks:
   |---------------|-------------------|---------------|
   | $\boldsymbol{x}_i$ correctly classified | $\boldsymbol{x}_i$ correctly classified | $\boldsymbol{x}_i$ wrongly classified |
   | $\boldsymbol{x}_i$ satisfies the margin | $\boldsymbol{x}_i$ violates the margin   | $\boldsymbol{x}_i$ violates the margin   |
-  | No panelty   | Panelty: margin violation   | Panelty: margin violation |
-  * Note: The panelty takes place as long as $\boldsymbol{x}_i$ violates the margin, even though it might be correclty classified.
+  | No penalty   | Penalty: margin violation   | Penalty: margin violation |
+  * Note: The penalty takes place as long as $\boldsymbol{x}_i$ violates the margin, even though it might be correctly classified.
 * During optimization, we would like to make each $\xi_i$ as small as possible.
 * Graphically, for a positive sample $\boldsymbol{x}_{+}$, the corresponding slack variable quantifies how much $\boldsymbol{x}_+$ lies away from the hyperplane $\{ \boldsymbol{x}: \boldsymbol{w}^\top\boldsymbol{x} + b = 1\}$. The graphical interpretation for negative samples are analogous.
 

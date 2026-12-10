@@ -772,7 +772,7 @@ $$
 \end{align*}
 $$
 
-**Case 3**: $ \rho_{12} = -1$: V-shaped line:
+**Case 3**: $\rho_{12} = -1$: V-shaped line:
 
 $$
 \sigma_p = \left\vert\frac{\sigma_1 + \sigma_2}{\mu_1 - \mu_2}\right\vert \left\vert \mu_p - \frac{\sigma_1\mu_2 + \sigma_2\mu_1}{\sigma_1 + \sigma_2}\right\vert

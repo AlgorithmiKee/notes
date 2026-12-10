@@ -45,7 +45,7 @@ We call
 The GMM is fully characterized by its parameters
 $$
 \begin{align}
-\theta =  \{ (\pi_k, \mu_k, \Sigma_k) \in(\mathbb R \times\mathbb R^d \times\mathbb R^{d\times d}) : k=1,\dots,K \}
+\theta =  \{ (\pi_k, \mu_k, \Sigma_k) \in(\mathbb R \times\mathbb R^d \times\mathbb R^{d\times d}) : k=1,\dots,K \ }
 \end{align}
 $$
 
@@ -535,8 +535,8 @@ $$
 
 Note:
 
-* $ \mathbb E_Y[Y \vert X]$ is a random variable dependent on $X$.
-* For an instance $x$, $ \mathbb E_Y[Y \vert x]$ is just a deterministic number.
+* $\mathbb E_Y[Y \vert X]$ is a random variable dependent on $X$.
+* For an instance $x$, $\mathbb E_Y[Y \vert x]$ is just a deterministic number.
 
 *Proof*: This is a direct result from the law of total probability
 
@@ -570,8 +570,8 @@ $$
 
 Note:
 
-* $ \mathbb V_Y[Y \vert X]$ is a random variable dependent on $X$.
-* For an instance $x$, $ \mathbb V_Y[Y \vert x]$ is just a deterministic number.
+* $\mathbb V_Y[Y \vert X]$ is a random variable dependent on $X$.
+* For an instance $x$, $\mathbb V_Y[Y \vert x]$ is just a deterministic number.
 
 *Proof*: Express the variance in 2nd order moments and use the law of total mean
 $$

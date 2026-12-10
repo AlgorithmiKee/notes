@@ -93,7 +93,7 @@ The above discussion yields an algorithm for line detection. Suppose we have n p
 The practical implementation shares the same principle but has following subtleties:
 
 * Both image space and Hough space are discrete and finite.
-  * Image space: $[1,\cdots,H] \times [1,\cdots,W] $ instead of $\mathbb R^2$
+  * Image space: $[1,\cdots,H] \times [1,\cdots,W]$ instead of $\mathbb R^2$
   * Hough space: Both $[0,\pi)$ and $[0, r_\text{max})$ are divided into bins.
 * The score function becomes a matrix of the size #(bins in $r$) $\times$ #(bins in $\theta$).
 

@@ -78,7 +78,7 @@ $$
 Remark:
 
 * In real-life application, the joint distribution $p(x,y)$ is unknown (Otherwise, there is nothing to learn literally). Here, $p(x,y)$ is used for pure theoretical study.
-* In signal reconstruction, there is often no randomness in $x$. e.g. In polynomial fitting, the training samples $\{x_t\}_{t=1}^T$ are fixed: $x_t = [ 1, t, t^2, \dots, t^d]^\top$. In such application, the joint distribution simplifies to $p_{XY}(x,y) = p_\mathbf{e}(y - f^\star(x))$. More details: $\to $ *Fixed-Design Linear Regression*.
+* In signal reconstruction, there is often no randomness in $x$. e.g. In polynomial fitting, the training samples $\{x_t\}_{t=1}^T$ are fixed: $x_t = [ 1, t, t^2, \dots, t^d]^\top$. In such application, the joint distribution simplifies to $p_{XY}(x,y) = p_\mathbf{e}(y - f^\star(x))$. More details: $\to$ *Fixed-Design Linear Regression*.
 * Here, we are preserving some abstractness over the ground truth $f^\star$. Indeed, a lot of models such as deep neural networks are parameterized models. i.e. The ground truth $f^\star$ is fully characterized by the ground truth parameters $\theta^\star$. More details: $\to$ *Parameter Estimation*.
 
 Suppose a ML algorithm $\mathcal A$ produces a model $\hat{f}_D$ from $D$. We hope that

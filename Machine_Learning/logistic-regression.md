@@ -42,7 +42,7 @@ Remarks:
   * $w^\top x + b \ll 0 \implies p(Y=+1 \vert x, \theta) \approx 0$. i.e. $Y$ is very likely $-1$.
 * If $x$ is close to the boundary, then the label noise will be very high because
   * $w^\top x + b \approx 0 \implies p(Y=+1 \vert x, \theta) \approx 0.5$. i.e. $Y$ is one-half and one-half.
-* The formula for $p(Y=+1 \vert x, w, b) $ and $p(Y=-1 \vert x, w, b)$ can be expressed more compactly in
+* The formula for $p(Y=+1 \vert x, w, b)$ and $p(Y=-1 \vert x, w, b)$ can be expressed more compactly in
   $$
   \begin{align}
     p(y \vert x, w, b) 

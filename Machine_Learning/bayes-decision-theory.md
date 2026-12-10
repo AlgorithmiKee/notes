@@ -586,7 +586,7 @@ $$
 \end{cases}
 $$
 
-Then, we conclude that $\tilde f $ would achieve a lower Bayes risk, which contradicts with $\displaystyle\hat{f} = \argmin_{f \in\mathcal F} R(f)$.
+Then, we conclude that $\tilde f$ would achieve a lower Bayes risk, which contradicts with $\displaystyle\hat{f} = \argmin_{f \in\mathcal F} R(f)$.
 $$
 \begin{align*}
 R(\tilde f )

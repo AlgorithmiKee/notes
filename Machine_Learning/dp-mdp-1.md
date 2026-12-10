@@ -445,7 +445,7 @@ The last step follows from the fact that $\Vert \mathbf P_{\pi} \mathbf x \Vert_
 By [contraction mapping theorem](#contractive-mapping), we conclude that
 
 1. $f_{\pi}(\cdot)$ has a unique fixed point. Since $\mathbf v_{\pi}  = f_{\pi}(\mathbf v_{\pi} )$ by Bellman equation, $\mathbf v_{\pi}$ is the unique fixed point.
-2. $\forall \mathbf v\in\mathbb R^{\vert \mathcal S \vert}$, the sequence of vectors $f_{\pi}^n (\mathbf v)$ converges to $\mathbf v_{\pi} $ in infnity norm
+2. $\forall \mathbf v\in\mathbb R^{\vert \mathcal S \vert}$, the sequence of vectors $f_{\pi}^n (\mathbf v)$ converges to $\mathbf v_{\pi}$ in infnity norm
 
 Since all $p$-norms in $\mathbb R^{\vert \mathcal S \vert}$ are equivalent, convergence in infnity norm implies convergence in any $p$-norm. $\:\blacksquare$
 
@@ -792,8 +792,8 @@ $$
 
 Given the parameters of an MDP:
 
-* state transition probabilities $p(s' \mid s,a)$ for all $s,s'\in\mathcal S, a\in\mathcal A $
-* state-action-rewards $r(s,a)$ for all $s\in\mathcal S, a\in\mathcal A $
+* state transition probabilities $p(s' \mid s,a)$ for all $s,s'\in\mathcal S, a\in\mathcal A$
+* state-action-rewards $r(s,a)$ for all $s\in\mathcal S, a\in\mathcal A$
 
 How to compute the optimal policy?  
 $\to$ Dynamic programming
@@ -820,7 +820,7 @@ where
 
 Remarks:
 
-* If $v$ happens to be the value function $v_{\pi}$ for some policy $ \pi$. Then,
+* If $v$ happens to be the value function $v_{\pi}$ for some policy $\pi$. Then,
   $$
   \mathcal B_{*} v_{\pi}(s) = \max_{a\in\mathcal A} q_{\pi}(s,a)
   $$

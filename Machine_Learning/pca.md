@@ -95,7 +95,7 @@ In the following, we will
 > \end{align}
 > $$
 
-*Proof*: By orthogonality principle, $ \mathbf{x} - \tilde{\mathbf{x}} $ is orthogonal to the subspace $W$ and thus all its basis vectors:
+*Proof*: By orthogonality principle, $\mathbf{x} - \tilde{\mathbf{x}}$ is orthogonal to the subspace $W$ and thus all its basis vectors:
 
 $$
 \langle \mathbf{w}_i, \mathbf{x} - \tilde{\mathbf{x}} \rangle = 0, \quad i = 1, \dots, k.
@@ -277,7 +277,7 @@ $$
 \tag*{$\quad\blacksquare$}
 $$
 
-Any zero-mean random vector $\mathbf{x} \in \mathbb{R}^d$ can be expressed w.r.t the ON eigenbasis $ \{\mathbf{u}_i\}_{i=1}^d $ obtained from the EVD of its covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ as:
+Any zero-mean random vector $\mathbf{x} \in \mathbb{R}^d$ can be expressed w.r.t the ON eigenbasis $\{\mathbf{u}_i\}_{i=1}^d$ obtained from the EVD of its covariance matrix $\mathbf{\Sigma}_{\mathbf{x}}$ as:
 
 $$
 \mathbf{x} = \sum_{i=1}^d z_i \mathbf{u}_i, \quad z_i = \mathbf{u}_i^\top \mathbf{x}.
@@ -847,7 +847,7 @@ $$
 = \operatorname{tr}(\mathbf{A}^\top \mathbf{A}).
 $$
 
-*Proof*: Recall that $ \|\mathbf{A}\|_F^2 = \sum_{j=1}^n \|\mathbf{a}_j\|_2^2 $, where $\mathbf{a}_j$ are the columns of $\mathbf{A}$. Then, we have:
+*Proof*: Recall that $\|\mathbf{A}\|_F^2 = \sum_{j=1}^n \|\mathbf{a}_j\|_2^2$, where $\mathbf{a}_j$ are the columns of $\mathbf{A}$. Then, we have:
 
 $$
 \begin{align*}

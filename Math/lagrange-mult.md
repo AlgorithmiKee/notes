@@ -67,7 +67,7 @@ Remark:
 * Each constraint is associated with a Lagrange multiplier.
 * For fixed $\pmb x$, the Lagrangian $L(\pmb x, \pmb\mu)$ is affine in $\pmb\mu$, regardless the nature of $f(\cdot)$ and $g_i(\cdot)$
 
-Here, instead of introducing infinite penalty, we introduce linear penalty $\mu_i\ge 0 $ for constraint $g_i(\pmb x) \le 0$. In other words, $L(\pmb x, \pmb\mu)$ is an approximation of $J(\pmb x)$. The resulting problem is easier to handle.
+Here, instead of introducing infinite penalty, we introduce linear penalty $\mu_i\ge 0$ for constraint $g_i(\pmb x) \le 0$. In other words, $L(\pmb x, \pmb\mu)$ is an approximation of $J(\pmb x)$. The resulting problem is easier to handle.
 
 When all $\mu_i$ are non-negative, the Lagrangian $L(\pmb x, \pmb\mu)$ becomes a lower bound of  $J(\pmb x)$
 $$
@@ -115,7 +115,7 @@ $$
 
 *Proof of the lemma*: Since we optimize w.r.t. $\pmb\mu$, the primal variable $\pmb x$ is considered as a parameter.
 
-If $\pmb x$ is feasible, then $ g_i(\pmb x)\le 0, i=1,\cdots, m$. $L(\pmb x, \pmb\mu)$ is maximized at $\pmb\mu = \pmb0$
+If $\pmb x$ is feasible, then $g_i(\pmb x)\le 0, i=1,\cdots, m$. $L(\pmb x, \pmb\mu)$ is maximized at $\pmb\mu = \pmb0$
 
 $$
 \begin{align*}
@@ -126,7 +126,7 @@ $$
 \end{align*}
 $$
 
-If $\pmb x$ is not feasible, then $ g_i(\pmb x) > 0, i=1,\cdots, m$. $L(\pmb x, \pmb\mu)$ is maximized at $\pmb\mu = \infty\cdot\pmb1$
+If $\pmb x$ is not feasible, then $g_i(\pmb x) > 0, i=1,\cdots, m$. $L(\pmb x, \pmb\mu)$ is maximized at $\pmb\mu = \infty\cdot\pmb1$
 
 $$
 \begin{align*}
@@ -142,8 +142,8 @@ $$
 Summary: The following optimization problems are equivalent
 
 1. Original constraint problem: $\displaystyle\min_{\pmb x} f(\pmb x)$ s.t.  $g_i(\pmb x)\le 0, \: i=1,\cdots, m$
-1. Reformulation with indicator: $\displaystyle\min_{\pmb x} J(\pmb x) $
-1. Reformulation with Lagrangian: $\displaystyle\min_{\pmb x} \max_{\pmb\mu\ge \pmb0} L(\pmb x, \pmb\mu) $
+1. Reformulation with indicator: $\displaystyle\min_{\pmb x} J(\pmb x)$
+1. Reformulation with Lagrangian: $\displaystyle\min_{\pmb x} \max_{\pmb\mu\ge \pmb0} L(\pmb x, \pmb\mu)$
 
 ## Duality
 
@@ -203,7 +203,7 @@ The original problem is constrained and hence hard to solve in general. The dual
 
 Before we introduce weak duality, we need to revisit min-max inequality, which is fundamental in proving weak duality theorem.
 
-Let $X, Y $ be two sets and $\varphi: X \times Y \to\mathbb R$. The min-max inequality says
+Let $X, Y$ be two sets and $\varphi: X \times Y \to\mathbb R$. The min-max inequality says
 $$
 \boxed{
   \max_{\pmb y}\min_{\pmb x} \varphi(\pmb x, \pmb y)

@@ -127,9 +127,9 @@ Hence, $P_U(x)$ is uniquely defined and
 $$
 P_U(x) = \sum_{k=1}^n \iprod{x}{u_k} u_k
 $$
-We can also write $P_U(x)$ in matrix form. Let $B=(u_1,\cdots,u_m)\in\mathbb R^{n\times m}$ and $\alpha = (\alpha_1, \cdots, \alpha_m)^\top\in\mathbb R^m$. 
+We can also write $P_U(x)$ in matrix form. Let $B=(u_1,\cdots,u_m)\in\mathbb R^{n\times m}$ and $\alpha = (\alpha_1, \cdots, \alpha_m)^\top\in\mathbb R^m$.
 
-$ \alpha_k = \iprod{x}{u_k}=u_k^\top x \implies \alpha = B^\top x$
+$\alpha_k = \iprod{x}{u_k}=u_k^\top x \implies \alpha = B^\top x$
 $$
 \begin{align*}
 P_U(x) 

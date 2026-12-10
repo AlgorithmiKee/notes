@@ -83,7 +83,7 @@ Properties of a weakly stationary signal $X$:
         = R_X(t)
     $$
 
-3. $\vert R_X(t) \vert $ is bounded by the signal power
+3. $\vert R_X(t) \vert$ is bounded by the signal power
     $$
         \forall t\in\mathbb Z, \: \left\vert R_X(t) \right\vert \le  R_X(0)
     $$

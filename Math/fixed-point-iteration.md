@@ -14,7 +14,7 @@ fontsize: 12pt
 In this article, $(X,d)$ represents a metric space. Some typical metric spaces are
 
 * Real number line $X=\mathbb R$ with $d(x,y) = \vert x - y \vert$
-* Euclidean space $X=\mathbb R^n$ with $d(u,v) = \Vert u - v \Vert$ where $\Vert \cdot \Vert $ can be any norm on $\mathbb R^n$. In particular,
+* Euclidean space $X=\mathbb R^n$ with $d(u,v) = \Vert u - v \Vert$ where $\Vert \cdot \Vert$ can be any norm on $\mathbb R^n$. In particular,
   * L1 distance: $d_1(u,v) = \sum_{i=1}^n \vert u_i - v_i\vert$.
   * L2 distance: $d_2(u,v) = \sqrt{\sum_{i=1}^n (u_i - v_i)^2}$.
   * sup distance: $d_\infty(u,v) = \max_{1\le i\le n} \vert u_i - v_i\vert$.
@@ -191,7 +191,7 @@ $$
 \end{align*}
 $$
 
-Recall: $ \gamma\in[0,1) \implies d\!\left( u, u' \right)  = 0 \iff u = u'$. We get a contradiction. $\quad\quad\quad \square$
+Recall: $\gamma\in[0,1) \implies d\!\left( u, u' \right)  = 0 \iff u = u'$. We get a contradiction. $\quad\quad\quad \square$
 
 *Proof of Part 2*: Breaks down into two steps:
 
@@ -264,7 +264,7 @@ $$
 \end{align*}
 $$
 
-Hence, $\tilde x $ is a FP of $f$. By part 1, we know it is **the** FP of $f$.  $\quad\quad\quad \square$
+Hence, $\tilde x$ is a FP of $f$. By part 1, we know it is **the** FP of $f$.  $\quad\quad\quad \square$
 
 Summary:
 
@@ -319,7 +319,7 @@ $$
     && \text{triangle ineq.}
 \end{align*}
 $$
-Rearrange $d\!\left( x_{n}, \bar x \right) $ to the LHS and use the inequality $d\!\left( x_{k+1}, x_{k} \right) \le \gamma^k d\!\left( x_{1}, x_{0} \right)$. We get
+Rearrange $d\!\left( x_{n}, \bar x \right)$ to the LHS and use the inequality $d\!\left( x_{k+1}, x_{k} \right) \le \gamma^k d\!\left( x_{1}, x_{0} \right)$. We get
 $$
 \begin{align*}
     d\!\left( x_{n}, \bar x \right)  
@@ -435,7 +435,7 @@ $$
 \vert f'(x) - \underbrace{f'(\bar{x})}_{0} \vert < \gamma \\
 $$
 
-Hence, $\forall x\in B_\delta[\bar{x}], \vert f'(x) \vert < \gamma \implies $ $f$ is a contraction on $ B_\delta[\bar{x}]$. $\quad\quad\quad\square$
+Hence, $\forall x\in B_\delta[\bar{x}], \vert f'(x) \vert < \gamma \implies$ $f$ is a contraction on $B_\delta[\bar{x}]$. $\quad\quad\quad\square$
 
 ### Existence and Uniqueness Theorem for ODE
 
@@ -449,9 +449,9 @@ We would like to solve the initial value problem
 where
 
 * Time interval: $I\subseteq \mathbb{R}$
-* State space: $ \mathbb R^n $
-* State trajectory:  $ x: I \to \mathbb R^n, t \mapsto v$
-* State transition: $ T: \mathbb R^n \times \mathbb R \to V, (v,t) \mapsto w $
+* State space: $\mathbb R^n$
+* State trajectory:  $x: I \to \mathbb R^n, t \mapsto v$
+* State transition: $T: \mathbb R^n \times \mathbb R \to V, (v,t) \mapsto w$
 * Initial values: $t_0\in I$ and $x_0\in\mathbb R^n$
 
 Note that the dynamic system $T$ is time-varying and even nonlinear in general.
@@ -510,7 +510,7 @@ $$
 \end{align*}
 $$
 
-For $\forall x, y \in C^{?}([t_0,\, t_0+\varepsilon], \mathbb{R}^n)$, let $t^* \in[t_0,\, t_0+\varepsilon] $ be such that
+For $\forall x, y \in C^{?}([t_0,\, t_0+\varepsilon], \mathbb{R}^n)$, let $t^* \in[t_0,\, t_0+\varepsilon]$ be such that
 $$
 \begin{align*}
 \Vert \mathcal{M}[x](t^*)-\mathcal{M}[y](t^*) \Vert

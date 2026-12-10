@@ -19,8 +19,8 @@ A=U\Sigma V^\top
 $$
 where
 
-* $U\in\mathbb R^{m\times m}$ and $V\in\mathbb R^{n\times n}$ are orthogonal matrices. 
-* $\Sigma $ has nonnegative diagonal elements: $\sigma_1,\cdots, \sigma_r$ with $r=\min(m,n)$ and zeros anywhere else.
+* $U\in\mathbb R^{m\times m}$ and $V\in\mathbb R^{n\times n}$ are orthogonal matrices.
+* $\Sigma$ has nonnegative diagonal elements: $\sigma_1,\cdots, \sigma_r$ with $r=\min(m,n)$ and zeros anywhere else.
 
 We call
 

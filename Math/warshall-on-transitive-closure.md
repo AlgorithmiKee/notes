@@ -103,7 +103,7 @@ Suppose $G_{k-1}$ is transitive, we show that $G_k$ is transitive by contradicti
   \: \and \:
   (a,b)\notin E_k
   $$
-  Note that  $(a,v_k),(v_k, b)\in E_{k-1}$ in particular since we won't add edges directly connecting $v_k$.  The pre-existence of $(a,v_k),(v_k, b)\in E_{k-1} $ leads to contradiction since $(a,b)$ is guaranteed to be added to $E_k$ at iteration $k$.
+  Note that  $(a,v_k),(v_k, b)\in E_{k-1}$ in particular since we won't add edges directly connecting $v_k$.  The pre-existence of $(a,v_k),(v_k, b)\in E_{k-1}$ leads to contradiction since $(a,b)$ is guaranteed to be added to $E_k$ at iteration $k$.
 
 * The transitivity breaks at some already visited vertex $w$. i.e.
   $$

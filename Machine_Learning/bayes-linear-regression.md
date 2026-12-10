@@ -979,7 +979,7 @@ Note that the update to $\boldsymbol{\Sigma}_{t}$ requires computing the outer p
 > \end{align}
 > $$
 
-* The correction term is positive semidefinite because it is the outer product $ \mathbf{k}_t \mathbf{k}_t^\top$ scaled by the prior predictive variance $\sigma^2 + \mathbf{x}_{t}^\top \boldsymbol{\Sigma}_{t-1} \mathbf{x}_{t}$ (a non negative number). See Appendix for the positive semidefiniteness of outer product.
+* The correction term is positive semidefinite because it is the outer product $\mathbf{k}_t \mathbf{k}_t^\top$ scaled by the prior predictive variance $\sigma^2 + \mathbf{x}_{t}^\top \boldsymbol{\Sigma}_{t-1} \mathbf{x}_{t}$ (a non negative number). See Appendix for the positive semidefiniteness of outer product.
 * Thus, $\boldsymbol{\Sigma}_{t}$ is computed by subtracting a positive semidefinite matrix from $\boldsymbol{\Sigma}_{t-1}$. Intuitively, this means the uncertainty in $\mathbf{w}$ shrinks over time as more data is assimilated.
 
 ### The Complete Algorithm
@@ -1029,8 +1029,7 @@ From Kalman filter perspective, the Bayesian linear regression model can be refo
 $$
 \begin{align}
 \mathbf{w}_t &= \mathbf{w}_{t-1} \\
-y_t &= \mathbf{x}_t^\top \mathbf{w}_t + \varepsilon_t, \quad
-\varepsilon_t \sim \mathcal N(0, \sigma^2)
+y_t &= \mathbf{x}_t^\top \mathbf{w}_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal N(0, \sigma^2)
 \end{align}
 $$
 Remarks:

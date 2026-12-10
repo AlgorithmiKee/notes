@@ -16,7 +16,7 @@ $$
 
 where $p^*$ is the unknown ground truth distribution of $X$, which does **not** depend on $\theta$.
 
-To optimize $J(\theta) $, we often need to compute its gradient. Under standard regularity conditions, we can move the gradient into the expectation because $p^*$ does not depend on $\theta$.
+To optimize $J(\theta)$, we often need to compute its gradient. Under standard regularity conditions, we can move the gradient into the expectation because $p^*$ does not depend on $\theta$.
 
 $$
 \begin{align*}

@@ -11,11 +11,6 @@ Bayes Decision Theory = Making actions to minimize expected cost
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
-$$
-
 ## Pipeline of Statistical Learning
 
 Many statistical learning tasks can be summarised in the pipeline shown below.

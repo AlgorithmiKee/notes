@@ -9,10 +9,6 @@ fontsize: 12pt
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
-$$
 
 **Preliminaries**: linear regression, Bayesian inference.
 

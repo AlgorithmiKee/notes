@@ -7,10 +7,6 @@ author: "Ke Zhang"
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
-$$
 
 ## Motivation
 

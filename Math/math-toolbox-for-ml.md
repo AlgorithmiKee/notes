@@ -8,10 +8,6 @@ author: "Ke Zhang"
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
-$$
 
 **Preliminary**: basics of probability, linear algebra, and multivariate calculus.
 

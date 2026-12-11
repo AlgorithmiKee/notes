@@ -8,10 +8,6 @@ author: "Kezhang"
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
-$$
 
 ## Motivation
 

@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Constrained Optimization Problem
 
+[toc]
+
 Original optimization problem
 $$
 \boxed{

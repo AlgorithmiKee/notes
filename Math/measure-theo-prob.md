@@ -6,9 +6,9 @@ author: "Ke Zhang"
 
 # Measure Theoretic Probability
 
-Preliminary: measure theory.
-
 [toc]
+
+Preliminary: measure theory.
 
 Measure theoretic probability theory unifies the discrete probability distribution and continuous probability distribution under the same framework.
 

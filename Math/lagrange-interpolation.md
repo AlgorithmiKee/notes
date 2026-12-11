@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Lagrange Interpolation
 
+[toc]
+
 ## Motivation
 
 Given $n$ distinct data points $(x_1, y_1), \dots , (x_n, y_n) \in\mathbb{R}^2$, can you find a polynomial of degree $n-1$ which goes through exactly those points?

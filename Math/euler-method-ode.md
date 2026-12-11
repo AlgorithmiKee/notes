@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Euler's Method for ODE
 
+[toc]
+
 ## Problem Formulation
 
 Numerical method to solve 1st order ODE with the initial value problem (IVP):

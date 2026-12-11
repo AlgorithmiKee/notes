@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Gradient Approximation
 
+[toc]
+
 ## Motivation
 
 Many ML problems involve optimizing an objective of the form

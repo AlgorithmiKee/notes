@@ -6,10 +6,10 @@ author: "Ke Zhang"
 
 # Intro to Bayes Decision Theory
 
+[toc]
+
 Decision Theory = Making actions under uncertainty.  
 Bayes Decision Theory = Making actions to minimize expected cost
-
-[toc]
 
 ## Pipeline of Statistical Learning
 

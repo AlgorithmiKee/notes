@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Warshall's Algorithm on Transitive Closure
 
+[toc]
+
 ## Notations
 
 * $M$: Adjacency matrix of a graph

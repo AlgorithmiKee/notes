@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Weakly Stationary Process
 
+[toc]
+
 This note focuses on weakly stationary processes. For the general theory (finite dimensional distributions, moments, stationarity), see [Stochastic Process](stochastic_process.md).
 
 Notation:

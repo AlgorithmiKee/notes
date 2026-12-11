@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # KL Divergence
 
+[toc]
+
 ## Probabilistic Learning
 
 Problem formulation:

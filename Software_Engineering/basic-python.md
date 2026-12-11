@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Basic Python
 
+[toc]
+
 ## Mutable and Immutable Objects
 
 Every Python object has three properties: an **identity** (`id()`), a **type**, and a **value** (its internal state). Mutability is a property of the type:

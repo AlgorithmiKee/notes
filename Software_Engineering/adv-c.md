@@ -6,6 +6,8 @@ date: "2024"
 
 # Advanced C
 
+[toc]
+
 ## Union
 
 Union vs struct:

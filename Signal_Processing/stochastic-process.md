@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Stochastic Process
 
+[toc]
+
 This note covers the general theory of stochastic processes. Special properties of weakly stationary processes (correlation analysis, spectral analysis and linear filtering) are covered in [Weakly Stationary Process](weakly_stationary_process.md).
 
 Note: we often use the following terms interchangeably.

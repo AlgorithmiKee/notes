@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # L2 Regularized Hinge Loss for Soft-Margin SVM
 
+[toc]
+
 We will show that maximizing the margin of a soft-margin SVM is equivalent to minimizing the L2 regularized hinge loss.
 
 ## Slack Variables

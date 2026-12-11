@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Error Propagation in Linear Estimator Transform
 
+[toc]
+
 ## Notions
 
 | Symbol                                                       | Meaning                                                      |

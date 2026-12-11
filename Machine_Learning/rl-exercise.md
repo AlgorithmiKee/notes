@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Exercise Reinforcement Learning
 
+[toc]
+
 ## Basic Understanding
 
 > Each question has exactly **one** correct solution

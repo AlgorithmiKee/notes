@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Eigen Theory
 
+[toc]
+
 ## Eigenvalues and Eigenvectors
 
 Let $A \in\mathbb R^{n \times n}$ be a square matrix. Suppose there exists a **non-zero** vector $v\in\mathbb C^n$ and a scalar $\lambda\in\mathbb C$ s.t.

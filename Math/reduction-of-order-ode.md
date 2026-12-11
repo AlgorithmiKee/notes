@@ -6,6 +6,8 @@ date: "2026"
 
 # Reduction of Order
 
+[toc]
+
 Consider the second-order linear homogeneous DE:
 
 $$

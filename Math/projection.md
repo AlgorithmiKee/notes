@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Projections
 
+[toc]
+
 ## Projection and Orthogonal Projection
 
 >**DEF** A linear map $P:V\to V$ is called a **projection** if

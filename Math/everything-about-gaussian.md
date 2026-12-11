@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Everything about Multivariate Gaussian
 
+[toc]
+
 ## Basics
 
 1. **PDF**: $X\sim\mathcal{N}(\mu, \Sigma)$. #param: $\mathcal{O}(d^2)$.

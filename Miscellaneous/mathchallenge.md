@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Math Challenge
 
+[toc]
+
 ## Functions and Sets
 
 Let $\gamma\in(0,1)$ and $f:\mathcal X \to \mathbb R$ where $\mathcal X$ can be any set. Suppose

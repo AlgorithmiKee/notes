@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Singular Value Decomposition
 
+[toc]
+
 Any matrix $A\in\mathbb R^{m\times n}$ can be decomposed into (without proof)
 $$
 \newcommand\norm[1] {\left\lVert#1\right\rVert}

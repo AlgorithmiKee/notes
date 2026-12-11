@@ -8,6 +8,8 @@ Proof-read my notes about SIL test, which is for me a quite new topic. There mig
 
 # Software in the Loop Test
 
+[toc]
+
 ## Basic Terms
 
 The **host** machine (or host PC) refers to the computer where the development work is done. It is typically a Windows or Linux laptop.

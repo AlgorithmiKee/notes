@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Dollar Cost Averaging
 
+[toc]
+
 ## Motivation
 
 You purchase a stock twice, investing **the same dollar amount** each time. The stock prices at your first and second purchases were $p_1$ per share and $p_2$ per share, respectively. What is your average price per share?

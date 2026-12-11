@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Compiling And Linking
 
+[toc]
+
 ## Declaration and Definitions
 
 **Declare** `X` at code line $n$ $\iff$ Tell the compiler that

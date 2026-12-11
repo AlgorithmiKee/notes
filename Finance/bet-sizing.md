@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Bet Sizing
 
+[toc]
+
 ## Kelly's Optimal Bet Size
 
 You start with $w_0$ dollars and play the following game: You choose a fixed bet size $\alpha\in[0,1]$ as the percentage of your current wealth. You bet multiple independent rounds. Each round has the win probability of $p_w$ and loss probability of $1-p_w$. For each win, you gain $g\in[0,1]$ of your bet. For each loss, you lose $\ell\in[0,1]$ of your bet.

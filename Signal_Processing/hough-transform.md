@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Hough Transform
 
+[toc]
+
 Road map:
 
 1. Intro to Hough space

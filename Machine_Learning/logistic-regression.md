@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Logistic Regression
 
+[toc]
+
 ## Logistic Function
 
 The logistic function $\sigma(\cdot)$ is defined as

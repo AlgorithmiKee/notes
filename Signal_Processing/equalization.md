@@ -7,6 +7,8 @@ fontsize: 12pt
 
 # Channel Equalization
 
+[toc]
+
 ## Motivation
 
 Consider the digital communication channel modeled by FIR filter, characterized by the discrete-time complex-valued impulse response $h[\cdot]$:

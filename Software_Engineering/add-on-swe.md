@@ -6,6 +6,8 @@ author: "Ke Zhang"
 
 # Add-on
 
+[toc]
+
 ## Initialization
 
 You're absolutely right to feel confused—**"list initialization"** in C++ is an overloaded term that has different meanings depending on the context. Let me clarify the distinction between **list initialization** in general and the use of `std::initializer_list`. By breaking it down, I’ll also explain when each applies and how they differ.

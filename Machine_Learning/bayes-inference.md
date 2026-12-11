@@ -9,11 +9,6 @@ fontsize: 12pt
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
-$$
-
 Preliminary knowledge required:
 
 * conditional, marginal, joint probabilities
@@ -87,7 +82,7 @@ Not to be confused: prior vs. prior predictive
 
 ### Posterior Predictive Distribution
 
-After we made observations $D = \{\mathbf x_1, \dots, \mathbf x_n\}$, we update the prior $p(\boldsymbol{\theta})$ to posterior $p(\boldsymbol{\theta} \mid D)$. Now, we can average $p(\mathbf x_* \mid \boldsymbol{\theta})$ w.r.t. the posterior, which leads to ***posterior predictive (distribution)***:
+Having observed $D = \{\mathbf x_1, \dots, \mathbf x_n\}$, we update the prior $p(\boldsymbol{\theta})$ to posterior $p(\boldsymbol{\theta} \mid D)$. By the conditional independence between $\mathbf x_*$ and $D$ given $\boldsymbol{\theta}$, we can average $p(\mathbf x_* \mid \boldsymbol{\theta})$ w.r.t. the posterior, which leads to ***posterior predictive (distribution)***:
 
 > $$
 > \begin{align}
@@ -100,7 +95,7 @@ After we made observations $D = \{\mathbf x_1, \dots, \mathbf x_n\}$, we update 
 Remarks:
 
 * The LHS is now conditioned on $D$, i.e. we updated $p(\mathbf x_*)$ to $p(\mathbf x_* \mid D)$ after observing $D$.
-* Updating the prior to posterior $\iff$ updating the importance of $p(\mathbf x_* \mid \boldsymbol{\theta})$ for each $\boldsymbol{\theta}$. Let $\hat{\boldsymbol{\theta}}$ be the mode of the posterior. Then, $p(\mathbf x_* \mid \hat{\boldsymbol{\theta}})$ has the highest (but **not the entire!**) contribution to $p(\mathbf x_*)$.
+* Updating the prior to posterior $\iff$ updating the importance of $p(\mathbf x_* \mid \boldsymbol{\theta})$ for each $\boldsymbol{\theta}$. Let $\hat{\boldsymbol{\theta}}$ be the mode of the posterior. Then, $p(\mathbf x_* \mid \hat{\boldsymbol{\theta}})$ has the highest (but **not the entire!**) contribution to $p(\mathbf x_* \mid D)$.
 * The integral on the RHS is intractable to compute in general, except for a few special case (which will be discussed later).
 
 *Proof*: This follows from the law of total expectation and the conditional independence between $\mathbf x_*$ and $D$ given $\boldsymbol{\theta}$.
@@ -112,7 +107,7 @@ p(\mathbf x_* \mid D)
 && \text{marginalization}
 \\
 &= \int p(\mathbf x_* \mid \boldsymbol{\theta}, D) \cdot p(\boldsymbol{\theta} \mid D) \:\mathrm{d}\boldsymbol{\theta}
-&& \text{factorization}
+&& \text{chain rule}
 \\
 &= \int p(\mathbf x_* \mid \boldsymbol{\theta}) \cdot p(\boldsymbol{\theta} \mid D) \:\mathrm{d}\boldsymbol{\theta}
 && \mathbf x_* \perp D\mid \boldsymbol{\theta}

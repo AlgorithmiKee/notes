@@ -461,7 +461,7 @@ Combining the update rules for cluster weights, cluster center and cluster sprea
 >   \begin{align}
 >     w_{kn}^{(t)}
 >     & \triangleq p(k \vert x_n, \theta^{(t)})
->     = \frac{\pi_k^{(t)} \mathcal{N}(x_n \vert \mu_k^{(t)}, \Sigma_k^{(t)})}{\sum_{j=1}^K \mathcal{N}(x_n \vert \mu_j^{(t)}, \Sigma_j^{(t)})} \\
+>     = \frac{\pi_k^{(t)} \mathcal{N}(x_n \vert \mu_k^{(t)}, \Sigma_k^{(t)})}{\sum_{j=1}^K \pi_j^{(t)} \mathcal{N}(x_n \vert \mu_j^{(t)}, \Sigma_j^{(t)})} \\
 >     \end{align}
 >   $$
 >

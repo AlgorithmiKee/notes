@@ -45,7 +45,7 @@ We call
 The GMM is fully characterized by its parameters
 $$
 \begin{align}
-\theta =  \{ (\pi_k, \mu_k, \Sigma_k) \in(\mathbb R \times\mathbb R^d \times\mathbb R^{d\times d}) : k=1,\dots,K \ }
+\theta =  \{ (\pi_k, \mu_k, \Sigma_k) \in(\mathbb R \times\mathbb R^d \times\mathbb R^{d\times d}) : k=1,\dots,K \}
 \end{align}
 $$
 

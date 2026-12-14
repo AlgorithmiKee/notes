@@ -853,7 +853,7 @@ $$
 
 Since $\boldsymbol{\Sigma}$ is p.d. and $\mathbf{d} \ne \mathbf{0}$. $\implies \mathbf{d}^\top \boldsymbol{\Sigma} \ \mathbf{d} > 0$.
 
-The variance is donimated by the term $t^2 \mathbf{d}^\top \boldsymbol{\Sigma} \ \mathbf{d}$. Letting $t\to\infty$, we conclude
+The variance is dominated by the term $t^2 \mathbf{d}^\top \boldsymbol{\Sigma} \ \mathbf{d}$. Letting $t\to\infty$, we conclude
 
 $$
 \lim_{t\to\infty} \sigma_p^2(\mathbf{w}_t) =

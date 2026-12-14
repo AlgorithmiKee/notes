@@ -129,7 +129,7 @@ Both methods
 * treat parameters $\boldsymbol{\theta}$ as a random variable
 * assume a prior $p(\boldsymbol{\theta})$.
 * update the prior to a  posterior $p(\boldsymbol{\theta} \mid D)$ after observing $D$
-* use the posterior to compute compute $p(\mathbf x_*)$
+* use the posterior to compute $p(\mathbf x_*)$
 
 Difference: How is $p(\mathbf x_*)$ computed?
 

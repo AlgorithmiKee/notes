@@ -24,7 +24,7 @@ This is called the ***harmonic mean (HM)*** of $p_1$ and $p_2$.
 ## General Formulation
 
 The general ***dollar cost averaging (DCA)*** can be formulated as following:  
-You purchase a stock $n$ times, investing investing **the same dollar amount** each time. The stock prices at your $k$-th purchases is $p_k$ per share ($k=1,\dots,n$). Then, the average price per share is the harmonic mean of $p_1,\dots,p_n$:
+You purchase a stock $n$ times, investing **the same dollar amount** each time. The stock prices at your $k$-th purchases is $p_k$ per share ($k=1,\dots,n$). Then, the average price per share is the harmonic mean of $p_1,\dots,p_n$:
 
 $$
 \frac{n}{\frac{1}{p_1} + \dots + \frac{1}{p_n}}

@@ -384,7 +384,7 @@ Remarks:
 * The analytical solution is useful for theoretical study. Only practical when $\vert \mathcal S \vert$ is small.
 * Drawback of analytical solution:
   * Requires matrix inversion. High computational complexity (nearly $\mathcal O(\vert \mathcal S \vert^3)$) when $\vert \mathcal S \vert$ is large.
-  * No generalization to infinite state space as we can not pack pack all $v(s), s\in\mathcal S$ into a vector
+  * No generalization to infinite state space as we cannot pack all $v(s), s\in\mathcal S$ into a vector
 
 #### Bellman Update
 

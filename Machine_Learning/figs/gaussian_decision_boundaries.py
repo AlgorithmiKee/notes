@@ -163,7 +163,7 @@ def make_figure(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', nargs='?', type=Path,
-                        default=Path('gaussian_decision_boundaries.svg'))
+                        default=Path(__file__).resolve().with_suffix('.svg'))
     args = parser.parse_args()
     make_figure(args.output)
     print(f'Saved {args.output}')

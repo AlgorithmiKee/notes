@@ -171,7 +171,7 @@ $$
 
 Therefore, the decision boundary is generally a quadratic hypersurface in the feature space.
 
-<img src="./figs/qda_plot.png" alt="Quadratic decision boundary for class-specific covariance matrices" style="zoom: 18%;" />
+<img src="./figs/qda_plot.svg" alt="Fitted QDA boundary and Gaussian densities with class-specific covariance matrices" width="460" />
 
 What if we have more than two classes? Is it sufficient to let $\delta_k(\mathbf{x})=\delta_l(\mathbf{x})$ for $\mathbf{x} \in \mathcal{B}_{kl}$?
 
@@ -348,7 +348,7 @@ For two classes $k$ and $l$ with distinct class centres, the decision boundary i
 
 *Proof*. Plugging the linear discriminant functions into $\delta_k(\mathbf{x})=\delta_l(\mathbf{x})$, we conclude. $\quad\square$
 
-<img src="./figs/lda_plot.png" alt="Linear decision boundary for a shared covariance matrix" style="zoom:18%;" />
+<img src="./figs/lda_plot.svg" alt="Fitted LDA boundary and Gaussian densities with a shared covariance matrix" width="460" />
 
 Remarks:
 
@@ -619,9 +619,7 @@ $$
 \end{align*}
 $$
 
-TODO: continue reviewing
-
-Now comes the trick. In our fish sorting example, we first collect all terms corresponding to salmon and then all terms corresponding to sea bass. Why? To see which terms depend on the parameters of each species.
+Suppose each species in our fish sorting example has its own mean and covariance matrix. Do we need any sea bass to estimate these parameters for salmon? No. The sea bass terms in the log-likelihood are constant with respect to the salmon parameters, so we can ignore them when maximizing over salmon parameters. To see why only samples with $y_n=k$ matter when estimating $\mu_k$ and $\Sigma_k$, let's group the terms in the sum above by class.
 
 Formally, we use the [indicator function](#indicator-function). Let $N_k=\sum_{n=1}^N\mathbb{I}[y_n=k]$ denote the number of training samples in class $k$. We assume $N_k>0$ for all classes.
 
@@ -672,45 +670,25 @@ $$
 
 ### Estimating Covariance Matrices
 
-Where do the four classifiers differ? Let's first calculate the sample covariance matrix of each class using the ML normalization.
+Once we subtract each sample's estimated class centre, we can apply the [Gaussian MLE results](../Math/everything-about-gaussian.md#mle-for-multivariate-gaussian) separately to each class or, if the classes share a covariance matrix, to all the centred samples together. In either case, a diagonal covariance matrix lets us estimate the variance of each feature separately.
+
+For each class $k$, let $\hat\Sigma_k$ denote the sample covariance matrix with the maximum likelihood normalization.
 
 $$
-C_k=\frac{1}{N_k}\sum_{n:y_n=k}
+\hat\Sigma_k=\frac{1}{N_k}\sum_{n:y_n=k}
 (\mathbf{x}_n-\hat\mu_k)(\mathbf{x}_n-\hat\mu_k)^\top
 $$
 
-* **QDA**. For each class, we have a separate Gaussian estimation problem. Hence, $\hat\Sigma_k=C_k$ (see [MLE for Multivariate Gaussian](../Math/everything-about-gaussian.md#mle-for-multivariate-gaussian)).
+* **QDA**. We use the full sample covariance matrix $\hat\Sigma_k$ for each class $k$.
 * **LDA**. We have one common covariance matrix. After subtracting the respective class centres, we pool all $N$ samples.
   $$
   \hat\Sigma
   =\frac{1}{N}\sum_{n=1}^N
   (\mathbf{x}_n-\hat\mu_{y_n})(\mathbf{x}_n-\hat\mu_{y_n})^\top
-  =\sum_{k=1}^K\frac{N_k}{N}C_k.
+  =\sum_{k=1}^K\frac{N_k}{N}\hat\Sigma_k.
   $$
-* **Gaussian Naive Bayes**. We estimate the variance of each feature separately for each class, i.e. $\hat\sigma_{k,j}^2=(C_k)_{jj}$.
-* **Diagonal LDA**. We pool the variances of each feature across classes, i.e. $\hat\sigma_j^2=\sum_{k=1}^K\frac{N_k}{N}(C_k)_{jj}$.
-
-Remarks:
-
-In LDA, why don't we simply calculate the covariance matrix of all fish? Suppose all salmon are much longer than all sea bass. Even if the length varies very little within each species, the variance of the length among all fish can be quite large. Subtracting the respective class centres removes this difference between species.
-
-### Regularization
-
-What happens if we have more features than training samples in a class? Since the centred samples in class $k$ sum to zero, we have
-
-$$
-\operatorname{rank}(C_k)\leq\min(d,N_k-1).
-$$
-
-If $N_k\leq d$, $C_k$ is singular. In this case, the usual positive definite covariance MLE for QDA does not exist and we cannot calculate $C_k^{-1}$.
-
-One remedy is to add a small positive number to the diagonal entries of the covariance estimate.
-
-$$
-\hat\Sigma_{k,\lambda}=C_k+\lambda I,\quad \lambda>0.
-$$
-
-Each eigenvalue is increased by $\lambda$. Hence, the regularized covariance matrix is positive definite. The same trick works for a singular pooled covariance matrix in LDA.
+* **Gaussian Naive Bayes**. We estimate the variance of each feature separately for each class, i.e. $\hat\sigma_{k,j}^2=(\hat\Sigma_k)_{jj}$.
+* **Diagonal LDA**. We pool the variances of each feature across classes, i.e. $\hat\sigma_j^2=\sum_{k=1}^K\frac{N_k}{N}(\hat\Sigma_k)_{jj}$.
 
 ## Summary and Model Comparison
 

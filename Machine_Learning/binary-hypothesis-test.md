@@ -423,7 +423,7 @@ How to find the best balance? That is why ROC curve comes to play.
 
 The name receiver operating characteristic (ROC) curve was a leftover from World War II. It was originally developed to detect enemy aircraft from radar signals. The basic idea of ROC is to visualize all possible pairs of TPR and FPR for every possible $\gamma$.
 
-<img src="./figs/roc_curve.png" alt="roc_curve" style="zoom:33%;" />
+<img src="./figs/roc_curve.svg" alt="ROC curve for logistic regression with a random classifier baseline" width="450" />
 
 To make TPR and FPR explicitly dependent on $\gamma$, we reformulate them with indicator function
 $$

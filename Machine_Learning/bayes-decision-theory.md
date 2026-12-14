@@ -436,6 +436,7 @@ Binary classification is very similar to binary hypothesis testing. see notes *B
     | $a_0$ | 10       | 0              |
     
     Assume you know the posterior probability as summarized in the table
+    
     |     $p(y \mid x)$    | $x=A$ | $x=B$ | $x=C$ |
     | -------------------- | ----- | ----- | ----- |
     |  $y=\text{Healthy}$  | 0.9   | 0.6   |  0.2  |

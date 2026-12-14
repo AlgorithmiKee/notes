@@ -475,7 +475,7 @@ $$
 $$
 TO BE CONFIRMED: It can be shown that $\gamma^*=1$​​ (i.e. the threshold for ML decision) maximizes Youden index.
 
-TO BE CONFIRMED: proof idea: to maximize Youden index, we only integrate over the region where p(D|H1) - p(D|H0) is positive. hence, choose $\gamma$ s.t.
+TO BE CONFIRMED: proof idea: to maximize Youden index, we only integrate over the region where $p(D \mid H_1) - p(D \mid H_0)$ is positive. hence, choose $\gamma$ s.t.
 $$
 \mathbb I\left[
 	\ln\frac{p(x_1, \dots, x_N \mid H_0)}{p(x_1, \dots, x_N \mid H_1)} < \gamma

@@ -70,7 +70,7 @@ Both training samples and test samples are drawn from the joint distribution
 $$
 \begin{align}
 p(x,y) 
-&= p(x) \cdot p(y \vert x) \\
+&= p(x) \cdot p(y \mid x) \\
 &= p(x) \cdot p_\mathbf{e}(y - f^\star(x))
 \end{align}
 $$

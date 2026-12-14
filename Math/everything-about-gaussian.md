@@ -152,9 +152,9 @@ Then,
 * **Conditioning**: Conditioned on $x_B$, the rand. vec. $X_A$ is also Gaussian
     > $$
     > \begin{align*}
-    > X_A \vert x_B &\sim\mathcal{N} \left( \mu_{A\vert B},\: \Sigma_{A\vert B} \right) \\
-    > \mu_{A\vert B} &= \mu_A + \Sigma_{AB}\Sigma_{BB}^{-1}(x_B - \mu_B) \\
-    > \Sigma_{A\vert B} &= \Sigma_{AA} - \Sigma_{AB} \Sigma_{BB}^{-1} \Sigma_{BA}
+    > X_A \mid x_B &\sim\mathcal{N} \left( \mu_{A \mid B},\: \Sigma_{A \mid B} \right) \\
+    > \mu_{A \mid B} &= \mu_A + \Sigma_{AB}\Sigma_{BB}^{-1}(x_B - \mu_B) \\
+    > \Sigma_{A \mid B} &= \Sigma_{AA} - \Sigma_{AB} \Sigma_{BB}^{-1} \Sigma_{BA}
     > \end{align*}
     > $$
 
@@ -277,15 +277,15 @@ Suppose $x^{(1)}, \dots, x^{(N)} \in\mathbb{R}^d$ are drawn iid from $\mathcal{N
 
 > $$
 > \begin{align*}
-> \ln p\left( x^{(1)}, \dots, x^{(N)} \Big\vert  \mu, \Sigma \right)
-> &= \ln \prod_{n=1}^N \mathcal{N} \left( x^{(n)} \Big\vert  \mu, \Sigma \right) \\
-> &= \sum_{n=1}^N \ln \mathcal{N} \left( x^{(n)} \Big\vert  \mu, \Sigma \right) \\
+> \ln p\left( x^{(1)}, \dots, x^{(N)} \:\middle|\: \mu, \Sigma \right)
+> &= \ln \prod_{n=1}^N \mathcal{N} \left( x^{(n)} \:\middle|\: \mu, \Sigma \right) \\
+> &= \sum_{n=1}^N \ln \mathcal{N} \left( x^{(n)} \:\middle|\: \mu, \Sigma \right) \\
 > \end{align*}
 > $$
 
 ### MLE for General Gaussian
 
-Let $L(\mu, \Sigma) = \ln p\left( x^{(1)}, \dots, x^{(N)} \Big\vert  \mu, \Sigma \right)$.
+Let $L(\mu, \Sigma) = \ln p\left( x^{(1)}, \dots, x^{(N)} \:\middle|\: \mu, \Sigma \right)$.
 
 * Derivative w.r.t. $\mu$
     $$

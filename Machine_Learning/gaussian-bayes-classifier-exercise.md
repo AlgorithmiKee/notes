@@ -65,13 +65,13 @@ See [Gaussian Bayes Classifiers](gaussian-bayes-classifier.md) for the correspon
     Now, you would like to classify a data point $(1, 2)$. The class-conditional probabilities for each feature are given by
     $$
     \begin{align*}
-    p(X_1 = 1 \,\vert\, + ) &= 0.2 &\quad p(X_1 = 1 \,\vert\, - ) &= 0.5 \\
-    p(X_2 = 2 \,\vert\, + ) &= 0.7 &\quad p(X_2 = 2 \,\vert\, - ) &= 0.3 \\
+    p(X_1 = 1 \mid + ) &= 0.2 &\quad p(X_1 = 1 \mid - ) &= 0.5 \\
+    p(X_2 = 2 \mid + ) &= 0.7 &\quad p(X_2 = 2 \mid - ) &= 0.3 \\
     \end{align*}
     $$
 
-    **b)** Calculate the joint class-conditional probability $p(X_1 = 1, X_2 = 2 \,\vert\, +)$.
+    **b)** Calculate the joint class-conditional probability $p(X_1 = 1, X_2 = 2 \mid +)$.
 
-    **c)** Calculate the posterior class probability $p(+ \vert X_1=1, X_2=2)$.
+    **c)** Calculate the posterior class probability $p(+ \mid X_1=1, X_2=2)$.
 
     **d)** Would you classify the data point $(1, 2)$ as *positive* or *negative*? Justify your answer.

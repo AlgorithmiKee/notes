@@ -31,7 +31,7 @@ Q3: Can we still estimate model parameters from unlabeled data?
 Let $X \in\mathbb R^d$ be distributed according to GMM. The PDF of $X$ is
 > $$
 > \begin{align}
-> p_X(x) &= \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x \vert \mu_k, \Sigma_k) \\
+> p_X(x) &= \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x \mid \mu_k, \Sigma_k) \\
 > \text{where }& \pi_k \in[0, 1],\quad \sum_{k=1}^K \pi_k = 1
 > \end{align}
 > $$
@@ -39,7 +39,7 @@ Let $X \in\mathbb R^d$ be distributed according to GMM. The PDF of $X$ is
 We call
 
 
-* $\mathcal{N}(x \vert \mu_k, \Sigma_k), \: k=1,\dots,K$  mixture components
+* $\mathcal{N}(x \mid \mu_k, \Sigma_k), \: k=1,\dots,K$  mixture components
 * $\pi_k, \: k=1,\dots,K$  mixture weights
 
 The GMM is fully characterized by its parameters
@@ -72,7 +72,7 @@ $$
 Each cluster $k$ generates $X$ according to the Gaussian distribution, parameterized by $\mu_k, \Sigma_k$
 $$
 \begin{align}
-p_{X \vert Z}(x\vert k) = \mathcal{N}(x \vert \mu_k, \Sigma_k)
+p_{X \mid Z}(x \mid k) = \mathcal{N}(x \mid \mu_k, \Sigma_k)
 \end{align}
 $$
 
@@ -80,7 +80,7 @@ The joint distribution is obtained simply from
 
 $$
 \begin{align}
-p_{XZ}(x,z) = p_Z(k) \cdot p_{X \vert Z}(x\vert k) = \pi_k \cdot \mathcal{N}(x \vert \mu_k, \Sigma_k)
+p_{XZ}(x,z) = p_Z(k) \cdot p_{X \mid Z}(x \mid k) = \pi_k \cdot \mathcal{N}(x \mid \mu_k, \Sigma_k)
 \end{align}
 $$
 
@@ -88,7 +88,7 @@ The GMM is interpreted as the marginal distribution of $X$
 $$
 \begin{align}
 p_X(x)
-&= \sum_{k=1}^K p_Z(k) \cdot p_{X \vert Z}(x\vert k)
+&= \sum_{k=1}^K p_Z(k) \cdot p_{X \mid Z}(x \mid k)
 \end{align}
 $$
 
@@ -96,20 +96,20 @@ Intuition:
 
 * View $Z$ as a class variable. $Z=k$ means that the feature $X$ is generated from class $k$.
 * The component weight $\pi_k$ represents the prior probability $p_Z(k)$.
-* The component mixture $\mathcal{N}(x \vert \mu_k, \Sigma_k)$ represents the likelihood $p_{X\vert Z}(x\vert k)$
+* The component mixture $\mathcal{N}(x \mid \mu_k, \Sigma_k)$ represents the likelihood $p_{X \mid Z}(x \mid k)$
 
 Given $x\in\mathbb R^d$, the posterior probability of class $k$ is derived from Bayes rule
 $$
 \begin{align}
-p_{Z\vert X}(k\vert x)
-&=  \frac{p_Z(k) \cdot p_{X \vert Z}(x\vert k)}{p_X(x)} = \frac{\pi_k \cdot \mathcal{N}(x \vert \mu_k, \Sigma_k) }{\sum_{j=1}^K \pi_j \cdot \mathcal{N}(x \vert \mu_j, \Sigma_j)}
+p_{Z \mid X}(k \mid x)
+&=  \frac{p_Z(k) \cdot p_{X \mid Z}(x \mid k)}{p_X(x)} = \frac{\pi_k \cdot \mathcal{N}(x \mid \mu_k, \Sigma_k) }{\sum_{j=1}^K \pi_j \cdot \mathcal{N}(x \mid \mu_j, \Sigma_j)}
 \end{align}
 $$
 
 Clearly, for any given $x\in\mathbb R^d$, the posterior probability sums to one.
 $$
 \begin{align}
-\sum_{k=1}^K p_{Z\vert X}(k\vert x) = 1
+\sum_{k=1}^K p_{Z \mid X}(k \mid x) = 1
 \end{align}
 $$
 
@@ -139,8 +139,8 @@ For the mixture mean, the law of total mean holds
 $$
 \begin{align*}
 \mathbb E_X[X]
-&= \mathbb E_Z [\mathbb E_X[X \vert Z]] \\
-&= \sum_{k=1}^K \underbrace{p_Z(k)}_{\pi_k} \cdot \underbrace{\mathbb E_X[X \vert k]}_{\mu_k} \\
+&= \mathbb E_Z [\mathbb E_X[X \mid Z]] \\
+&= \sum_{k=1}^K \underbrace{p_Z(k)}_{\pi_k} \cdot \underbrace{\mathbb E_X[X \mid k]}_{\mu_k} \\
 \end{align*}
 $$
 
@@ -148,26 +148,26 @@ For the mixture variance, the law of total variance holds
 $$
 \begin{align*}
 \mathbb V_X[X]
-= \mathbb E_Z[ \mathbb V_X[X \vert Z]] + \mathbb V_Z[\mathbb E_X[ X \vert Z]]
+= \mathbb E_Z[ \mathbb V_X[X \mid Z]] + \mathbb V_Z[\mathbb E_X[ X \mid Z]]
 \end{align*}
 $$
 
-where we consider $\mathbb V_X[ X \vert Z]$ and $\mathbb E_X[ X \vert Z]$ as random var dependent of $Z$. Hence,
+where we consider $\mathbb V_X[ X \mid Z]$ and $\mathbb E_X[ X \mid Z]$ as random var dependent of $Z$. Hence,
 
 $$
 \begin{align*}
-\mathbb E_Z[ \mathbb V_X[X \vert Z]]
-&=\sum_{k=1}^K \underbrace{p_Z(k)}_{\pi_k} \cdot \underbrace{\mathbb V_X[X \vert k]}_{\Sigma_k}
+\mathbb E_Z[ \mathbb V_X[X \mid Z]]
+&=\sum_{k=1}^K \underbrace{p_Z(k)}_{\pi_k} \cdot \underbrace{\mathbb V_X[X \mid k]}_{\Sigma_k}
 \\
-\mathbb V_Z[\mathbb E_X[ X \vert Z]]
+\mathbb V_Z[\mathbb E_X[ X \mid Z]]
 &= \mathbb E_Z \!\left[
-  \Bigl( \mathbb E_X[ X \vert Z] - \underbrace{\mathbb E_Z[\mathbb E_X[ X \vert Z]]}_{\mu_X}  \Bigr)
-  \Bigl( \mathbb E_X[ X \vert Z] - \underbrace{\mathbb E_Z[\mathbb E_X[ X \vert Z]]}_{\mu_X}  \Bigl)^\top
+  \Bigl( \mathbb E_X[ X \mid Z] - \underbrace{\mathbb E_Z[\mathbb E_X[ X \mid Z]]}_{\mu_X}  \Bigr)
+  \Bigl( \mathbb E_X[ X \mid Z] - \underbrace{\mathbb E_Z[\mathbb E_X[ X \mid Z]]}_{\mu_X}  \Bigl)^\top
   \right]
 \\
 &= \sum_{k=1}^K \underbrace{p_Z(k)}_{\pi_k}
-\left( \underbrace{\mathbb E_X[X \vert k]}_{\mu_k} - \mu_X \right)
-\left( \underbrace{\mathbb E_X[X \vert k]}_{\mu_k} - \mu_X \right)^\top
+\left( \underbrace{\mathbb E_X[X \mid k]}_{\mu_k} - \mu_X \right)
+\left( \underbrace{\mathbb E_X[X \mid k]}_{\mu_k} - \mu_X \right)^\top
 \end{align*}
 $$
 
@@ -177,20 +177,20 @@ Suppose we trained a GMM. What can we do with it?
 
 ### Clustering
 
-Given a new data point $x^\text{new}$, we can predict which cluster it belongs to by maximizing the posterior probability $p_{Z\vert X}(k\vert x^\text{new})$.
+Given a new data point $x^\text{new}$, we can predict which cluster it belongs to by maximizing the posterior probability $p_{Z \mid X}(k \mid x^\text{new})$.
 
 $$
 \begin{align}
 \hat k^\text{new} = \argmax_k
-\frac{\pi_k \cdot \mathcal{N}(x^\text{new} \vert \mu_k, \Sigma_k) }
-  {\sum_{j=1}^K \pi_j \cdot \mathcal{N}(x^\text{new} \vert \mu_j, \Sigma_j)}
+\frac{\pi_k \cdot \mathcal{N}(x^\text{new} \mid \mu_k, \Sigma_k) }
+  {\sum_{j=1}^K \pi_j \cdot \mathcal{N}(x^\text{new} \mid \mu_j, \Sigma_j)}
 \end{align}
 $$
 
 Note that the denominator does not depend on $k$. Hence, it suffices to maximize the joint probability
 $$
 \begin{align}
-\hat k^\text{new} = \argmax_k \: \pi_k \cdot \mathcal{N}(x^\text{new} \vert \mu_k, \Sigma_k) \\
+\hat k^\text{new} = \argmax_k \: \pi_k \cdot \mathcal{N}(x^\text{new} \mid \mu_k, \Sigma_k) \\
 \end{align}
 $$
 
@@ -201,34 +201,34 @@ Now, assume the parameters of the GMM are unknown. Our aim is to estimate the pa
 Learning a GMM can be formalized as follows
 
 * Given: dataset $x_1,\dots, x_N \in \mathbb R^d$
-* Model: $p(x\vert\theta) = \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x \vert \mu_k, \Sigma_k)$ with $\theta =  \{ (\pi_k, \mu_k, \Sigma_k): k=1,\dots,K \}$
-* Assume:  $x_1,\dots, x_N \sim \text{i.i.d. } p(x\vert\theta)$
+* Model: $p(x \mid \theta) = \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x \mid \mu_k, \Sigma_k)$ with $\theta =  \{ (\pi_k, \mu_k, \Sigma_k): k=1,\dots,K \}$
+* Assume:  $x_1,\dots, x_N \sim \text{i.i.d. } p(x \mid \theta)$
 * Goal:  Estimate $\theta$.  
 
 > Key Insight: The following estimation problem are equivalent
 >
 > * Estimate $\theta$ 
 > * Estimate the weight, center, and spread of each cluster
-> * Estimate ==the joint distribution== $p_{XZ}(x,k) = \pi_k \cdot \mathcal{N}(x \vert \mu_k, \Sigma_k)$
+> * Estimate ==the joint distribution== $p_{XZ}(x,k) = \pi_k \cdot \mathcal{N}(x \mid \mu_k, \Sigma_k)$
 
 ### Log-Likelihood
 
 Due to the iid assumption, the likelihood is
 $$
 \begin{align}
-p(x_1,\dots, x_N\vert \theta)
-&= \prod_{n=1}^N p(x_n \vert\theta) \\
-\text{where}\quad p(x_n \vert\theta)
-&=  \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x_n \vert \mu_k, \Sigma_k)
+p(x_1,\dots, x_N \mid \theta)
+&= \prod_{n=1}^N p(x_n \mid \theta) \\
+\text{where}\quad p(x_n \mid \theta)
+&=  \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x_n \mid \mu_k, \Sigma_k)
 \end{align}
 $$
 
 The Log-likelihood (LLH) is thus
 $$
 \begin{align}
-\ln p(x_1,\dots, x_N\vert \theta)
-&= \sum_{n=1}^N \ln p(x_n \vert\theta)  \\
-&= \sum_{n=1}^N \ln \left( \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \right)  \\
+\ln p(x_1,\dots, x_N \mid \theta)
+&= \sum_{n=1}^N \ln p(x_n \mid \theta)  \\
+&= \sum_{n=1}^N \ln \left( \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \right)  \\
 \end{align}
 $$
 
@@ -239,7 +239,7 @@ We would like to maximize the log-likelihood subject to the constraint that all 
 > $$
 > \begin{align}
 > \max_{\pi_{1:K},\, \mu_{1:K},\, \Sigma_{1:K}}\quad
-> & \sum_{n=1}^N \ln \left( \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \right) \\
+> & \sum_{n=1}^N \ln \left( \sum_{k=1}^K \pi_k \cdot \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \right) \\
 > \text{s.t. }\quad  & \pi_1+ \cdots + \pi_K = 1 \\
 >             \quad  & \pi_1, \dots ,\pi_K \in\mathbb [0,1] \nonumber \\
 >             \quad  & \mu_1, \dots ,\mu_K \in\mathbb R^{d} \nonumber \\
@@ -251,7 +251,7 @@ This is constrained optimization problem. We need the Lagrangian
 
 $$
 \begin{align}
-L &\triangleq \sum_{n=1}^N \ln p(x_n \vert\theta)  + \lambda \left( \sum_{k=1}^K \pi_k -1 \right)
+L &\triangleq \sum_{n=1}^N \ln p(x_n \mid \theta)  + \lambda \left( \sum_{k=1}^K \pi_k -1 \right)
 \end{align}
 $$
 
@@ -259,14 +259,14 @@ As a necessary condition, the optimal parameters should make gradients of $L$ to
 $$
 \begin{align}
 \frac{\partial}{\partial\mu_k} L
-&= \sum_{n=1}^N  \frac{\partial}{\partial\mu_k} \ln p(x_n \vert\theta)
-= \sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \frac{\partial}{\partial\mu_k} p(x_n \vert\theta) = 0 \\
+&= \sum_{n=1}^N  \frac{\partial}{\partial\mu_k} \ln p(x_n \mid \theta)
+= \sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \frac{\partial}{\partial\mu_k} p(x_n \mid \theta) = 0 \\
 \frac{\partial}{\partial\Sigma_k} L
-&= \sum_{n=1}^N  \frac{\partial}{\partial\Sigma_k} \ln p(x_n \vert\theta)
-= \sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \frac{\partial}{\partial\Sigma_k} p(x_n \vert\theta) = 0 \\
+&= \sum_{n=1}^N  \frac{\partial}{\partial\Sigma_k} \ln p(x_n \mid \theta)
+= \sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \frac{\partial}{\partial\Sigma_k} p(x_n \mid \theta) = 0 \\
 \frac{\partial}{\partial\pi_k} L
-&= \sum_{n=1}^N  \frac{\partial}{\partial\pi_k} \ln p(x_n \vert\theta) +\lambda
-= \sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \frac{\partial}{\partial\pi_k} p(x_n \vert\theta) +\lambda = 0 \\
+&= \sum_{n=1}^N  \frac{\partial}{\partial\pi_k} \ln p(x_n \mid \theta) +\lambda
+= \sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \frac{\partial}{\partial\pi_k} p(x_n \mid \theta) +\lambda = 0 \\
 \end{align}
 $$
 
@@ -278,13 +278,13 @@ During the derivation, we often see the term
 
 > $$
 > \begin{align}
-> p(Z_n = k \vert x_n, \theta)
-> = \frac{\pi_k \cdot \mathcal{N}(x_n \vert \mu_k, \Sigma_k)}{p(x_n \vert\theta)}
-> = \frac{\pi_k \cdot \mathcal{N}(x_n \vert \mu_k, \Sigma_k)}{\sum_{j=1}^K \pi_j \cdot\mathcal{N}(x_n \vert \mu_j, \Sigma_j)} \\
+> p(Z_n = k \mid x_n, \theta)
+> = \frac{\pi_k \cdot \mathcal{N}(x_n \mid \mu_k, \Sigma_k)}{p(x_n \mid \theta)}
+> = \frac{\pi_k \cdot \mathcal{N}(x_n \mid \mu_k, \Sigma_k)}{\sum_{j=1}^K \pi_j \cdot\mathcal{N}(x_n \mid \mu_j, \Sigma_j)} \\
 > \end{align}
 > $$
 
-also known as the *responsibility* of class $k$ for data point $x_n$. It represents the posterior probability of class $k$ for given data point $x_n$. Later, we will use the short-hand notation $p(k \vert x_n, \theta)$.
+also known as the *responsibility* of class $k$ for data point $x_n$. It represents the posterior probability of class $k$ for given data point $x_n$. Later, we will use the short-hand notation $p(k \mid x_n, \theta)$.
 
 ### Update Rule for Component Means
 
@@ -292,17 +292,17 @@ The gradient of $L$ w.r.t. component mean $\mu_k$ is
 $$
 \begin{align*}
 \frac{\partial}{\partial\mu_k} L
-&= \sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \frac{\partial}{\partial\mu_k} p(x_n \vert\theta)
+&= \sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \frac{\partial}{\partial\mu_k} p(x_n \mid \theta)
 \end{align*}
 $$
 
 where  
 $$
 \begin{align*}
-\frac{\partial}{\partial\mu_k} p(x_n \vert\theta)
-&= \frac{\partial}{\partial\mu_k} \sum_{j=1}^K \pi_j  \mathcal{N}(x_n \vert \mu_j, \Sigma_j) \\
-&= \frac{\partial}{\partial\mu_k} \pi_k  \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \\
-&=  \pi_k \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \cdot (x_n - \mu_k)^\top \Sigma_k^{-1}
+\frac{\partial}{\partial\mu_k} p(x_n \mid \theta)
+&= \frac{\partial}{\partial\mu_k} \sum_{j=1}^K \pi_j  \mathcal{N}(x_n \mid \mu_j, \Sigma_j) \\
+&= \frac{\partial}{\partial\mu_k} \pi_k  \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \\
+&=  \pi_k \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \cdot (x_n - \mu_k)^\top \Sigma_k^{-1}
 \end{align*}
 $$
 
@@ -310,30 +310,30 @@ Hence,
 $$
 \begin{align*}
 \frac{\partial}{\partial\mu_k} L
-&= \sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \left[ \pi_k \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \cdot (x_n - \mu_k)^\top \Sigma_k^{-1} \right] \\
-&= \sum_{n=1}^N \underbrace{\frac{ \pi_k\mathcal{N}(x_n \vert \mu_k, \Sigma_k)}{p(x_n \vert\theta)}}_{p(k \vert x_n, \theta)} \cdot (x_n - \mu_k)^\top \Sigma_k^{-1} \\
-&= \sum_{n=1}^N p(k \vert x_n, \theta) \cdot (x_n - \mu_k)^\top \cdot \Sigma_k^{-1} \\
+&= \sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \left[ \pi_k \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \cdot (x_n - \mu_k)^\top \Sigma_k^{-1} \right] \\
+&= \sum_{n=1}^N \underbrace{\frac{ \pi_k\mathcal{N}(x_n \mid \mu_k, \Sigma_k)}{p(x_n \mid \theta)}}_{p(k \mid x_n, \theta)} \cdot (x_n - \mu_k)^\top \Sigma_k^{-1} \\
+&= \sum_{n=1}^N p(k \mid x_n, \theta) \cdot (x_n - \mu_k)^\top \cdot \Sigma_k^{-1} \\
 \end{align*}
 $$
 
 Letting $\frac{\partial L}{\partial\mu_k} = 0$, we get (recall: The covariance matrix $\Sigma_k$ is invertible)
 $$
- \sum_{n=1}^N p(k \vert x_n, \theta) \cdot  \mu_k =\sum_{n=1}^N p(k \vert x_n, \theta) \cdot x_n
+ \sum_{n=1}^N p(k \mid x_n, \theta) \cdot  \mu_k =\sum_{n=1}^N p(k \mid x_n, \theta) \cdot x_n
 $$
 
 Note that the RHS also depends on $\mu_k$, even in a very complex way. Therefore, we can't simply derive $\mu_k^*$ which leads to zero gradient. However, we can easily reform the above equation in the form $\mu_k=h(\mu_k)$. Finding the solution to the original equation is now equivalent to finding the fixed point of $h(\cdot)$. Applying fixed point iteration, we get
 
 $$
 \begin{align}
-\mu_k^\text{new} = \frac{\sum_{n=1}^N\: p(k \vert x_n, \theta^\text{old}) \cdot x_n}{\sum_{n=1}^N\: p(k \vert x_n, \theta^\text{old})}
+\mu_k^\text{new} = \frac{\sum_{n=1}^N\: p(k \mid x_n, \theta^\text{old}) \cdot x_n}{\sum_{n=1}^N\: p(k \mid x_n, \theta^\text{old})}
 \end{align}
 $$
 
 Remark:
 
 * The RHS is just a weighted sum of the training data $x_1,\dots, x_N$
-* The posterior probability $p(k \vert x_n, \theta)$ describes the contribution of $x_n$ to $\mu_k$.
-* If $p(k \vert x_n, \theta)$ is large, $\mu_k$ will be pulled stronger towards $x_n$.
+* The posterior probability $p(k \mid x_n, \theta)$ describes the contribution of $x_n$ to $\mu_k$.
+* If $p(k \mid x_n, \theta)$ is large, $\mu_k$ will be pulled stronger towards $x_n$.
 
 ### Update Rule for Component Variances
 
@@ -341,18 +341,18 @@ The gradient of $L$ w.r.t. component variance $\Sigma_k$ is
 $$
 \begin{align*}
 \frac{\partial}{\partial\Sigma_k} L  
-= \sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \frac{\partial}{\partial\Sigma_k} p(x_n \vert\theta)
+= \sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \frac{\partial}{\partial\Sigma_k} p(x_n \mid \theta)
 \end{align*}
 $$
 
 where  
 $$
 \begin{align*}
-\frac{\partial}{\partial\Sigma_k} p(x_n \vert\theta)
-&= \frac{\partial}{\partial\Sigma_k} \sum_{j=1}^K \pi_j  \mathcal{N}(x_n \vert \mu_j, \Sigma_j) \\
-&= \frac{\partial}{\partial\Sigma_k} \pi_k \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \\
+\frac{\partial}{\partial\Sigma_k} p(x_n \mid \theta)
+&= \frac{\partial}{\partial\Sigma_k} \sum_{j=1}^K \pi_j  \mathcal{N}(x_n \mid \mu_j, \Sigma_j) \\
+&= \frac{\partial}{\partial\Sigma_k} \pi_k \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \\
 &= \text{some lengthy derivation...} \\
-&= -\frac{1}{2}\pi_k \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \cdot \Sigma_k^{-1} \left[ \Sigma_k - \underbrace{(x_n-\mu_k)(x_n-\mu_k)^\top}_{\text{In short: } V(x_n \vert \mu_k)} \right] \Sigma_k^{-1}  \\
+&= -\frac{1}{2}\pi_k \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \cdot \Sigma_k^{-1} \left[ \Sigma_k - \underbrace{(x_n-\mu_k)(x_n-\mu_k)^\top}_{\text{In short: } V(x_n \mid \mu_k)} \right] \Sigma_k^{-1}  \\
 
 \end{align*}
 $$
@@ -361,24 +361,24 @@ Hence,
 $$
 \begin{align*}
 \frac{\partial}{\partial\Sigma_k} L  
-&= \sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \left(-\frac{1}{2} \pi_k \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \cdot \Sigma_k^{-1} \left[\Sigma_k - V(x_n \vert \mu_k)\right] \Sigma_k^{-1} \right) \\
-&= -\frac{1}{2} \sum_{n=1}^N \frac{\pi_k \mathcal{N}(x_n \vert \mu_k, \Sigma_k)}{p(x_n \vert\theta) }  \left(   \Sigma_k^{-1} \left[\Sigma_k - V(x_n \vert \mu_k)\right] \Sigma_k^{-1} \right) \\
-&= -\frac{1}{2} \sum_{n=1}^N p(k \vert x_n, \theta)  \left(   \Sigma_k^{-1} \left[\Sigma_k - V(x_n \vert \mu_k)\right] \Sigma_k^{-1} \right) \\
-&= -\frac{1}{2} \sum_{n=1}^N p(k \vert x_n, \theta) \Sigma_k^{-1}  + \frac{1}{2} \Sigma_k^{-1} \left[\sum_{n=1}^N  p(k \vert x_n, \theta) V(x_n \vert \mu_k) \right] \Sigma_k^{-1}  \\
+&= \sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \left(-\frac{1}{2} \pi_k \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \cdot \Sigma_k^{-1} \left[\Sigma_k - V(x_n \mid \mu_k)\right] \Sigma_k^{-1} \right) \\
+&= -\frac{1}{2} \sum_{n=1}^N \frac{\pi_k \mathcal{N}(x_n \mid \mu_k, \Sigma_k)}{p(x_n \mid \theta) }  \left(   \Sigma_k^{-1} \left[\Sigma_k - V(x_n \mid \mu_k)\right] \Sigma_k^{-1} \right) \\
+&= -\frac{1}{2} \sum_{n=1}^N p(k \mid x_n, \theta)  \left(   \Sigma_k^{-1} \left[\Sigma_k - V(x_n \mid \mu_k)\right] \Sigma_k^{-1} \right) \\
+&= -\frac{1}{2} \sum_{n=1}^N p(k \mid x_n, \theta) \Sigma_k^{-1}  + \frac{1}{2} \Sigma_k^{-1} \left[\sum_{n=1}^N  p(k \mid x_n, \theta) V(x_n \mid \mu_k) \right] \Sigma_k^{-1}  \\
 \end{align*}
 $$
 
-Let $\frac{\partial L}{\partial\Sigma_k} = 0$ and use $V(x_n \vert \mu_k)=(x_n-\mu_k)(x_n-\mu_k)^\top$. We get
+Let $\frac{\partial L}{\partial\Sigma_k} = 0$ and use $V(x_n \mid \mu_k)=(x_n-\mu_k)(x_n-\mu_k)^\top$. We get
 $$
 \begin{align*}
-\sum_{n=1}^N p(k \vert x_n, \theta) \Sigma_k^{-1}
-&= \Sigma_k^{-1} \left[\sum_{n=1}^N p(k \vert x_n, \theta) V(x_n \vert \mu_k) \right] \Sigma_k^{-1}  
+\sum_{n=1}^N p(k \mid x_n, \theta) \Sigma_k^{-1}
+&= \Sigma_k^{-1} \left[\sum_{n=1}^N p(k \mid x_n, \theta) V(x_n \mid \mu_k) \right] \Sigma_k^{-1}  
 \\
-\sum_{n=1}^N p(k \vert x_n, \theta) \Sigma_k
-&=  \sum_{n=1}^N p(k \vert x_n, \theta) V(x_n \vert \mu_k)
+\sum_{n=1}^N p(k \mid x_n, \theta) \Sigma_k
+&=  \sum_{n=1}^N p(k \mid x_n, \theta) V(x_n \mid \mu_k)
 \\
-\sum_{n=1}^N p(k \vert x_n, \theta) \Sigma_k
-&=  \sum_{n=1}^N p(k \vert x_n, \theta) (x_n-\mu_k)(x_n-\mu_k)^\top
+\sum_{n=1}^N p(k \mid x_n, \theta) \Sigma_k
+&=  \sum_{n=1}^N p(k \mid x_n, \theta) (x_n-\mu_k)(x_n-\mu_k)^\top
 \\
 \end{align*}
 $$
@@ -387,7 +387,7 @@ Once again, we can't completely factor out $\Sigma_k$ since the responsibility a
 $$
 \begin{align}
  \Sigma_k^\text{new}
-=  \frac{\sum_{n=1}^N p(k \vert x_n, \theta^\text{old}) (x_n-\mu_k^\text{new})(x_n-\mu_k^\text{new})^\top}{\sum_{n=1}^N p(k \vert x_n, \theta^\text{old})}
+=  \frac{\sum_{n=1}^N p(k \mid x_n, \theta^\text{old}) (x_n-\mu_k^\text{new})(x_n-\mu_k^\text{new})^\top}{\sum_{n=1}^N p(k \mid x_n, \theta^\text{old})}
 \end{align}
 $$
 
@@ -396,7 +396,7 @@ Remark:
 * The $\mu_k$ on the RHS are updated version since we have already updated them.
 * The matrix $(x_n-\mu_k)(x_n-\mu_k)^\top$ describes the spread (variance) between $x_n$ and $\mu_k$.
 * The RHS is again a weighted average of the spread between $x_n$ and $\mu_k$.
-* If $p(k \vert x_n, \theta)$ is large, $\Sigma_k$ will be pulled stronger towards $(x_n-\mu_k)(x_n-\mu_k)^\top$.
+* If $p(k \mid x_n, \theta)$ is large, $\Sigma_k$ will be pulled stronger towards $(x_n-\mu_k)(x_n-\mu_k)^\top$.
 
 ### Update Rule for Mixture Weights
 
@@ -404,16 +404,16 @@ The gradient of $L$ w.r.t. mixture weight $\pi_k$ is
 $$
 \begin{align*}
 \frac{\partial}{\partial\pi_k} L =
-\sum_{n=1}^N \frac{1}{p(x_n \vert\theta) } \cdot \frac{\partial}{\partial\pi_k} p(x_n \vert\theta) + \lambda
+\sum_{n=1}^N \frac{1}{p(x_n \mid \theta) } \cdot \frac{\partial}{\partial\pi_k} p(x_n \mid \theta) + \lambda
 \end{align*}
 $$
 
 where  
 $$
 \begin{align*}
-\frac{\partial}{\partial\pi_k} p(x_n \vert\theta)
-&= \frac{\partial}{\partial\pi_k} \sum_{j=1}^K \pi_j \mathcal{N}(x_n \vert \mu_j, \Sigma_j) \\
-&= \mathcal{N}(x_n \vert \mu_k, \Sigma_k) \\
+\frac{\partial}{\partial\pi_k} p(x_n \mid \theta)
+&= \frac{\partial}{\partial\pi_k} \sum_{j=1}^K \pi_j \mathcal{N}(x_n \mid \mu_j, \Sigma_j) \\
+&= \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \\
 \end{align*}
 $$
 
@@ -421,16 +421,16 @@ Hence,
 $$
 \begin{align*}
 \frac{\partial}{\partial\pi_k} L
-&= \sum_{n=1}^N \frac{\mathcal{N}(x_n \vert \mu_k, \Sigma_k)}{p(x_n \vert\theta) } + \lambda \\
-&= \sum_{n=1}^N \frac{\pi_k\mathcal{N}(x_n \vert \mu_k, \Sigma_k)}{p(x_n \vert\theta)} \frac{1}{\pi_k}+ \lambda \\
-&= \sum_{n=1}^N p(k\vert x_n,\theta) \frac{1}{\pi_k}+ \lambda \\
+&= \sum_{n=1}^N \frac{\mathcal{N}(x_n \mid \mu_k, \Sigma_k)}{p(x_n \mid \theta) } + \lambda \\
+&= \sum_{n=1}^N \frac{\pi_k\mathcal{N}(x_n \mid \mu_k, \Sigma_k)}{p(x_n \mid \theta)} \frac{1}{\pi_k}+ \lambda \\
+&= \sum_{n=1}^N p(k \mid x_n,\theta) \frac{1}{\pi_k}+ \lambda \\
 \end{align*}
 $$
 
 Let $\frac{\partial}{\partial\pi_k} L =0$ and $\frac{\partial}{\partial\lambda} L =0$. We get
 $$
 \begin{align*}
-\forall k=1,\dots,K, \quad \pi_k &= -\frac{\sum_{n=1}^N p(k\vert x_n,\theta)}{\lambda}  \\
+\forall k=1,\dots,K, \quad \pi_k &= -\frac{\sum_{n=1}^N p(k \mid x_n,\theta)}{\lambda}  \\
 \pi_1  +\cdots + \pi_K &= 1
 \end{align*}
 $$
@@ -438,7 +438,7 @@ $$
 which yields the solution $\lambda = -N$ and update rule
 $$
 \begin{align}
-\pi_k^\text{new} = \frac{\sum_{n=1}^N p(k\vert x_n,\theta^\text{old})}{N}
+\pi_k^\text{new} = \frac{\sum_{n=1}^N p(k \mid x_n,\theta^\text{old})}{N}
 \end{align}
 $$
 
@@ -459,8 +459,8 @@ Combining the update rules for cluster weights, cluster center and cluster sprea
 >   $$
 >   \begin{align}
 >     w_{kn}^{(t)}
->     & \triangleq p(k \vert x_n, \theta^{(t)})
->     = \frac{\pi_k^{(t)} \mathcal{N}(x_n \vert \mu_k^{(t)}, \Sigma_k^{(t)})}{\sum_{j=1}^K \pi_j^{(t)} \mathcal{N}(x_n \vert \mu_j^{(t)}, \Sigma_j^{(t)})} \\
+>     & \triangleq p(k \mid x_n, \theta^{(t)})
+>     = \frac{\pi_k^{(t)} \mathcal{N}(x_n \mid \mu_k^{(t)}, \Sigma_k^{(t)})}{\sum_{j=1}^K \pi_j^{(t)} \mathcal{N}(x_n \mid \mu_j^{(t)}, \Sigma_j^{(t)})} \\
 >     \end{align}
 >   $$
 >
@@ -478,9 +478,9 @@ Combining the update rules for cluster weights, cluster center and cluster sprea
 
 ## Exercise
 
-1. **Responsibility**:  Let $p(k\vert x_n,\theta)$ denote the responsibility in GMM. Show that
+1. **Responsibility**:  Let $p(k \mid x_n,\theta)$ denote the responsibility in GMM. Show that
     $$
-    \sum_{k=1}^K \sum_{n=1}^N p(k\vert x_n,\theta) = N
+    \sum_{k=1}^K \sum_{n=1}^N p(k \mid x_n,\theta) = N
     $$
 
 2. **GMM with Partial Information**: We studied the EM algorithm for a generic GMM. Now, we would like to simplify the EM algorithm under certain assumptions.
@@ -528,30 +528,30 @@ We can apply fixed point iteration over $g(\cdot)$ to solve the original equatio
 
 $$
 \begin{align}
-\mathbb E_Y[Y] = \mathbb E_X[ \mathbb E_Y[Y \vert X]]
+\mathbb E_Y[Y] = \mathbb E_X[ \mathbb E_Y[Y \mid X]]
 \end{align}
 $$
 
 Note:
 
-* $\mathbb E_Y[Y \vert X]$ is a random variable dependent on $X$.
-* For an instance $x$, $\mathbb E_Y[Y \vert x]$ is just a deterministic number.
+* $\mathbb E_Y[Y \mid X]$ is a random variable dependent on $X$.
+* For an instance $x$, $\mathbb E_Y[Y \mid x]$ is just a deterministic number.
 
 *Proof*: This is a direct result from the law of total probability
 
 For fixed instance $x$, the conditional mean is
 $$
 \begin{align*}
-\mathbb E_Y[Y\vert x] = \int y\cdot p(y\vert x) \:dy
+\mathbb E_Y[Y \mid x] = \int y\cdot p(y \mid x) \:dy
 \end{align*}
 $$
 
-Now, for random $X$, $\mathbb E_Y[Y\vert X]$ is a random variable dependent on $X$.
+Now, for random $X$, $\mathbb E_Y[Y \mid X]$ is a random variable dependent on $X$.
 $$
 \begin{align*}
-\mathbb E_X[\mathbb E_Y[Y\vert X]]
-&= \int \mathbb E_Y[Y\vert x]\cdot p(x) \:dx \\
-&= \int \left( \int y\cdot p(y\vert x) \:dy \right)\cdot p(x) \:dx \\
+\mathbb E_X[\mathbb E_Y[Y \mid X]]
+&= \int \mathbb E_Y[Y \mid x]\cdot p(x) \:dx \\
+&= \int \left( \int y\cdot p(y \mid x) \:dy \right)\cdot p(x) \:dx \\
 &= \int \int y\cdot p(x, y) \:dx\:dy  &&\text{joint prob}\\
 &= \int y  \left(\int  p(x, y) \:dx \right)\:dy \\
 &= \int y \cdot p(y)\:dy  &&\text{marginal prob}\\
@@ -563,14 +563,14 @@ $$
 
 $$
 \begin{align}
-\mathbb V_Y[Y] = \mathbb E_X[ \mathbb V_Y[Y \vert X]] + \mathbb V_X[\mathbb E_Y[ Y \vert X]]
+\mathbb V_Y[Y] = \mathbb E_X[ \mathbb V_Y[Y \mid X]] + \mathbb V_X[\mathbb E_Y[ Y \mid X]]
 \end{align}
 $$
 
 Note:
 
-* $\mathbb V_Y[Y \vert X]$ is a random variable dependent on $X$.
-* For an instance $x$, $\mathbb V_Y[Y \vert x]$ is just a deterministic number.
+* $\mathbb V_Y[Y \mid X]$ is a random variable dependent on $X$.
+* For an instance $x$, $\mathbb V_Y[Y \mid x]$ is just a deterministic number.
 
 *Proof*: Express the variance in 2nd order moments and use the law of total mean
 $$
@@ -578,14 +578,14 @@ $$
 \mathbb V_Y[Y]
 &= \mathbb E_Y[YY^\top] - \mathbb E_Y[Y]\cdot\mathbb E_Y[Y]^\top
 \\
-&= \mathbb E_X[\mathbb E_Y[YY^\top \vert X]] -  
-\mathbb E_X[ \mathbb E_Y[Y \vert X]]\cdot \mathbb E_X[ \mathbb E_Y[Y \vert X]]^\top
+&= \mathbb E_X[\mathbb E_Y[YY^\top \mid X]] -  
+\mathbb E_X[ \mathbb E_Y[Y \mid X]]\cdot \mathbb E_X[ \mathbb E_Y[Y \mid X]]^\top
 \\
-&= \mathbb E_X[\mathbb V_Y[Y \vert X] + \mathbb E_Y[Y \vert X]\cdot\mathbb E_Y[Y \vert X]^\top]-
-\mathbb E_X[ \mathbb E_Y[Y \vert X]]\cdot \mathbb E_X[ \mathbb E_Y[Y \vert X]]^\top
+&= \mathbb E_X[\mathbb V_Y[Y \mid X] + \mathbb E_Y[Y \mid X]\cdot\mathbb E_Y[Y \mid X]^\top]-
+\mathbb E_X[ \mathbb E_Y[Y \mid X]]\cdot \mathbb E_X[ \mathbb E_Y[Y \mid X]]^\top
 \\
-&= \mathbb E_X[\mathbb V_Y[Y \vert X]] + \underbrace{
-\mathbb E_X[\mathbb E_Y[Y \vert X]\cdot\mathbb E_Y[Y \vert X]^\top]-
-\mathbb E_X[ \mathbb E_Y[Y \vert X]]\cdot \mathbb E_X[ \mathbb E_Y[Y \vert X]]^\top}_{\mathbb V_X[\mathbb E_Y[Y \vert X]]}
+&= \mathbb E_X[\mathbb V_Y[Y \mid X]] + \underbrace{
+\mathbb E_X[\mathbb E_Y[Y \mid X]\cdot\mathbb E_Y[Y \mid X]^\top]-
+\mathbb E_X[ \mathbb E_Y[Y \mid X]]\cdot \mathbb E_X[ \mathbb E_Y[Y \mid X]]^\top}_{\mathbb V_X[\mathbb E_Y[Y \mid X]]}
 \end{align*}
 $$

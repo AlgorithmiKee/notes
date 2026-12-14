@@ -8,6 +8,8 @@ author: "Ke Zhang"
 
 [toc]
 
+Notation:
+
 * $\square_{1:N}$ is short for $\square_1, \dots, \square_N$.
 * $\mathbf{x}_{n, j}$ is the $j$-th component of the $n$-th feature vector $\mathbf{x}_n$.
 * $j$ iterates over feature components, ranging from $1$ to $d$.
@@ -16,12 +18,12 @@ author: "Ke Zhang"
 
 ## Discriminative vs. Generative Modeling
 
-In [Logistic Regression](logistic-regression.md), we modeled the posterior class probability $p(y \vert \mathbf{x})$ directly. Now, let's take a generative approach to the same classification problem.
+In [Logistic Regression](logistic-regression.md), we modeled the posterior class probability $p(y \mid \mathbf{x})$ directly. Now, let's take a generative approach to the same classification problem.
 
 Suppose we would like to sort salmon and sea bass according to their length and weight. Let $Y$ denote the species and $\mathbf{X} = (X_1, X_2)^\top$ the feature vector consisting of the length and weight of a fish.
 
-* **Discriminative modeling**. Given the length and weight of a fish, how likely is it to be a salmon? We model $p(y \vert \mathbf{x})$.
-* **Generative modeling**. How often do we get a salmon? How are the length and weight distributed among salmon? We ask the same questions for sea bass. Together, we model $p(\mathbf{x}, y) = p(y)p(\mathbf{x} \vert y)$.
+* **Discriminative modeling**. Given the length and weight of a fish, how likely is it to be a salmon? We model $p(y \mid \mathbf{x})$.
+* **Generative modeling**. How often do we get a salmon? How are the length and weight distributed among salmon? We ask the same questions for sea bass. Together, we model $p(\mathbf{x}, y) = p(y)p(\mathbf{x} \mid y)$.
 
 Once we know the joint distribution, we can use Bayes' rule to answer the question in the discriminative setting.
 
@@ -43,7 +45,7 @@ How do we generate a sample $(\mathbf{x}, y)$? We proceed in two steps.
    $$
 1. Given $y=k$, draw a feature vector $\mathbf{x}$ from a Gaussian distribution with mean $\mu_k$ and covariance matrix $\Sigma_k$.
    $$
-   p(\mathbf{x} \vert y=k) = \mathcal{N}(\mathbf{x} \vert \mu_k, \Sigma_k)
+   p(\mathbf{x} \mid y=k) = \mathcal{N}(\mathbf{x} \mid \mu_k, \Sigma_k)
    $$
 
 ### Joint Distribution
@@ -52,7 +54,7 @@ By the chain rule, we get
 
 > $$
 > \begin{align}
-> p(\mathbf{x}, y) = \pi_y \mathcal{N}(\mathbf{x} \vert \mu_y, \Sigma_y),\quad \mathbf{x}\in\mathbb{R}^d,  y\in\{ 1,\dots, K \}
+> p(\mathbf{x}, y) = \pi_y \mathcal{N}(\mathbf{x} \mid \mu_y, \Sigma_y),\quad \mathbf{x}\in\mathbb{R}^d,  y\in\{ 1,\dots, K \}
 > \end{align}
 > $$
 
@@ -76,16 +78,16 @@ $$
 The classifier derived from the Gaussian generative model under $0/1$ loss is called the **Gaussian Bayes Classifier** (GBC). This approach to classification is also called **Gaussian Discriminant Analysis** (GDA). Given a data point $\mathbf{x}$, we calculate the posterior class probability using Bayes' rule.
 
 $$
-p(y \vert \mathbf{x})
+p(y \mid \mathbf{x})
 = \frac{p(\mathbf{x}, y)}{p(\mathbf{x})}
-= \frac{ \pi_y \mathcal{N}(\mathbf{x} \vert \mu_y, \Sigma_y)}
-       { \sum_{k=1}^K \pi_k \mathcal{N}(\mathbf{x} \vert \mu_k, \Sigma_k)}
+= \frac{ \pi_y \mathcal{N}(\mathbf{x} \mid \mu_y, \Sigma_y)}
+       { \sum_{k=1}^K \pi_k \mathcal{N}(\mathbf{x} \mid \mu_k, \Sigma_k)}
 $$
 
 By [decision theory](bayes-decision-theory.md), we predict the most probable class under $0/1$ loss. For a fixed $\mathbf{x}$, the denominator is the same for all classes. Hence, maximizing the posterior class probability is equivalent to maximizing the joint density.
 
 > $$
-> \hat y = \operatorname*{arg\,max}_{y\in\{ 1,\dots, K \}} p(y \vert \mathbf{x})
+> \hat y = \operatorname*{arg\,max}_{y\in\{ 1,\dots, K \}} p(y \mid \mathbf{x})
 >        = \operatorname*{arg\,max}_{y\in\{ 1,\dots, K \}} p(\mathbf{x}, y)
 > $$
 
@@ -96,7 +98,7 @@ In practice, we maximize the log of $p(\mathbf{x}, y)$ since it is easier to cal
 $$
 \begin{align*}
 \ln p(\mathbf{x}, k)
-&= \ln\pi_k + \ln \mathcal{N}(\mathbf{x} \vert \mu_k,\Sigma_k) \\
+&= \ln\pi_k + \ln \mathcal{N}(\mathbf{x} \mid \mu_k,\Sigma_k) \\
 &= \ln\pi_k - \frac{d}{2}\ln(2\pi) - \frac{1}{2}\ln\vert\Sigma_k\vert
  - \frac{1}{2}(\mathbf{x}-\mu_k)^\top\Sigma_k^{-1}(\mathbf{x}-\mu_k)
 \end{align*}
@@ -115,7 +117,7 @@ Ignoring the term $-\frac{d}{2}\ln(2\pi)$ which is independent of $k$, we define
 Let's summarize the steps. For a fixed $\mathbf{x}$, maximizing each of the following objectives over $k$ gives the same predicted label.
 
 $$
-\boxed{p(k\vert\mathbf{x})}
+\boxed{p(k \mid \mathbf{x})}
 \xrightarrow{\ \times\,p(\mathbf{x})\ }
 p(\mathbf{x},k)
 \xrightarrow{\ \ln\ }
@@ -178,7 +180,7 @@ What if we have more than two classes? Is it sufficient to let $\delta_k(\mathbf
 Suppose we have three classes and the posterior class probabilities at a test point $\mathbf{x}$ are
 
 $$
-p(1\vert\mathbf{x})=0.2,\quad p(2\vert\mathbf{x})=0.2,\quad p(3\vert\mathbf{x})=0.6.
+p(1 \mid \mathbf{x})=0.2,\quad p(2 \mid \mathbf{x})=0.2,\quad p(3 \mid \mathbf{x})=0.6.
 $$
 
 Although $\delta_1(\mathbf{x})=\delta_2(\mathbf{x})$, we would predict class $3$. In fact, if we move $\mathbf{x}$ slightly, class $3$ will still have the largest posterior probability. Hence, we do not switch between class $1$ and class $2$ at this point.
@@ -206,7 +208,7 @@ What happens to the decision boundary if we simplify the covariance matrices?
 
 ## Binary Classification
 
-Before examining the special cases in detail, let's go back to our fish sorting example. Denote salmon by $+$ and sea bass by $-$. To make the notation more concise, we write $p(+\vert\mathbf{x})$ for $p(Y=+1\vert\mathbf{x})$, etc.
+Before examining the special cases in detail, let's go back to our fish sorting example. Denote salmon by $+$ and sea bass by $-$. To make the notation more concise, we write $p(+ \mid \mathbf{x})$ for $p(Y=+1 \mid \mathbf{x})$, etc.
 
 ### Log-Likelihood Ratio and Posterior Log-Odds
 
@@ -214,7 +216,7 @@ How much evidence does the observation $\mathbf{x}$ provide in favour of salmon?
 
 > $$
 > \begin{align}
-> \mathrm{LLR}(\mathbf{x}) = \ln \frac{p(\mathbf{x} \vert +)}{p(\mathbf{x} \vert -)}
+> \mathrm{LLR}(\mathbf{x}) = \ln \frac{p(\mathbf{x} \mid +)}{p(\mathbf{x} \mid -)}
 > \end{align}
 > $$
 
@@ -223,7 +225,7 @@ The ***posterior log-odds*** (LOR) also take the prior class probabilities into 
 > $$
 > \begin{align}
 > \mathrm{LOR}(\mathbf{x})
-> &= \ln \frac{p(+ \vert \mathbf{x})}{p(- \vert \mathbf{x})} \\
+> &= \ln \frac{p(+ \mid \mathbf{x})}{p(- \mid \mathbf{x})} \\
 > &= \mathrm{LLR}(\mathbf{x}) + \ln\frac{\pi_+}{\pi_-} \\
 > &= \delta_+(\mathbf{x}) - \delta_-(\mathbf{x})
 > \end{align}
@@ -232,9 +234,9 @@ The ***posterior log-odds*** (LOR) also take the prior class probabilities into 
 *Proof*. By Bayes' rule,
 
 $$
-\frac{p(+\vert\mathbf{x})}{p(-\vert\mathbf{x})}
+\frac{p(+ \mid \mathbf{x})}{p(- \mid \mathbf{x})}
 = \frac{p(\mathbf{x},+)}{p(\mathbf{x},-)}
-= \frac{p(\mathbf{x}\vert+)}{p(\mathbf{x}\vert-)}\frac{\pi_+}{\pi_-}.
+= \frac{p(\mathbf{x} \mid +)}{p(\mathbf{x} \mid -)}\frac{\pi_+}{\pi_-}.
 $$
 
 Taking the log, we get the second equality. For the last equality, recall that $\ln p(\mathbf{x},k)$ and $\delta_k(\mathbf{x})$ differ by a constant independent of $k$. $\quad\square$
@@ -249,23 +251,23 @@ In fact, we can recover the posterior class probability from the log-odds
 
 > $$
 > \begin{align}
-> p(+ \vert \mathbf{x}) &= \sigma(\mathrm{LOR}(\mathbf{x})) \\
-> p(- \vert \mathbf{x}) &= \sigma(-\mathrm{LOR}(\mathbf{x}))
+> p(+ \mid \mathbf{x}) &= \sigma(\mathrm{LOR}(\mathbf{x})) \\
+> p(- \mid \mathbf{x}) &= \sigma(-\mathrm{LOR}(\mathbf{x}))
 > \end{align}
 > $$
 
 where $\sigma(\cdot)$ is the sigmoid function $\sigma(z) = \frac{1}{1 + e^{-z}}$.
 
-*Proof*. By the law of total probability $p(+\vert\mathbf{x})+p(-\vert\mathbf{x})=1$, we have
+*Proof*. By the law of total probability $p(+ \mid \mathbf{x})+p(- \mid \mathbf{x})=1$, we have
 
 $$
-\mathrm{LOR}(\mathbf{x}) = \ln \frac{p(+ \vert \mathbf{x})}{1-p(+ \vert \mathbf{x})}
+\mathrm{LOR}(\mathbf{x}) = \ln \frac{p(+ \mid \mathbf{x})}{1-p(+ \mid \mathbf{x})}
 $$
 
 Exponentiating both sides yields
 
 $$
-\exp(\mathrm{LOR}(\mathbf{x})) = \frac{p(+ \vert \mathbf{x})}{1-p(+ \vert \mathbf{x})}
+\exp(\mathrm{LOR}(\mathbf{x})) = \frac{p(+ \mid \mathbf{x})}{1-p(+ \mid \mathbf{x})}
 $$
 
 Rearranging the terms, we conclude. $\quad\square$
@@ -274,8 +276,8 @@ In logistic regression, the class probability is a sigmoid of an affine function
 
 $$
 \begin{align*}
-p(+ \vert \mathbf{x}) &= \sigma(\mathbf{w}^\top \mathbf{x} + b) \\
-p(- \vert \mathbf{x}) &= \sigma(-\mathbf{w}^\top \mathbf{x} - b)
+p(+ \mid \mathbf{x}) &= \sigma(\mathbf{w}^\top \mathbf{x} + b) \\
+p(- \mid \mathbf{x}) &= \sigma(-\mathbf{w}^\top \mathbf{x} - b)
 \end{align*}
 $$
 
@@ -289,7 +291,7 @@ In LDA, we assume $\Sigma_1=\dots=\Sigma_K=\Sigma$. The model is thus simplified
 
 > $$
 > \begin{align}
-> p(\mathbf{x}, y) = \pi_y \mathcal{N}(\mathbf{x} \vert \mu_y, \Sigma)
+> p(\mathbf{x}, y) = \pi_y \mathcal{N}(\mathbf{x} \mid \mu_y, \Sigma)
 > \end{align}
 > $$
 
@@ -371,7 +373,7 @@ $$
 Hence, the posterior class probability is given by
 
 > $$
-> p(+\vert\mathbf{x})=\sigma(\mathbf{x}^\top\mathbf{w}+b).
+> p(+ \mid \mathbf{x})=\sigma(\mathbf{x}^\top\mathbf{w}+b).
 > $$
 
 This is exactly the same form as in logistic regression! Do we also get the same optimal $\mathbf{w}$ and $b$ from the same training data?
@@ -454,15 +456,15 @@ By conditional independence, we have
 
 > $$
 > \begin{align}
-> p(\mathbf{x}\vert k)
-> &= \prod_{j=1}^d p(x_j\vert k) \\
-> &= \prod_{j=1}^d \mathcal{N}(x_j\vert\mu_{k,j},\sigma_{k,j}^2).
+> p(\mathbf{x} \mid k)
+> &= \prod_{j=1}^d p(x_j \mid k) \\
+> &= \prod_{j=1}^d \mathcal{N}(x_j \mid \mu_{k,j},\sigma_{k,j}^2).
 > \end{align}
 > $$
 
 We can thus evaluate $d$ one-dimensional Gaussian densities separately. Taking the log turns the product into a sum.
 
-Taking the log of $\pi_k p(\mathbf{x}\vert k)$ and ignoring the term $-\frac{d}{2}\ln(2\pi)$, we get
+Taking the log of $\pi_k p(\mathbf{x} \mid k)$ and ignoring the term $-\frac{d}{2}\ln(2\pi)$, we get
 
 > $$
 > \delta_k(\mathbf{x}) = \ln\pi_k
@@ -585,7 +587,7 @@ So far, we have derived the decision rule assuming that the model parameters are
 Suppose we are given $N$ training samples $(\mathbf{x}_1,y_1),\dots,(\mathbf{x}_N,y_N)$ drawn i.i.d. from
 
 $$
-p(\mathbf{x},y\vert\theta)=\pi_y\mathcal{N}(\mathbf{x}\vert\mu_y,\Sigma_y), \quad
+p(\mathbf{x},y \mid \theta)=\pi_y\mathcal{N}(\mathbf{x} \mid \mu_y,\Sigma_y), \quad
 \theta=\{(\pi_k,\mu_k,\Sigma_k)\}_{k=1}^K.
 $$
 
@@ -593,28 +595,28 @@ The log-likelihood (LLH) is
 
 > $$
 > \begin{align}
-> \ln p(\mathbf{x}_{1:N}, y_{1:N} \vert \theta)
-> &= \sum_{n=1}^N \ln\pi_{y_n} + \ln \mathcal{N}(\mathbf{x}_{n} \vert \mu_{y_n}, \Sigma_{y_n})
+> \ln p(\mathbf{x}_{1:N}, y_{1:N} \mid \theta)
+> &= \sum_{n=1}^N \ln\pi_{y_n} + \ln \mathcal{N}(\mathbf{x}_{n} \mid \mu_{y_n}, \Sigma_{y_n})
 > \end{align}
 > $$
 
 *Proof*: Using the iid assumption and Gaussian generative model, we get
 $$
 \begin{align*}
-\ln p(\mathbf{x}_{1:N}, y_{1:N} \vert \theta)
-&= \ln \prod_{n=1}^N p(\mathbf{x}_{n}, y_{n} \vert \theta)
+\ln p(\mathbf{x}_{1:N}, y_{1:N} \mid \theta)
+&= \ln \prod_{n=1}^N p(\mathbf{x}_{n}, y_{n} \mid \theta)
 && \text{iid samples}
 \\
-&= \sum_{n=1}^N \ln  p(\mathbf{x}_{n}, y_{n} \vert \theta)
+&= \sum_{n=1}^N \ln  p(\mathbf{x}_{n}, y_{n} \mid \theta)
 && \text{property of log}
 \\
-&= \sum_{n=1}^N \ln  p(y_{n} \vert \theta) + \ln  p(\mathbf{x}_{n} \vert y_{n}, \theta)
+&= \sum_{n=1}^N \ln  p(y_{n} \mid \theta) + \ln  p(\mathbf{x}_{n} \mid y_{n}, \theta)
 && \text{chain rule}
 \\
-&= \sum_{n=1}^N \ln  p(y_{n} \vert \pi_{1:K}) + \ln  p(\mathbf{x}_{n} \vert y_{n}, \mu_{1:K}, \Sigma_{1:K})
+&= \sum_{n=1}^N \ln  p(y_{n} \mid \pi_{1:K}) + \ln  p(\mathbf{x}_{n} \mid y_{n}, \mu_{1:K}, \Sigma_{1:K})
 && \text{separate parametrization}
 \\
-&= \sum_{n=1}^N \ln\pi_{y_n} + \ln \mathcal{N}(\mathbf{x}_{n} \vert \mu_{y_n}, \Sigma_{y_n})
+&= \sum_{n=1}^N \ln\pi_{y_n} + \ln \mathcal{N}(\mathbf{x}_{n} \mid \mu_{y_n}, \Sigma_{y_n})
 && \text{plug in PDFs} \quad\quad\quad\quad \square
 \end{align*}
 $$
@@ -625,12 +627,12 @@ Formally, we use the [indicator function](#indicator-function). Let $N_k=\sum_{n
 
 $$
 \begin{align*}
-\ln p(\mathbf{x}_{1:N},y_{1:N}\vert\theta)
+\ln p(\mathbf{x}_{1:N},y_{1:N} \mid \theta)
 &= \sum_{n=1}^N \sum_{k=1}^K \mathbb{I}[y_n=k]\left[
-\ln\pi_k+\ln\mathcal{N}(\mathbf{x}_n\vert\mu_k,\Sigma_k)\right] \\
+\ln\pi_k+\ln\mathcal{N}(\mathbf{x}_n \mid \mu_k,\Sigma_k)\right] \\
 &= \underbrace{\sum_{k=1}^K N_k\ln\pi_k}_{\text{class priors}}
 + \underbrace{\sum_{k=1}^K \sum_{n:y_n=k}
-\ln\mathcal{N}(\mathbf{x}_n\vert\mu_k,\Sigma_k)}_{\text{Gaussian parameters}}.
+\ln\mathcal{N}(\mathbf{x}_n \mid \mu_k,\Sigma_k)}_{\text{Gaussian parameters}}.
 \end{align*}
 $$
 

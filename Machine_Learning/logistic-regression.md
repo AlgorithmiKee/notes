@@ -21,17 +21,17 @@ For linear decision boundary, parameters are $\theta = (w, b)$.
 We model the label noise as
 
 $$
-Y \vert x \sim \operatorname{Ber}\left( \sigma(w^\top x + b) \right)
+Y \mid x \sim \operatorname{Ber}\left( \sigma(w^\top x + b) \right)
 $$
 
 where
 
 $$
 \begin{align}
-p(Y=+1 \vert x, w, b) 
+p(Y=+1 \mid x, w, b) 
 &= \sigma(w^\top x + b) \\
 &= \frac{1}{1+\exp(-w^\top x - b)} \\
-p(Y=-1 \vert x, w, b) 
+p(Y=-1 \mid x, w, b) 
 &= \sigma(-(w^\top x + b)) \\
 &= \frac{1}{1+\exp(-w^\top x - b)}
 \end{align}
@@ -40,14 +40,14 @@ $$
 Remarks:
 
 * If $x$ is far away from the decision boundary, then the label noise will be very low because
-  * $w^\top x + b \gg 0 \implies p(Y=+1 \vert x, \theta) \approx 1$. i.e. $Y$ is very likely $+1$.
-  * $w^\top x + b \ll 0 \implies p(Y=+1 \vert x, \theta) \approx 0$. i.e. $Y$ is very likely $-1$.
+  * $w^\top x + b \gg 0 \implies p(Y=+1 \mid x, \theta) \approx 1$. i.e. $Y$ is very likely $+1$.
+  * $w^\top x + b \ll 0 \implies p(Y=+1 \mid x, \theta) \approx 0$. i.e. $Y$ is very likely $-1$.
 * If $x$ is close to the boundary, then the label noise will be very high because
-  * $w^\top x + b \approx 0 \implies p(Y=+1 \vert x, \theta) \approx 0.5$. i.e. $Y$ is one-half and one-half.
-* The formula for $p(Y=+1 \vert x, w, b)$ and $p(Y=-1 \vert x, w, b)$ can be expressed more compactly in
+  * $w^\top x + b \approx 0 \implies p(Y=+1 \mid x, \theta) \approx 0.5$. i.e. $Y$ is one-half and one-half.
+* The formula for $p(Y=+1 \mid x, w, b)$ and $p(Y=-1 \mid x, w, b)$ can be expressed more compactly in
   $$
   \begin{align}
-    p(y \vert x, w, b) 
+    p(y \mid x, w, b) 
     &= \sigma(y(w^\top x + b)) \\
     &= \frac{1}{1+\exp(-y(w^\top x + b))} \\
   \end{align}  
@@ -63,7 +63,7 @@ $$
 Gaussian nosie:
 
 $$
-Y \vert x \sim \mathcal{N}\left(f^\star(x), \sigma^2\right)
+Y \mid x \sim \mathcal{N}\left(f^\star(x), \sigma^2\right)
 $$
 
 Ground truth
@@ -74,28 +74,28 @@ $$
 Beroulli noise:
 
 $$
-Y \vert x \sim \operatorname{Ber}\left( \sigma(f^\star(x)) \right)
+Y \mid x \sim \operatorname{Ber}\left( \sigma(f^\star(x)) \right)
 $$
 
 ## MLE for Logistic Regression
 
 $$
 \begin{align*}
-&\max_{w, b} p( x_1, \dots, x_n, y_1, \dots, y_n \vert w, b) \\
-&\iff \max_{w, b} p(y_1, \dots, y_n \vert x_1, \dots, x_n, w, b) p(x_1, \dots, x_n) \\
-&\iff \max_{w, b} p(y_1, \dots, y_n \vert x_1, \dots, x_n, w, b) \\
-&\iff \max_{w, b} \prod_{i=1}^n p(y_i \vert x_i, w, b) \\
-&\iff \max_{w, b} \sum_{i=1}^n \log p(y_i \vert x_i, w, b) \\
+&\max_{w, b} p( x_1, \dots, x_n, y_1, \dots, y_n \mid w, b) \\
+&\iff \max_{w, b} p(y_1, \dots, y_n \mid x_1, \dots, x_n, w, b) p(x_1, \dots, x_n) \\
+&\iff \max_{w, b} p(y_1, \dots, y_n \mid x_1, \dots, x_n, w, b) \\
+&\iff \max_{w, b} \prod_{i=1}^n p(y_i \mid x_i, w, b) \\
+&\iff \max_{w, b} \sum_{i=1}^n \log p(y_i \mid x_i, w, b) \\
 \end{align*}
 $$
 
-By assumption that $Y_i \vert x_i \sim \operatorname{Ber}\left( \sigma(w^\top x_i + b) \right)$ and [properties of logistic function](#properties-of-logistic-function), we have
+By assumption that $Y_i \mid x_i \sim \operatorname{Ber}\left( \sigma(w^\top x_i + b) \right)$ and [properties of logistic function](#properties-of-logistic-function), we have
 
 $$
 \begin{align*}
-p(Y=+1 \vert x, \theta) &= \sigma(w^\top x + b) \\
+p(Y=+1 \mid x, \theta) &= \sigma(w^\top x + b) \\
 
-p(Y=-1 \vert x, \theta) &= \sigma(-(w^\top x + b)) \\
+p(Y=-1 \mid x, \theta) &= \sigma(-(w^\top x + b)) \\
 \end{align*}
 $$
 

@@ -9,11 +9,6 @@ fontsize: 12pt
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{arg\max}
-\DeclareMathOperator*{\argmin}{arg\min}
-$$
-
 Notations:
 
 * $\mathbf x\in\mathcal X$: feature vector. $\mathcal X$ could be $\mathbb R^d$ (for continuous data) or a discrete set (for discrete data)

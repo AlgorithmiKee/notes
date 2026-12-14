@@ -35,8 +35,6 @@ $$
 \newcommand\iprod[2]{\left\langle#1, #2\right\rangle}
 \DeclareMathOperator{\img}{im}
 \DeclareMathOperator{\id}{id}
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
 
 \begin{align}
 &\min_{a, \, U} \sum_{k=1}^n \norm{x_k - P_{a+U}(x_k)}^2 \\

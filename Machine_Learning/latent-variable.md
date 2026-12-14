@@ -9,11 +9,6 @@ fontsize: 12pt
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{arg\max}
-\DeclareMathOperator*{\argmin}{arg\min}
-$$
-
 ## Overview
 
 A ***latent variable model*** is given by:

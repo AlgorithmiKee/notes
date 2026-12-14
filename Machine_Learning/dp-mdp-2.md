@@ -9,10 +9,6 @@ fontsize: 12pt
 
 [toc]
 
-$$
-\DeclareMathOperator*{\argmax}{arg\max}
-$$
-
 Notation:
 
 * uppercase (e.g. $R_t$): random variable

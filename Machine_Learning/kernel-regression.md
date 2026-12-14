@@ -9,9 +9,6 @@ author: "Ke Zhang"
 [toc]
 
 **Preliminary**: standard linear regression, standard ridge regression, kernel method.
-$$
-\DeclareMathOperator*{\argmin}{arg\,min}
-$$
 
 ## Recap
 

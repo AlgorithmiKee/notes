@@ -16,9 +16,6 @@ Notation:
 * lowercase (e.g. $s_t$): instance of random variable
 
 * bold straight (e.g. $\mathbf{v}$): deterministic vector
-  $$
-  \DeclareMathOperator*{\argmax}{arg\max}
-  $$
 
 ## Markov Decision Process
 

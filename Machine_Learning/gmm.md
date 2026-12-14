@@ -180,7 +180,6 @@ Suppose we trained a GMM. What can we do with it?
 Given a new data point $x^\text{new}$, we can predict which cluster it belongs to by maximizing the posterior probability $p_{Z\vert X}(k\vert x^\text{new})$.
 
 $$
-\DeclareMathOperator*{\argmax}{arg\,max\:}
 \begin{align}
 \hat k^\text{new} = \argmax_k
 \frac{\pi_k \cdot \mathcal{N}(x^\text{new} \vert \mu_k, \Sigma_k) }

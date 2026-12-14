@@ -67,8 +67,6 @@ $$
 
 The predicted label is obtained by maximizing the posterior class probability $p(y \vert \mathbf{x})$, which is equivalent to maximizing the joint probability $p(\mathbf{x}, y)$
 > $$
-> \DeclareMathOperator*{\argmax}{argmax}
-> \DeclareMathOperator*{\argmin}{argmin}
 > \hat y = \argmax_{y\in\{ 1,\dots, K \}} p(y \vert \mathbf{x})
 >        = \argmax_{y\in\{ 1,\dots, K \}} p(\mathbf{x}, y)
 > $$

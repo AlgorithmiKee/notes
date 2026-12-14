@@ -17,8 +17,6 @@ fontsize: 12pt
 >\newcommand\iprod[2]{\left\langle#1, #2\right\rangle}
 >\DeclareMathOperator{\img}{im}
 >\DeclareMathOperator{\id}{id}
->\DeclareMathOperator*{\argmax}{argmax}
->\DeclareMathOperator*{\argmin}{argmin}
 >
 >P\circ P=P \label{ff}
 >$$

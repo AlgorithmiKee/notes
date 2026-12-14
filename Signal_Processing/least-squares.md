@@ -453,7 +453,82 @@ $$
 \end{align*}
 $$
 
-## Connection to Fourier Series
+## Truncated Fourier Series
+
+Consider $H=L^2([0,T],\mathbb C)$ and $\mathbb F=\mathbb C$. Let $\omega_0=2\pi/T$ be the fundamental angular frequency. We would like to approximate a $T$-periodic signal $y$ over one period using a linear combination of $2n+1$ complex exponentials
+
+$$
+x_k(t) \triangleq e^{j k \omega_0 t}, \quad k=-n,\dots,n
+$$
+
+The subspace approximation problem
+
+$$
+\min_{\hat y\in\operatorname{span}(x_{-n},\dots,x_n)}
+\Vert \hat y - y \Vert^2
+$$
+
+becomes
+
+$$
+\begin{align}
+\min_{w_{-n},\dots,w_n\in\mathbb C}
+\int_0^T \left\vert \sum_{k=-n}^n w_k e^{j k \omega_0 t} - y(t) \right\vert^2 \,\mathrm dt
+\end{align}
+$$
+
+Note that the complex exponentials are orthogonal to each other as
+
+$$
+\begin{align*}
+\langle x_k,x_\ell\rangle
+&= \int_0^T \overline{x_k(t)}x_\ell(t) \,\mathrm dt
+= \int_0^T e^{j(\ell-k)\omega_0 t} \,\mathrm dt
+\\
+&= \begin{cases}
+T, & k=\ell \\
+0, & k\ne\ell
+\end{cases}
+= T\delta_{k\ell}
+\end{align*}
+$$
+
+Hence, the Gram matrix $\mathbf G = T\mathbf I_{2n+1}$. For all $k=-n,\dots,n$, the orthogonality principle $\langle x_k,\hat y-y\rangle = 0$ yields
+
+$$
+\begin{align*}
+\langle x_k,y\rangle
+&= \langle x_k,\hat y\rangle
+= \sum_{\ell=-n}^n \langle x_k,x_\ell\rangle w_\ell
+= T w_k
+\end{align*}
+$$
+
+The optimal coefficients are exactly the Fourier coefficients of $y$
+
+$$
+\begin{align}
+w_k = \frac{\langle x_k,y\rangle}{\Vert x_k\Vert^2}
+= \frac{1}{T}\int_0^T y(t)e^{-j k \omega_0 t} \,\mathrm dt
+= c_k
+\end{align}
+$$
+
+Therefore, the orthogonal projection of $y$ onto $\operatorname{span}(x_{-n},\dots,x_n)$ is the **truncated Fourier series** of $y$
+
+> $$
+> \begin{align}
+> \hat y(t) = \sum_{k=-n}^n c_k e^{j k \omega_0 t}
+> \end{align}
+> $$
+
+Note that $c_k$ does not depend on $n$. Hence, increasing $n$ by one only adds two terms to the approximation. By Parseval's identity, the mean square error over one period is
+
+$$
+\frac{1}{T}\Vert \hat y-y\Vert^2
+= \frac{1}{T}\int_0^T \vert \hat y(t)-y(t)\vert^2 \,\mathrm dt
+= \sum_{\vert k\vert>n} \vert c_k\vert^2
+$$
 
 ## Appendix
 

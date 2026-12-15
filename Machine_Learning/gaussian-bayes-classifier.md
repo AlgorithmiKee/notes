@@ -204,7 +204,7 @@ What happens to the decision boundary if we simplify the covariance matrices?
 * **Diagonal covariance**. Assume each $\Sigma_k$ is diagonal. Given the class label, the features are independent, making the ellipses axis-aligned. This gives us **Gaussian Naive Bayes** (GNB). The decision boundary can still be curved.
 * Combining both assumptions, we get **LDA with Naive Bayes** (LDA + GNB).
 
-<img src="./figs/qda_lda_gnb.svg" alt="Starting from QDA, sharing covariance gives LDA, taking diagonal covariance gives GNB, and doing both gives diagonal LDA." width="100%" />
+<img src="./figs/qda_lda_gnb_overview.svg" alt="Starting from QDA, sharing covariance gives LDA, taking diagonal covariance gives GNB, and doing both gives diagonal LDA." width="100%" />
 
 ## Binary Classification
 

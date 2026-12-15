@@ -5,6 +5,7 @@ Usage: python roc_curve.py
 Requires: matplotlib, scikit-learn
 """
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use('Agg')
@@ -14,16 +15,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import auc, roc_curve
 from sklearn.model_selection import train_test_split
 
-if __package__:
-    from .plot_style import (
-        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
-        select_font_family,
-    )
-else:
-    from plot_style import (
-        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
-        select_font_family,
-    )
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from plot_style import (
+    BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+    select_font_family,
+)
 
 
 def make_figure(output):

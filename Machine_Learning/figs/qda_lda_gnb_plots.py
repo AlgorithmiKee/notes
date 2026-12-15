@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate lda_plot.svg and qda_plot.svg beside this script.
+"""Generate lda_plot.svg, qda_plot.svg, and gnb_plot.svg beside this script.
 
 Usage: python lda_qda.py
 Requires: numpy, matplotlib, scipy, scikit-learn
@@ -16,10 +16,29 @@ from sklearn.discriminant_analysis import (
     LinearDiscriminantAnalysis,
     QuadraticDiscriminantAnalysis,
 )
+from sklearn.naive_bayes import GaussianNB
 
-BLUE, ORANGE = '#347ff0', '#ed580e'
-INK, FRAME = '#202428', '#929aa4'
+if __package__:
+    from .plot_style import (
+        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+        select_font_family,
+    )
+else:
+    from plot_style import (
+        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+        select_font_family,
+    )
+
 OUTPUT_DIR = Path(__file__).resolve().parent
+
+
+def decision_scores(model, grid):
+    """Return binary log-odds scores in positive-class direction."""
+    if hasattr(model, 'decision_function'):
+        return model.decision_function(grid)
+
+    log_probabilities = model.predict_log_proba(grid)
+    return log_probabilities[:, 1] - log_probabilities[:, 0]
 
 
 def plot_discriminant_analysis(name, model, means, covariances, n_per_class):
@@ -35,7 +54,7 @@ def plot_discriminant_analysis(name, model, means, covariances, n_per_class):
     xx, yy = np.meshgrid(*(np.linspace(lo - 1, hi + 1, 200)
                            for lo, hi in zip(x.min(axis=0), x.max(axis=0))))
     grid = np.column_stack((xx.ravel(), yy.ravel()))
-    scores = model.decision_function(grid).reshape(xx.shape)
+    scores = decision_scores(model, grid).reshape(xx.shape)
 
     fig, ax = plt.subplots(figsize=(7, 5.8))
     ax.contourf(xx, yy, scores, levels=[-np.inf, 0, np.inf],
@@ -69,7 +88,9 @@ def plot_discriminant_analysis(name, model, means, covariances, n_per_class):
 
 def main():
     shared = [[1, 0.5], [0.5, 1]]
-    with plt.rc_context({'svg.fonttype': 'none', 'svg.hashsalt': 'lda_qda',
+    font_family = select_font_family()
+    with plt.rc_context({**font_rc_params(font_family),
+                         'svg.hashsalt': 'lda_qda',
                          'text.color': INK, 'axes.labelcolor': INK,
                          'axes.edgecolor': FRAME, 'xtick.color': INK,
                          'ytick.color': INK}):
@@ -78,7 +99,12 @@ def main():
             covariances=[shared, shared], n_per_class=100)
         plot_discriminant_analysis(
             'QDA', QuadraticDiscriminantAnalysis(), means=[[1, 1], [3, 0]],
-            covariances=[shared, [[0.8, -0.2], [-0.2, 0.5]]], n_per_class=150)
+            covariances=[shared, [[0.8, -0.2], [-0.2, 0.5]]], n_per_class=100)
+        plot_discriminant_analysis(
+            'GNB', GaussianNB(), means=[[1, 1], [3, 0]],
+            covariances=[[[1, 0], [0, 0.5]], [[0.5, 0], [0, 1.2]]],
+            n_per_class=100)
+    print_font_family(font_family)
 
 
 if __name__ == '__main__':

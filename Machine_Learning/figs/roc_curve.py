@@ -14,8 +14,16 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import auc, roc_curve
 from sklearn.model_selection import train_test_split
 
-BLUE, ORANGE = '#347ff0', '#ed580e'
-INK, FRAME = '#202428', '#929aa4'
+if __package__:
+    from .plot_style import (
+        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+        select_font_family,
+    )
+else:
+    from plot_style import (
+        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+        select_font_family,
+    )
 
 
 def make_figure(output):
@@ -46,8 +54,11 @@ def make_figure(output):
 
 
 if __name__ == '__main__':
-    with plt.rc_context({'svg.fonttype': 'none', 'svg.hashsalt': 'roc_curve',
+    font_family = select_font_family()
+    with plt.rc_context({**font_rc_params(font_family),
+                         'svg.hashsalt': 'roc_curve',
                          'text.color': INK, 'axes.labelcolor': INK,
                          'axes.edgecolor': FRAME, 'xtick.color': INK,
                          'ytick.color': INK}):
         make_figure(Path(__file__).resolve().with_suffix('.svg'))
+    print_font_family(font_family)

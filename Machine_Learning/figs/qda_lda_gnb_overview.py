@@ -14,11 +14,17 @@ from matplotlib.patches import Ellipse, FancyBboxPatch, FancyArrowPatch
 from matplotlib.lines import Line2D
 from matplotlib.colors import to_rgba
 
-# Keep SVG text editable, rather than converting it to paths.
-plt.rcParams.update({'svg.fonttype': 'none', 'font.family': 'DejaVu Sans'})
+if __package__:
+    from .plot_style import (
+        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+        select_font_family,
+    )
+else:
+    from plot_style import (
+        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+        select_font_family,
+    )
 
-BLUE, ORANGE = '#347ff0', '#ed580e'
-INK, FRAME = '#202428', '#929aa4'
 COLORS = (BLUE, ORANGE)
 MEANS = np.array([[-1.25, -0.27], [1.25, 0.27]])
 PRIORS = np.array([0.5, 0.5])
@@ -165,5 +171,7 @@ if __name__ == '__main__':
     parser.add_argument('output', nargs='?', type=Path,
                         default=Path(__file__).resolve().with_suffix('.svg'))
     args = parser.parse_args()
-    make_figure(args.output)
-    print(f'Saved {args.output}')
+    font_family = select_font_family()
+    with plt.rc_context(font_rc_params(font_family)):
+        make_figure(args.output)
+    print_font_family(font_family)

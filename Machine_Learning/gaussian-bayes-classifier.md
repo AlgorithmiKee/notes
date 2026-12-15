@@ -204,7 +204,7 @@ What happens to the decision boundary if we simplify the covariance matrices?
 * **Diagonal covariance**. Assume each $\Sigma_k$ is diagonal. Given the class label, the features are independent, making the ellipses axis-aligned. This gives us **Gaussian Naive Bayes** (GNB). The decision boundary can still be curved.
 * Combining both assumptions, we get **LDA with Naive Bayes** (LDA + GNB).
 
-<img src="./figs/gaussian_decision_boundaries.svg" alt="Starting from QDA, sharing covariance gives LDA, taking diagonal covariance gives GNB, and doing both gives diagonal LDA." width="100%" />
+<img src="./figs/qda_lda_gnb.svg" alt="Starting from QDA, sharing covariance gives LDA, taking diagonal covariance gives GNB, and doing both gives diagonal LDA." width="100%" />
 
 ## Binary Classification
 
@@ -527,6 +527,8 @@ Remarks:
 
 * For $K>2$, we only keep those points where $\delta_k(\mathbf{x})=\delta_l(\mathbf{x})=\max_{m\in\{1,\dots,K\}}\delta_m(\mathbf{x})$.
 * Since $\mathbf{A}$ is diagonal, there are no cross terms $x_i x_j$ for $i\ne j$. However, $a_j$ vanishes only if $\sigma_{k,j}^2=\sigma_{l,j}^2$. Hence, the decision boundary is in general quadratic.
+
+<img src="./figs/gnb_plot.svg" alt="Fitted GNB boundary and Gaussian densities with class-specific diagonal covariance matrices" width="460" />
 
 ## Diagonal LDA (LDA with Naive Bayes)
 

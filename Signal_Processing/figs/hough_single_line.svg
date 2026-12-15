@@ -239,7 +239,7 @@ L 262.253355 83.892988
    <g id="line2d_25">
     <path d="M 65.532418 271.672065 
 L 230.956843 133.073223 
-" clip-path="url(#pac74067bad)" style="fill: none; stroke: #347ff0; stroke-width: 2.5; stroke-linecap: square"/>
+" clip-path="url(#pac74067bad)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #347ff0; stroke-width: 1.1"/>
    </g>
    <g id="patch_3">
     <path d="M 38.706836 307.439508 

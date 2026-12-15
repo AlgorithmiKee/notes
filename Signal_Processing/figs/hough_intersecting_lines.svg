@@ -239,12 +239,12 @@ L 262.253355 83.892988
    <g id="line2d_25">
     <path d="M 61.061488 276.142995 
 L 233.192308 133.073223 
-" clip-path="url(#pac74067bad)" style="fill: none; stroke: #347ff0; stroke-width: 2.5; stroke-linecap: square"/>
+" clip-path="url(#pac74067bad)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #347ff0; stroke-width: 1.1"/>
    </g>
    <g id="line2d_26">
     <path d="M 72.238814 124.131362 
 L 228.721378 206.843574 
-" clip-path="url(#pac74067bad)" style="fill: none; stroke: #ed580e; stroke-width: 2.5; stroke-linecap: square"/>
+" clip-path="url(#pac74067bad)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #ed580e; stroke-width: 1.1"/>
    </g>
    <g id="patch_3">
     <path d="M 38.706836 307.439508 

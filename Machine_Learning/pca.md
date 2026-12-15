@@ -867,7 +867,7 @@ The second equality follows from $\operatorname{tr}(\mathbf{A} \mathbf{B}) = \op
 
 ### Linear Programming in PCA
 
-Claim: Let $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d \ge 0$. Then, the linear programming
+Claim: Let $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d \ge 0$ and $1 \le k \le d$. Then, the linear programming
 
 $$
 \max_{\alpha_1, \dots, \alpha_d} \sum_{i=1}^d \lambda_i \alpha_i
@@ -884,4 +884,45 @@ $$
 \end{cases}
 $$
 
-*Proof*: TODO
+*Proof*: For brevity, let $\boldsymbol{\alpha} = (\alpha_1, \dots, \alpha_d)$ and $f(\boldsymbol{\alpha}) = \sum_{i=1}^d \lambda_i \alpha_i$.
+
+For the proposed optimal solution $\boldsymbol{\alpha}^*$, we have
+
+$$
+f(\boldsymbol{\alpha}^*) = \sum_{i=1}^d \lambda_i \alpha_i^* = \sum_{i=1}^k \lambda_i
+$$
+
+For any feasible $\boldsymbol{\alpha}$, we have
+
+$$
+f(\boldsymbol{\alpha}) = \sum_{i=1}^d \lambda_i \alpha_i
+= \sum_{i=1}^k \lambda_i \alpha_i + \sum_{i=k+1}^d \lambda_i \alpha_i
+$$
+
+Taking the difference, we obtain
+
+$$
+\begin{align*}
+f(\boldsymbol{\alpha}^*) - f(\boldsymbol{\alpha})
+&= \sum_{i=1}^k \lambda_i - \sum_{i=1}^k \lambda_i \alpha_i - \sum_{i=k+1}^d \lambda_i \alpha_i \\
+&= \underbrace{\sum_{i=1}^k \lambda_i (1 - \alpha_i)}_{S_1} - \underbrace{\sum_{i=k+1}^d \lambda_i \alpha_i}_{S_2}
+\end{align*}
+$$
+
+Since $\{\lambda_i\}_{i=1}^d$ are sorted in descending order and non-negative,
+
+* any $\lambda_i$ in $S_1$ is at least $\lambda_k$,
+* any $\lambda_i$ in $S_2$ can not exceed $\lambda_k$.
+
+Therefore, we conclude
+
+$$
+\begin{align*}
+f(\boldsymbol{\alpha}^*) - f(\boldsymbol{\alpha})
+&\ge \lambda_k \sum_{i=1}^k (1 - \alpha_i) - \lambda_k \sum_{i=k+1}^d \alpha_i \\
+&= \lambda_k \left( \sum_{i=1}^k 1 - \sum_{i=1}^d \alpha_i \right) \\
+&= \lambda_k (k - k) \\
+&= 0, \quad \forall \boldsymbol{\alpha} \text{ feasible}
+\tag*{$\blacksquare$}
+\end{align*}
+$$

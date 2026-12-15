@@ -5,6 +5,7 @@ Usage: python lda_qda.py
 Requires: numpy, matplotlib, scipy, scikit-learn
 """
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use('Agg')
@@ -18,16 +19,14 @@ from sklearn.discriminant_analysis import (
 )
 from sklearn.naive_bayes import GaussianNB
 
-if __package__:
-    from .plot_style import (
-        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
-        select_font_family,
-    )
-else:
-    from plot_style import (
-        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
-        select_font_family,
-    )
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from plot_style import (
+    BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+    select_font_family,
+)
 
 OUTPUT_DIR = Path(__file__).resolve().parent
 

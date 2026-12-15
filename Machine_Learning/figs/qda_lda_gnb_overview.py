@@ -6,6 +6,7 @@ Requires: numpy, matplotlib
 """
 from pathlib import Path
 import argparse
+import sys
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -14,16 +15,14 @@ from matplotlib.patches import Ellipse, FancyBboxPatch, FancyArrowPatch
 from matplotlib.lines import Line2D
 from matplotlib.colors import to_rgba
 
-if __package__:
-    from .plot_style import (
-        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
-        select_font_family,
-    )
-else:
-    from plot_style import (
-        BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
-        select_font_family,
-    )
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from plot_style import (
+    BLUE, FRAME, INK, ORANGE, font_rc_params, print_font_family,
+    select_font_family,
+)
 
 COLORS = (BLUE, ORANGE)
 MEANS = np.array([[-1.25, -0.27], [1.25, 0.27]])

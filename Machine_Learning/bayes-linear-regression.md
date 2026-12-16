@@ -795,7 +795,7 @@ Applying [matrix inversion lemma](#useful-matrix-identities) to $\left( \mathbf{
 $$
 \begin{align*}
 \left( \mathbf{X}^\top \mathbf{X} + \sigma^{2}\boldsymbol{\Sigma}_0^{-1} \right)^{-1}
-&= \sigma^{-2} \boldsymbol{\Sigma}_0 - \sigma^{-2} \boldsymbol{\Sigma}_0 \mathbf{X}^\top \left( \mathbf{X} \sigma^{-2} \boldsymbol{\Sigma}_0 \mathbf{X}^\top + \sigma^2 \mathbf{I}_n \right)^{-1} \mathbf{X} \sigma^{-2} \boldsymbol{\Sigma}_0
+&= \sigma^{-2} \boldsymbol{\Sigma}_0 - \sigma^{-2} \boldsymbol{\Sigma}_0 \mathbf{X}^\top \left( \mathbf{X} \sigma^{-2} \boldsymbol{\Sigma}_0 \mathbf{X}^\top + \mathbf{I}_n \right)^{-1} \mathbf{X} \sigma^{-2} \boldsymbol{\Sigma}_0
 \\
 &= \sigma^{-2} \boldsymbol{\Sigma}_0 - \sigma^{-2} \boldsymbol{\Sigma}_0 \mathbf{X}^\top \left( \mathbf{X} \boldsymbol{\Sigma}_0 \mathbf{X}^\top + \sigma^2 \mathbf{I}_n \right)^{-1} \mathbf{X} \boldsymbol{\Sigma}_0
 \end{align*}
@@ -843,9 +843,9 @@ $$
 \begin{align}
 D_{1:t} &\triangleq
 \begin{cases}
-  \{ \mathbf{x}_1, y_1, \dots, \mathbf{x}_t, y_t \}, & t\ge 1
+  \{(\mathbf{x}_i, y_i)\}_{i=1}^{t}, & t\ge 1
   \\
-  \varnothing, & t= 0
+  \varnothing, & t=0
 \end{cases}
 \end{align}
 $$
@@ -865,7 +865,7 @@ For each $t=1,2,\dots$, we use the old posterior as the current prior:
 
 $$
 \begin{align}
-p(\mathbf{w} \mid D_{t-1})  = \mathcal N(\mathbf{w} \mid \mathbf{w}_{t-1}, \boldsymbol{\Sigma}_{t-1})
+p(\mathbf{w} \mid D_{1:t-1}) = \mathcal N(\mathbf{w} \mid \mathbf{w}_{t-1}, \boldsymbol{\Sigma}_{t-1})
 \end{align}
 $$
 
@@ -874,7 +874,7 @@ Remarks:
 * By $y_t = \mathbf{w}^\top \mathbf{x}_t + \varepsilon_t$, the prior predictive distribution is
   > $$
   > \begin{align}
-  > p(y_t \mid \mathbf{x}_t, D_{t-1}) = \mathcal N(y_t \mid \mathbf{w}_{t-1}^\top \mathbf{x}_{t},\: \mathbf{x}_{t}^\top \boldsymbol{\Sigma}_{t-1} \mathbf{x}_{t} + \sigma^2)
+  > p(y_t \mid \mathbf{x}_t, D_{1:t-1}) = \mathcal N(y_t \mid \mathbf{w}_{t-1}^\top \mathbf{x}_{t},\: \mathbf{x}_{t}^\top \boldsymbol{\Sigma}_{t-1} \mathbf{x}_{t} + \sigma^2)
   > \end{align}
   > $$
 * Namely, we can predict $y_t$ by multiplying the prior mean $\mathbf{w}_{t-1}$ (i.e. old MAP estimate of $\mathbf{w}$) with current input $\mathbf{x}_t$.
@@ -884,7 +884,7 @@ After observing $y_t$, we update this prior to the posterior:
 
 $$
 \begin{align}
-p(\mathbf{w} \mid D_{t})  = \mathcal N(\mathbf{w} \mid \mathbf{w}_{t}, \boldsymbol{\Sigma}_{t})
+p(\mathbf{w} \mid D_{1:t}) = \mathcal N(\mathbf{w} \mid \mathbf{w}_{t}, \boldsymbol{\Sigma}_{t})
 \end{align}
 $$
 
@@ -930,8 +930,8 @@ $$
 \cancel{\mathbf{w}_0} \to \mathbf{w}_{t-1}, \quad
 \cancel{\boldsymbol{\Sigma}_0} \to \boldsymbol{\Sigma}_{t-1}
 \\
-&\text{data: }
-D=\{\mathbf x_t, y_t\} \implies n=1, \: \mathbf X = \mathbf x_t^\top, \: \mathbf{y} = y_t
+&\text{new observation: }
+(\mathbf x_t, y_t) \implies n=1, \: \mathbf X = \mathbf x_t^\top, \: \mathbf{y} = y_t
 \\
 &\text{posterior: }
 \cancel{\mathbf{w}_n} \to \mathbf{w}_t, \quad
@@ -986,7 +986,7 @@ Using the inversion-free update rule for $\boldsymbol{\Sigma}_t$, we can express
 
 Remarks:
 
-* The denominator $\sigma^2 + \mathbf{x}_{t}^\top \boldsymbol{\Sigma}_{t-1} \mathbf{x}_{t}$ is the variance of the predictive distribution $p(y_t \mid \mathbf{x}_t, D_{t-1})$ before we observe $y_t$.
+* The denominator $\sigma^2 + \mathbf{x}_{t}^\top \boldsymbol{\Sigma}_{t-1} \mathbf{x}_{t}$ is the variance of the predictive distribution $p(y_t \mid \mathbf{x}_t, D_{1:t-1})$ before we observe $y_t$.
 * Comparing both expressions of $\mathbf{k}_t$, we see that the correction direction $\boldsymbol{\Sigma}_{t} \mathbf{x}_{t}$ is the same as $\boldsymbol{\Sigma}_{t-1} \mathbf{x}_{t}$.
 
 *Proof*: The 2nd expression follows from some simple algebra:
@@ -1057,19 +1057,35 @@ Note that the update to $\boldsymbol{\Sigma}_{t}$ requires computing the outer p
 Remarks:
 
 * Online Bayesian linear regression requires $O(d^2)$ computation per time step. Over $n$ time steps, the total computational cost is $O(nd^2)$.
-* The algorithm strongly parallels the Kalman filter. In fact, online Bayesian linear regression is a special case of Kalman filter, as we detail below.
+* The residual $y_t-\hat y_t$ and the gain vector $\mathbf{k}_t$ correspond to the ***innovation*** and the ***Kalman gain*** in the Kalman filter.
 
-From Kalman filter perspective, the Bayesian linear regression model can be reformulated into
+### Connection to the Kalman Filter
+
+Recall that all observations share the same unknown weight vector $\mathbf{w}$. What if we treat $\mathbf{w}$ as the latent state in a Kalman filter?
+
+Denote the state vector at time step $t$ by $\mathbf{z}_t$. Since $\mathbf{z}_t=\mathbf{w}$ for all $t$, we can reformulate our linear regression model as
+
 $$
 \begin{align}
-\mathbf{w}_t &= \mathbf{w}_{t-1} \\
-y_t &= \mathbf{x}_t^\top \mathbf{w}_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal N(0, \sigma^2)
+\mathbf{z}_t &= \mathbf{z}_{t-1} \\
+y_t &= \mathbf{x}_t^\top \mathbf{z}_t + \varepsilon_t, \quad \varepsilon_t \stackrel{\text{iid}}{\sim} \mathcal N(0, \sigma^2)
 \end{align}
 $$
+
+where $\mathbf{z}_0 = \mathbf{w} \sim \mathcal N(\mathbf{w}_0, \boldsymbol{\Sigma}_0)$.
+
 Remarks:
 
-* $\mathbf{w}_t$ is treated as the latent state vector, evolving deterministically (identity mapping without process noise).
-* $y_t$ is the scalar observation, and $\mathbf{x}_t^\top$ serves as the observation matrix. The observation noise is modeled by $\varepsilon_t$.
+* The state transition matrix is $\mathbf{I}_d$ and there is no process noise.
+* $\mathbf{x}_t^\top$ is the observation matrix and $y_t$ is the scalar observation with noise variance $\sigma^2$.
+
+Hence, online Bayesian linear regression is a special case of the Kalman filter. The ***filtering distribution*** (prediction step of the Kalman filter) coincides with the posterior distribution of $\mathbf{w}$ after observing $(\mathbf x_t, y_t)$.
+
+$$
+\begin{align}
+p(\mathbf{z}_t \mid D_{1:t}) &= \mathcal N(\mathbf{z}_t \mid \mathbf{w}_t, \boldsymbol{\Sigma}_t)
+\end{align}
+$$
 
 ## Appendix
 
@@ -1114,7 +1130,7 @@ Let  $\mathbf{A}, \mathbf{B} \in\mathbb R^{n \times n}$. Suppose $(\mathbf{A} + 
 
 $$
 \begin{align}
-\mathbf{A} (\mathbf{A} + \mathbf{B})
+\mathbf{A} (\mathbf{A} + \mathbf{B})^{-1}
 &= \mathbf{I} - \mathbf{B} (\mathbf{A} + \mathbf{B})^{-1}
 \end{align}
 $$
@@ -1123,7 +1139,7 @@ Special case: $\mathbf{B} = \lambda \mathbf{I}$. Then,
 
 $$
 \begin{align}
-\mathbf{A} (\mathbf{A} + \lambda \mathbf{I})
+\mathbf{A} (\mathbf{A} + \lambda \mathbf{I})^{-1}
 &= \mathbf{I} - \lambda (\mathbf{A} + \lambda \mathbf{I})^{-1}
 \end{align}
 $$

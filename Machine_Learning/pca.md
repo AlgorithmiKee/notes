@@ -118,7 +118,7 @@ z_i &= \mathbf{w}_i^\top \mathbf{x}
 \end{align*}
 $$
 
-<img src="./figs/pca_ortho_principle.svg" alt="pca_ortho_principle" width="300" />
+<img src="./figs/pca_ortho_principle.svg" alt="Orthogonal projection of x onto the plane spanned by w₁ and w₂, with the residual perpendicular to the plane" width="460" />
 
 Let $\mathbf{W} = [\mathbf{w}_1 \mid \dots \mid \mathbf{w}_k] \in \mathbb{R}^{d \times k}$ be the matrix whose columns are the ON basis vectors of $W$. Define $\mathbf{z} = [z_1, \dots, z_k]^\top \in \mathbb{R}^k$. Then, the orthogonal projection of $\mathbf{x}$ onto $W$ can be expressed in matrix form as:
 >
@@ -149,7 +149,7 @@ Remarks:
 
 ### Encoder-Decoder View of Orthogonal Projection
 
-<img src="./figs/pca_encoder_decoder.svg" alt="pca_encoder_decoder" width="300" />
+<img src="./figs/pca_encoder_decoder.svg" alt="The encoder Wᵀ maps five input coordinates to two latent scores. The decoder W reconstructs five coordinates from those scores." width="540" />
 
 Recall the chain:
 
@@ -331,7 +331,7 @@ $$
 
 is that $\mathbf{\Sigma}_{\mathbf{x}}$ is a sum of the covariance matrices obtained by projecting $\mathbf{x}$ onto each eigenvector.
 
-<img src="figs/cov_mtx_EVD.svg" alt="Covariance Matrix EVD" width="600">
+<img src="./figs/cov_mtx_EVD.svg" alt="The rank-one covariances of the projections onto u₁ and u₂ add up to the covariance of the original point cloud." width="720" />
 
 ## Population PCA
 

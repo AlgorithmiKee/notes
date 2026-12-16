@@ -318,6 +318,26 @@ $$
 \end{align*}
 $$
 
+**Example ($d=1$).** How does the uncertainty about $w$ affect the regression line $f(x)=wx$?
+
+Suppose $w\sim\mathcal N(0,1)$ and $\sigma=0.5$. We observe the data points $(0.5,0.6)$, $(-1,-1.8)$, $(1,1)$ and $(-0.5,-0.4)$ in this order. The posterior variance and mean simplify to
+
+$$
+\Sigma_n = \frac{1}{1+4\sum_{i=1}^n x_i^2},
+\qquad
+w_n = 4\Sigma_n \sum_{i=1}^n x_i y_i.
+$$
+
+<img src="./figs/blr_slope_update.svg" alt="The slope density shifts from a prior centered at zero to posteriors centered at 0.6 and 1.2 after one and four observations. The corresponding lines through the origin cluster more tightly around the mean line." width="720" />
+
+Each marked value of $w$ on the left gives rise to a line $f(x)=wx$ on the right. The orange line corresponds to the mean $w_n$ and the blue lines to the 5th, 25th, 75th and 95th percentiles of $w$. The black dots are the observations.
+
+Remarks:
+
+* The line through the origin and the first observation has slope $y_1/x_1=1.2$. Why is the orange line less steep? The prior mean is $w_0=0$. Since $\Sigma_0^{-1}=x_1^2/\sigma^2=1$, the prior and the first observation carry equal weight. Hence, $w_1=0.6$.
+* After four observations, $w\mid D\sim\mathcal N(1.2,1/11)$. The standard deviation of $w$ decreases from $1$ to $0.71$ after one observation and to $0.30$ after four observations. Consequently, the blue lines cluster more tightly around the orange line.
+* In the last row, the two outer blue lines correspond to the central $90\%$ credible interval for $w$, approximately $[0.70,1.70]$. Why does the observation $(-1,-1.8)$ lie below both lines? The lines describe the uncertainty about $f(x)=wx$. The observed label $y=f(x)+\varepsilon$ also contains label noise.
+
 ### The Posterior Predictive Distribution
 
 Having derived the posterior $p(\mathbf{w} \mid D)$, we are ready to derive the posterior predictive $p(y_* \mid \mathbf{x}_*, D)$. Recall the probabilistic model
@@ -382,6 +402,24 @@ Remarks:
 * The variance $\mathbf{x}_*^\top \boldsymbol{\Sigma}_n \mathbf{x}_* + \sigma^2$ quantifies the uncertainty about $y_*$, which consists of two parts:
   * ***Epistemic uncertainty*** $\mathbf{x}_*^\top \boldsymbol{\Sigma}_n \mathbf{x}_*$, which arises from limited training data and parameter uncertainty. It also depends on the location of the test data point relative to the training data set. In point estimate of parameter, this term is implicitly ignored.
   * ***Irreducible noise*** $\sigma^2$, which quantifies the inherent uncertainty due to label noise. Also known as ***aleatoric uncertainty***.
+
+**Example ($d=1$, continued).** If the predictive means coincide, what do we gain by computing the full posterior? Recall that $w\mid D\sim\mathcal N(1.2,1/11)$ after four observations. For a new label $y_*$, we obtain
+
+$$
+\begin{aligned}
+y_* \mid x_*, D &\sim \mathcal N\left(1.2x_*,\, 0.25 + \frac{x_*^2}{11}\right), \\
+y_* \mid x_*, \hat w_{\mathrm{MAP}} &\sim \mathcal N(1.2x_*,\, 0.25).
+\end{aligned}
+$$
+
+<img src="./figs/blr_prediction.svg" alt="The Bayesian and MAP plug-in 95% prediction intervals coincide at zero. At x = 3 the Bayesian density is wider, with both densities centered at 3.6." width="720" />
+
+The left plot shows the pointwise $95\%$ predictive intervals for Bayesian linear regression (blue) and the MAP plug-in (dashed orange). The black line is their common predictive mean. The right plot shows the two predictive densities at $x_*=3$.
+
+Remarks:
+
+* At $x_*=0$, all regression lines pass through the origin. Hence, the uncertainty about $w$ has no effect on the prediction. Both predictive distributions reduce to $\mathcal N(0,0.25)$.
+* As $|x_*|$ increases, the regression lines spread apart. The contribution of the slope uncertainty to the predictive variance grows as $x_*^2/11$. The MAP plug-in ignores this term and only captures the aleatoric uncertainty, leading to underestimation of the total uncertainty in $y_*$ for large $|x_*|$.
 
 ### Important Special Cases
 
